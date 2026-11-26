@@ -214,3 +214,6 @@
 - [Verify published background-job preview](../history/E-JOB-005.md)
 - [Record notification acceptance release intent](../history/E-JOB-006.md)
 - [Repair notification artifact renderer prerequisite](../history/E-JOB-007.md)
+
+- [Admit native job credential custody](../history/E-JOB-008.md)
+- [Seal notification artifact and retain required resources](../history/E-JOB-009.md)

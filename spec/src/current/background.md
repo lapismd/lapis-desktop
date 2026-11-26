@@ -112,6 +112,9 @@ also include the fresh-App safe-mode drain and re-enable journey.
 | LD-JOB-003 | Cold startup MUST resume eligible job owners only through recorded native vault identities and revalidated roots. Invalid or unavailable roots MUST remain unavailable without inventing filesystem authority.                                                                                       |
 | LD-JOB-004 | Optional job system alerts MUST require explicit configuration and existing OS permission. Unattended execution MUST NOT prompt for permission; Lapis notification history MUST remain available when OS delivery fails.                                                                             |
 | LD-JOB-005 | Native metadata MUST be the default startup owner. Explicit renderer compatibility mode MUST disable background-job admission and controls so competing metadata writers cannot run. Default qualification MUST retain typed metadata, Search and Graph acceptance and cold native ownership checks. |
+| LD-JOB-006 | Desktop network jobs MUST use the shared Core broker and explicit approved origins, methods and credential bindings. Renderer code MUST NOT supply an HTTP fallback or a second scheduler. Native cancellation, deadlines and external-effect recovery MUST retain the shared contract.              |
+| LD-JOB-007 | macOS job credentials MUST remain in native Keychain custody, scoped to the installation profile, vault, plugin and job. Job controls MUST accept write-only replacement/removal and return status without stored values. Existing foreground plugin credential behavior MUST remain unchanged.      |
+| LD-JOB-008 | Unattended credential reads MUST use a noninteractive per-query policy. Locked or unavailable custody MUST fail closed. Unsupported platforms MUST report native custody unavailable without falling back to renderer or plaintext persistence.                                                      |
 
 ## Native Linux qualification
 

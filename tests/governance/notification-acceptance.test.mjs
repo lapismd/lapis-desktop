@@ -46,8 +46,18 @@ test("notification inspection is e2e-only and restricted to its dedicated bundle
   assert.match(hook, /integration::services::job_delivery/u);
   const builder = read("scripts/build-notification-acceptance.mjs");
   assert.match(builder, /--mode native-jobs-test/u);
-  assert.match(builder, /config\.bundle\.resources = \[\]/u);
+  assert.match(
+    builder,
+    /"resources\/bundled-skills\.json": "bundled-skills\.json"/u,
+  );
+  assert.match(
+    builder,
+    /node scripts\/prepare-bundled-skills\.mjs && pnpm exec vite/u,
+  );
   assert.match(builder, /binarySha256/u);
+  assert.match(builder, /"--force", "--deep", "--sign", "-", bundle/u);
+  assert.match(builder, /"--verify", "--deep", "--strict", bundle/u);
+  assert.ok(builder.indexOf('"--sign"') < builder.indexOf("binarySha256"));
 });
 
 test(

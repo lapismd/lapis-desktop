@@ -20,9 +20,11 @@ config.productName = "Lapis Notification Acceptance";
 config.identifier = `com.lapismd.lapis-desktop.acceptance.notifications.r${run}a${attempt}`;
 // Notification delivery needs the production bootstrap, not distribution fixtures.
 config.build.beforeBuildCommand =
-  "pnpm exec vite build --mode native-jobs-test --outDir .local/native-test/ui";
+  "node scripts/prepare-bundled-skills.mjs && pnpm exec vite build --mode native-jobs-test --outDir .local/native-test/ui";
 // Optional AI fixtures are irrelevant to this isolated OS boundary.
-config.bundle.resources = [];
+config.bundle.resources = {
+  "resources/bundled-skills.json": "bundled-skills.json",
+};
 config.app.security.capabilities.push({
   identifier: "notification-acceptance",
   local: true,
@@ -58,6 +60,16 @@ execFileSync(
 const bundle =
   "src-tauri/target/debug/bundle/macos/Lapis Notification Acceptance.app";
 const binary = `${bundle}/Contents/MacOS/lapis-desktop`;
+// Tauri's unsigned debug bundle has only a linker signature. Seal the dedicated
+// bundle before recording its executable hash or transferring its archive.
+execFileSync(
+  "/usr/bin/codesign",
+  ["--force", "--deep", "--sign", "-", bundle],
+  {
+    stdio: "inherit",
+  },
+);
+execFileSync("/usr/bin/codesign", ["--verify", "--deep", "--strict", bundle]);
 const source = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();

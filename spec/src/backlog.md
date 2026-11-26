@@ -5,6 +5,7 @@ qualification. Current contracts describe behavior; requirement verification
 records implemented/planned/partial scope and evidence. A historical milestone
 label is not a current activity claim. Preserve original acceptance boundaries.
 
+- [Plugin background services](#plugin-background-services)
 - [AI and shared-screen qualification](backlog/ai-qualification.md)
 - [Vault synchronization and turn history](backlog/vault-synchronization.md)
 - [Lapis Sync: future Tauri implementation](backlog/lapis-sync.md)
@@ -47,3 +48,14 @@ omitted required `bundled-skills.json`; its self-inventory did not check that
 startup requirement. Desktop owns the copy/verifier repair. Keep publication
 blocked until fresh source CI and both unchanged native installation checks
 pass; never modify the failed archive or substitute its receipts.
+
+## Plugin background services
+
+The [background contract](current/background.md) and its
+[verification](verification/background-jobs.md) retain the completed v1 scope.
+LD-JOB-004 still needs real macOS permission/delivery and cold-process evidence.
+LD-JOB-006–008 require the shared native network contract, released Notes
+controls, scoped Keychain custody and noninteractive unavailable/locked reads.
+Qualify approval, key rotation/removal, detach, cold restart and scope isolation
+through the actual native host. Beancount provider/project admission and
+revision-checked imports remain owned by its native service plan.

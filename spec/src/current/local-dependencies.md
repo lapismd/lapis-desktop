@@ -2,9 +2,9 @@
 
 Background jobs and credentials use one combined Server revision for Core,
 Protocol, Content and CLI. Existing Keychain identities stay unchanged. The
-notification acceptance script changes only manifest commands; its exact SDK
-projection shape is regenerated with the unchanged reviewed helper. Package
-ranges, registry integrity and pinned private sources remain unchanged.
+native fixture inventory MUST select that same revision; its exact SDK
+projection shape is regenerated with the unchanged reviewed helper. SDK ranges,
+registry integrity and other private sources remain unchanged.
 
 The shared-AI retirement intake used released API ^0.6.9, UI ^0.2.5 and App
 Profile ^0.2.6 through normal npm ranges. [E-CLI-008](../history/E-CLI-008.md)
@@ -373,14 +373,14 @@ context. Legacy approval provenance and new exact disabled authority remain
 separate; actual hosted finalhead/main/health/callback and Root admission still
 gate enabling.
 
-CLI tooling selects the independently qualified source
-`4c22844f67744a47f38d580a684cca90c4731605` through its optional, metadata-only
-`cli-tooling` dependency. Ordinary app builds do not enable it. Core, Protocol,
-HTTP, MCP and the qualified native plugin engines retain their existing pins.
-The CLI package is built from its owning source/public binary exports.
-Changesets tooling has a separate frozen public pnpm graph. Version PRs renew
-the exact frozen SDK descriptor only for their reviewed version context; SDK
-updates still cannot alter other source facts or activate held automation.
+CLI tooling selects the same qualified Server revision through its optional,
+metadata-only `cli-tooling` dependency; ordinary app builds do not enable it.
+Core, Protocol, HTTP and MCP share that revision, while native plugin engines
+retain their separate pins. The CLI package is built from its owning source and
+public binary exports. Changesets tooling has a separate frozen public pnpm
+graph. Version PRs renew the exact frozen SDK descriptor only for their reviewed
+version context; SDK updates still cannot alter other source facts or activate
+held automation.
 
 Product Changesets are independent of SDK maintenance notes when the SDK version
 is unchanged. SDK transitions retain strict managed-note and source-scope

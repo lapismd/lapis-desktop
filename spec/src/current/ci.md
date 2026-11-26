@@ -311,3 +311,7 @@ production bootstrap without the broad distribution-fixture entry. A cold
 renderer build verifies this prerequisite before the build-only macOS attempt;
 [E-JOB-007](../history/E-JOB-007.md) retains the original missing-fixture
 failure.
+
+The isolated notification bundle MUST include production bundled skills and a
+verified ad-hoc signature before hashing/archive creation
+([E-JOB-009](../history/E-JOB-009.md)).

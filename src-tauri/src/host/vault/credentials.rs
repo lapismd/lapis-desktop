@@ -9,6 +9,15 @@ pub struct PluginCredentials {
 }
 
 impl PluginCredentials {
+    pub fn job_scope(&self) -> lapis_app_core::services::JobCredentialScope {
+        let profile = self.profile.clone();
+        // Job-specific explicit approval owns admission; foreground admin grants
+        // cannot grant or alias background custody.
+        Arc::new(move |vault, plugin, job| {
+            lapis_desktop::credentials::background_job_scope(&profile, vault, plugin, job)
+        })
+    }
+
     pub fn new(profile: &Path) -> io::Result<Self> {
         let grants = if cfg!(target_os = "macos") {
             PluginGrants::parse(

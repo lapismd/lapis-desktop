@@ -1,11 +1,12 @@
 use super::*;
-use lapis_app_core::services::{JobNotificationDelivery, JobStorage};
+use lapis_app_core::services::{JobCredentialScope, JobNotificationDelivery, JobStorage};
 
 impl VaultServices {
     pub fn with_jobs(
         mut self,
         profile: &Path,
         delivery: Option<JobNotificationDelivery>,
+        credentials: Option<JobCredentialScope>,
     ) -> io::Result<Self> {
         let root = VaultRoot::open(profile)?;
         if let Err(error) = root.mkdir("plugin-jobs", false)
@@ -29,6 +30,9 @@ impl VaultServices {
             JobStorage::new(&root.path().join("plugin-jobs")).map_err(io::Error::other)?;
         if let Some(delivery) = delivery {
             storage = storage.with_notification_delivery(delivery);
+        }
+        if let Some(scope) = credentials {
+            storage = storage.with_credentials(scope);
         }
         self.runtime = self.runtime.with_jobs(storage);
         Ok(self)

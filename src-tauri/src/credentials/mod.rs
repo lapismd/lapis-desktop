@@ -26,6 +26,7 @@ pub(crate) enum DesktopCredentials {
     // Keep the exact Keychain domain used by the existing Forge integration.
     Repository(ScopedNativeSecrets),
     Keychain(String),
+    BackgroundKeychain(String),
 }
 
 impl DesktopCredentials {
@@ -50,6 +51,7 @@ impl ScopedCredentialStore for DesktopCredentials {
                 .map_err(repository_error)?
                 .map(String::into_bytes),
             Self::Keychain(service) => keychain::get(service, name.as_str())?,
+            Self::BackgroundKeychain(service) => keychain::get_unattended(service, name.as_str())?,
         };
         raw.map(SecretBytes::new).transpose()
     }
@@ -59,14 +61,18 @@ impl ScopedCredentialStore for DesktopCredentials {
             Self::Repository(store) => store
                 .set(name.as_str(), text(value)?)
                 .map_err(repository_error),
-            Self::Keychain(service) => keychain::set(service, name.as_str(), value.expose_secret()),
+            Self::Keychain(service) | Self::BackgroundKeychain(service) => {
+                keychain::set(service, name.as_str(), value.expose_secret())
+            }
         }
     }
 
     fn delete(&self, name: &SecretName) -> Result<(), CredentialError> {
         match self {
             Self::Repository(store) => store.remove(name.as_str()).map_err(repository_error),
-            Self::Keychain(service) => keychain::delete(service, name.as_str()),
+            Self::Keychain(service) | Self::BackgroundKeychain(service) => {
+                keychain::delete(service, name.as_str())
+            }
         }
     }
 }
@@ -120,3 +126,6 @@ fn forge_error(error: CredentialError) -> jj_forge::Error {
 }
 
 mod keychain;
+
+mod background;
+pub use background::background_job_scope;

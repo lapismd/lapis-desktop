@@ -32,7 +32,7 @@ fn admitted_jobs_survive_detach_resume_from_saved_identity_and_drain_on_close() 
         .unwrap();
     let mut services = VaultServices::new(profile.path())
         .unwrap()
-        .with_jobs(profile.path(), None)
+        .with_jobs(profile.path(), None, None)
         .unwrap();
     let client = services.client(&vaults, &descriptor.session_id).unwrap();
     let job = client
@@ -100,7 +100,7 @@ fn admitted_jobs_survive_detach_resume_from_saved_identity_and_drain_on_close() 
     let mut vaults = VaultManager::new(profile.path()).unwrap();
     let mut services = VaultServices::new(profile.path())
         .unwrap()
-        .with_jobs(profile.path(), None)
+        .with_jobs(profile.path(), None, None)
         .unwrap();
     assert!(
         services
