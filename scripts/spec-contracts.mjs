@@ -3,6 +3,7 @@ const chapters = [
   "desktop",
   "mobile-layout",
   "tasks",
+  "beancount",
   "lapis-sync",
   "background",
   "files",

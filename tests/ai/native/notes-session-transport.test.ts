@@ -52,6 +52,14 @@ it("session editing and Tasks ports share the injected admitted transport", asyn
   await session.nativeEditingIntents!.call({ kind: "list" });
   expect(await session.nativeEditingIntents!.read("Note.md")).toBe(saved);
   await session.nativeTasks!.call({ kind: "status" });
+  await session.nativeBeancount!.request({
+    api_version: 1,
+    request_id: "86efb854-a5c6-48c2-983f-fbb0bb701ee8",
+    ledger_path: "finance/main.beancount",
+    method: "GET",
+    route: "/ingestion/config",
+    query: [],
+  });
   expect(calls).toEqual([
     [
       "vault_editing_intents",
@@ -59,6 +67,20 @@ it("session editing and Tasks ports share the injected admitted transport", asyn
     ],
     ["vault_editing_snapshot", { sessionId: "admitted", path: "Note.md" }],
     ["vault_tasks", { sessionId: "admitted", command: { kind: "status" } }],
+    [
+      "vault_beancount",
+      {
+        sessionId: "admitted",
+        request: {
+          api_version: 1,
+          request_id: "86efb854-a5c6-48c2-983f-fbb0bb701ee8",
+          ledger_path: "finance/main.beancount",
+          method: "GET",
+          route: "/ingestion/config",
+          query: [],
+        },
+      },
+    ],
   ]);
   expect(bypass).not.toHaveBeenCalled();
 });

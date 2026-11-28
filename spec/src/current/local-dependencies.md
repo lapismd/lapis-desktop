@@ -1,8 +1,9 @@
 # Local dependency intake
 
-The Desktop credential adapter consumes the same Server revision for Core,
-Protocol and Content transports. Desktop keeps its approved Keychain item
-identities; the renderer takes the durable plugin API from the Notes registry.
+The Desktop credential and Beancount adapters consume Server
+`d2d9bf6eeecbf5d78a53ddeb79636373fdce660a` for Core, Protocol and Content
+transports. Desktop keeps approved Keychain identities; the renderer takes the
+durable plugin API from the Notes registry.
 
 The shared-AI retirement intake used released API ^0.6.9, UI ^0.2.5 and App
 Profile ^0.2.6 through normal npm ranges. [E-CLI-008](../history/E-CLI-008.md)

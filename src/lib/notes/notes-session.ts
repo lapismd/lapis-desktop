@@ -18,6 +18,7 @@ import {
   validateTasksSelection,
   type TasksOwner,
 } from "../native/tasks/tasks.ts";
+import { createNativeBeancount } from "../native/beancount/beancount.ts";
 
 export async function openNotesSession(
   selected: VaultDescriptor,
@@ -54,6 +55,7 @@ export async function openNotesSession(
     appDatabaseProvider: provider,
   });
   session.skillManagement = createSkillManagement(selected, call);
+  session.nativeBeancount = createNativeBeancount(selected, call);
   if (provider.backgroundIndexing)
     session.backgroundIndexing = provider.backgroundIndexing;
   if (editingOwner === "core")

@@ -97,6 +97,11 @@ export default defineConfig(
           },
           {
             pattern:
+              "^(?:src/lib/native/beancount/|src-tauri/src/(?:vault/beancount\\.rs$|host/vault/beancount\\.rs$)|src-tauri/tests/core_beancount_service\\.rs$|tests/(?:renderer/native-beancount\\.test\\.mjs$|ai/native/notes-session-transport\\.test\\.ts$))",
+            chapters: ["spec/src/current/beancount.md"],
+          },
+          {
+            pattern:
               "^(?:src/lib/desktop/background-work\\.ts$|tests/(?:workers/|renderer/background-work\\.test\\.mjs$)|vitest\\.workers\\.config\\.ts$|catalog/(?:plugins|support)/background/)",
             chapters: ["spec/src/current/background.md"],
           },

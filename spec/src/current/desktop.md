@@ -9,10 +9,11 @@ metadata/views, drain on leave, resume on failure. [Navigation](navigation.md),
 [plugins](plugins.md), [history](repository.md), [mobile](mobile-layout.md),
 [skills](skills.md).
 
-Desktop exposes scoped plugin credentials through the local main window and its
-admitted vault session. The [credential contract](repository-remotes.md) defines
-host approval and OS storage. The Notes App receives the host adapter through
-its workspace, and releasing the session revokes its leases.
+Desktop exposes scoped plugin credentials and the public Native Beancount
+observation port through the local main window and admitted vault session. The
+[credential contract](repository-remotes.md) defines host approval and OS
+storage. Notes receives host adapters through its owned session; Beancount
+reuses its Core client without a second vault, path or credential admission.
 
 LD-DESK-003 keeps AI/History admission native; renderer
 paths/generations/actors/executables/environment stay denied. Docker uses

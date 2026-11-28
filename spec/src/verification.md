@@ -120,6 +120,9 @@
 | LD-TASK-001 | Planned | [E-CORE-036](history/E-CORE-036.md): explicit native selection, profile storage and admitted transport intake; composed native proof pending. |
 | LD-TASK-002 | Planned | [E-CORE-036](history/E-CORE-036.md): generated DTOs and existing App observation/journal; full source and installed-plugin acceptance pending. |
 | LD-TASK-003 | Planned | [E-CORE-036](history/E-CORE-036.md): M16.9 retains provider, locale, recovery, public-archive and actual native gates. |
+| LD-BEAN-001 | Partial | E-BEAN-001. |
+| LD-BEAN-002 | Partial | E-BEAN-001. |
+| LD-BEAN-003 | Planned | E-BEAN-001. |
 | LD-CAT-003 | Implemented | E-CORE-014 retains attachment collapse absence after controlled unmount; [E-CATALOG-002](history/E-CATALOG-002.md): state inventory; [E-CATALOG-007](history/E-CATALOG-007.md): Reading review; [E-REPO-011](history/E-REPO-011.md); [E-REPO-012](history/E-REPO-012.md); [E-REPO-013](history/E-REPO-013.md); [E-CI-098](history/E-CI-098.md): launcher empty-state readiness. |
 | LD-CAT-005 | Implemented | [E-VALIDATION-001](history/E-VALIDATION-001.md); [E-CI-014](history/E-CI-014.md): Complete render inventory and fail-closed parser regressions. |
 | LD-COMP-001 | Partial | [E-AI-123](history/E-AI-123.md); [E-AI-124](history/E-AI-124.md); [E-AI-125](history/E-AI-125.md). [E-RELEASE-023](history/E-RELEASE-023.md): picker focus readiness; fresh CI pending. Original inference, lifecycle and pairing gates remain. |

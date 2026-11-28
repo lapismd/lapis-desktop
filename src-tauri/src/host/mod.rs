@@ -60,6 +60,7 @@ pub fn run() -> tauri::Result<()> {
         .manage(metadata_owner)
         .manage(editing_owner)
         .manage(tasks_owner)
+        .manage(lapis_desktop::vault::beancount::BeancountHost::default())
         .manage(ai.clone())
         .manage(terminal.clone())
         .plugin(tauri_plugin_lapis_terminal::Builder::new(terminal).build())
@@ -193,6 +194,7 @@ pub fn run() -> tauri::Result<()> {
             crate::host::vault::files::vault_fs,
             crate::host::vault::editing::vault_editing_intents,
             crate::host::vault::editing::vault_editing_snapshot,
+            crate::host::vault::beancount::vault_beancount,
             crate::host::vault::tasks::vault_tasks,
             crate::host::vault::skills::vault_skills,
             crate::host::vault::watch::vault_watch_start,

@@ -7,6 +7,7 @@
   - [Desktop shell](../current/desktop.md)
   - [Notes mobile layout](../current/mobile-layout.md)
   - [Native Tasks](../current/tasks.md)
+  - [Native Beancount application service](../current/beancount.md)
   - [Lapis Sync native integration](../current/lapis-sync.md)
   - [Native workspace windows](../current/windows.md)
   - [Desktop plugins and catalog](../current/plugins.md)

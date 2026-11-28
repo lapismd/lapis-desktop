@@ -230,6 +230,7 @@ export function auditManifest(manifest, capabilities, normalConfig) {
     "allow-vault-indexing",
     "allow-vault-editing-intents",
     "allow-vault-editing-snapshot",
+    "allow-vault-beancount",
     "allow-vault-tasks",
     "allow-vault-credential-grants",
     "allow-vault-plugin-credentials",

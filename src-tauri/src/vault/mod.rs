@@ -1,4 +1,5 @@
 pub mod admission;
+pub mod beancount;
 pub mod editing;
 pub mod resources;
 pub mod services;

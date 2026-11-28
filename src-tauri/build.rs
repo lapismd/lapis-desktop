@@ -68,6 +68,7 @@ fn main() {
         "vault_fs",
         "vault_editing_intents",
         "vault_editing_snapshot",
+        "vault_beancount",
         "vault_tasks",
         "vault_credential_grants",
         "vault_plugin_credentials",

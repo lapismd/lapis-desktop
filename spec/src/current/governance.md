@@ -74,22 +74,17 @@ capabilities; root harnesses MUST run exact DAC cases as non-root children. The
 user authorized verified local pnpm archives until the publication gate. The
 ignored overlay verifies checksums/revisions, redirects matching ranges and
 preserves tracked manifests/lockfiles. Fixes stay upstream; no source patches or
-aliases. E-REPO-039–041 retain LD-GOV-004/005 for owned Settings/forge UI; exact
-source revisions and Apache-2.0 / CC0-1.0 provenance remain local. Counted lines
-exclude blank lines and comments. Inline tests count toward their containing
-production file. Generated lockfiles, icons and build output are not authored
-source. No initial file-size exceptions exist. The preferred source layouts are
-documented in `AGENTS.md` and `desktop.md`: bootstrap at the source root,
-feature-grouped `components` and `lib`, and application-wide `styles`. New code
-follows its owning responsibility. Moves update live imports and acceptance
-entrypoints; historical evidence remains immutable and resolves against its
-enclosing snapshot. Organization alone does not authorize new functionality or
-resume a paused migration milestone. Native service features, Tauri `host`
-adapters and debug-only `acceptance` modules have separate owners. Only
-`main.rs` and `lib.rs` may live at the native source root; the normal and
-canonical architecture audits reject other implementation files. Moves update
-spec-first mappings and their regression cases without old-path re-exports,
-path-routing attributes or weaker unsafe-code boundaries.
+aliases. Beancount adds only local-main permission `allow-vault-beancount`; the
+fail-closed audit rejects wildcard, remote and unlisted grants. E-REPO-039–041
+retain LD-GOV-004/005 for owned Settings/forge UI and local provenance. Counted
+lines exclude blanks/comments; inline tests count with production. Generated
+locks, icons and output are not authored source; no initial size exceptions
+exist. `AGENTS.md` and `desktop.md` define root bootstraps, feature-grouped
+`components`/`lib`, application `styles`, and separate native service, Tauri
+`host` and debug `acceptance` ownership. Moves update live imports, acceptance
+entrypoints and spec mappings without old-path exports, path attributes or
+weaker unsafe boundaries; history remains immutable. Only `main.rs` and `lib.rs`
+may live at the native root. Organization grants no new behavior.
 
 Evidence uses a JSON metadata block inside readable Markdown. Record independent
 runs and all failed attempts. An appended record may resolve an older failure;

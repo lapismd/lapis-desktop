@@ -41,12 +41,12 @@ inside Rust and never enter the Tauri request or response shape.
 Explicit native Tasks requires Core editing and metadata ownership. Its typed
 command uses the same admitted App client and guarded Task journal; renderer
 requests cannot replace expected file versions or bypass dirty editor claims.
-Reader retirement drains its separate Core client without releasing App
-file/database authority or a refused close (M16.8/9).
-
-Captured Properties conflict acceptance first reconciles the independent clean
-Markdown editor while preserving its focused local property draft. Separate
-native pre-Yield acceptance MUST retain the failed editing Problem and input
+Beancount reuses that client without file/editing ownership; ledger paths remain
+relative request data. Reader retirement drains its separate Core client without
+releasing App file/database authority or a refused close (M16.8/9). Captured
+Properties conflict acceptance first reconciles the independent clean Markdown
+editor while preserving its focused local property draft. Separate native
+pre-Yield acceptance MUST retain the failed editing Problem and input
 protection, block close and preserve disk bytes. Only explicit retry after
 ordinary producer convergence may restore access; cleanup cannot clear a failed
 handoff through a no-op rearm or replay the unadmitted mutation. The debug-only

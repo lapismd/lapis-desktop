@@ -4,6 +4,7 @@
 - [Shared Desktop OS credential storage](../history/E-REPO-060.md)
 - [Release intent for shared Desktop credentials](../history/E-REPO-061.md)
 - [Desktop renderer credential admission](../history/E-REPO-062.md)
+- [Native Beancount service transport intake](../history/E-BEAN-001.md)
   - [Stored migration plan](../history/E-PLAN-001.md)
   - [Native shell foundation](../history/E-SHELL-001.md)
   - [Native shell qualification](../history/E-SHELL-002.md)

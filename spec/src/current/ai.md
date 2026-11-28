@@ -150,19 +150,20 @@ retains provider observations and event provenance, maps known activity once,
 and preserves unknown extensions. Permission options retain exact IDs and
 unknown semantic kinds; no default options are invented. Explicit host policy
 may answer known one-time permissions under the approval-policy contract.
-Interrupted or uncertain terminal outcomes remain explicit failures.
-
-The adapted ACP runtime attaches before configuration and never prompts during
-startup. It confirms model/effort and an advertised execution mode before Send.
-E-AI-094 adds saved-agent defaults and conversation overrides; defaults remain
-Codex `read-only`, OpenCode `plan`, and `ask` elsewhere. Explicit saved modes
-remain exact; an unavailable mode never falls back. The footer cannot bypass
-AppToolHost. Preparation belongs to the active turn; cancel/close fence late
-dispatch. Unknown submissions block the session without replay. Detach retains
-the worker; close releases it. Failed startup finds its original request for
-cleanup and retains cleanup errors. Bounded initial skill/context delivery and
-the explicit tool-free restricted Lapis profile follow
-[local setup](ai-setup.md); resume and arbitrary MCP remain refused.
+Interrupted or uncertain AI terminal outcomes remain explicit failures. The
+shared session regression keeps independent Beancount calls on their injected
+admitted transport without adding AI authority. The adapted ACP runtime attaches
+before configuration and never prompts during startup. It confirms model/effort
+and an advertised execution mode before Send. E-AI-094 adds saved-agent defaults
+and conversation overrides; defaults remain Codex `read-only`, OpenCode `plan`,
+and `ask` elsewhere. Explicit saved modes remain exact; an unavailable mode
+never falls back. The footer cannot bypass AppToolHost. Preparation belongs to
+the active turn; cancel/close fence late dispatch. Unknown submissions block the
+session without replay. Detach retains the worker; close releases it. Failed
+startup finds its original request for cleanup and retains cleanup errors.
+Bounded initial skill/context delivery and the explicit tool-free restricted
+Lapis profile follow [local setup](ai-setup.md); resume and arbitrary MCP remain
+refused.
 
 Skill parsing, discovery precedence and immutable snapshots remain App-owned and
 Vault-scoped. Seeding is missing-only; [updates](skills.md) preserve edits.
