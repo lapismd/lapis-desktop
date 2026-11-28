@@ -140,3 +140,10 @@ The e2e-only native admission receipt MAY observe successful restore, picker and
 recent-vault admissions for the real Notes workspace. It MUST remain bounded and
 passive, contain no resource token and introduce no production command or
 writer.
+
+Notification acceptance receipts MUST identify their phase. The default fresh
+phase retains its unattended/NotDetermined assertions. An explicitly selected
+authorized phase MUST verify existing approval and MUST NOT claim fresh
+permission proof or reset OS permission. Separate receipts MUST match the exact
+dedicated bundle and executable when combined with user-approved Settings
+recovery ([E-JOB-010](../history/E-JOB-010.md)).

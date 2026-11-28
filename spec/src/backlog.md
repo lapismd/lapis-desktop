@@ -53,7 +53,8 @@ pass; never modify the failed archive or substitute its receipts.
 
 The [background contract](current/background.md) and its
 [verification](verification/background-jobs.md) retain the completed v1 scope.
-LD-JOB-004 still needs real macOS permission/delivery and cold-process evidence.
+[E-JOB-010](history/E-JOB-010.md) qualifies LD-JOB-004 through real OS
+permission and cold-process delivery on the isolated notification bundle.
 LD-JOB-006–008 require the shared native network contract, released Notes
 controls, scoped Keychain custody and noninteractive unavailable/locked reads.
 Qualify approval, key rotation/removal, detach, cold restart and scope isolation

@@ -217,3 +217,4 @@
 
 - [Admit native job credential custody](../history/E-JOB-008.md)
 - [Seal notification artifact and retain required resources](../history/E-JOB-009.md)
+- [Verify actual macOS background notification delivery](../history/E-JOB-010.md)

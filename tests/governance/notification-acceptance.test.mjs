@@ -58,6 +58,12 @@ test("notification inspection is e2e-only and restricted to its dedicated bundle
   assert.match(builder, /"--force", "--deep", "--sign", "-", bundle/u);
   assert.match(builder, /"--verify", "--deep", "--strict", bundle/u);
   assert.ok(builder.indexOf('"--sign"') < builder.indexOf("binarySha256"));
+  const driver = read("scripts/notification-acceptance.mjs");
+  assert.match(driver, /LAPIS_NOTIFICATION_ACCEPTANCE_PHASE \?\? "fresh"/u);
+  assert.match(driver, /\["fresh", "authorized"\]\.includes\(phase\)/u);
+  assert.match(driver, /if \(phase === "fresh"\)[\s\S]*"NotDetermined"/u);
+  assert.match(driver, /"Authorized", "Provisional"/u);
+  assert.match(driver, /schema: 1,\s*phase,/u);
 });
 
 test(

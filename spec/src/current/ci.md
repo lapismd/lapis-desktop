@@ -315,3 +315,6 @@ failure.
 The isolated notification bundle MUST include production bundled skills and a
 verified ad-hoc signature before hashing/archive creation
 ([E-JOB-009](../history/E-JOB-009.md)).
+
+[E-JOB-010](../history/E-JOB-010.md) records separate fresh-permission and
+authorized-delivery receipts for the same verified isolated executable.
