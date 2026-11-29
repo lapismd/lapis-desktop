@@ -232,3 +232,5 @@
 - [Adopt published metadata-domain filtering](../history/E-JOB-019.md)
 
 - [Require the adopted API in released cohort guards](../history/E-JOB-021.md)
+
+- [Require the adopted API lock context](../history/E-JOB-022.md)
