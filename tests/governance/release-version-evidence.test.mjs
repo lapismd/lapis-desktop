@@ -27,7 +27,11 @@ function fixture(
   );
   writeFileSync(
     join(root, "spec/src/current/governance.md"),
-    "[Intent](distribution.md).\n",
+    "[Preview](distribution.md).\n",
+  );
+  writeFileSync(
+    join(root, "spec/src/current/distribution.md"),
+    "Current preview intent: awaiting its reviewed version PR.\n",
   );
   writeFileSync(join(root, "spec/src/navigation/history-01.md"), "");
   const prepare = (previousVersion, version) =>
@@ -44,6 +48,7 @@ function fixture(
     historical,
     prepare,
     read: (p) => readFileSync(join(root, p), "utf8"),
+    write: (p, contents) => writeFileSync(join(root, p), contents),
   };
 }
 
@@ -59,6 +64,14 @@ test("preview version intent preserves earlier qualification and remains pending
     f.read("spec/src/current/desktop.md"),
     /Published preview: \[2026\.31\.6-rc\.5\]/,
   );
+  assert.match(
+    f.read("spec/src/current/governance.md"),
+    /\[202611\.29\.0-rc\.1\]\(distribution\.md\)/,
+  );
+  assert.match(
+    f.read("spec/src/current/distribution.md"),
+    /Current preview intent: 202611\.29\.0-rc\.1 \(E-RELEASE-001; pending\)\./,
+  );
   f.prepare("202611.29.0-rc.1", "202611.29.0-rc.2");
   assert.ok(f.read("spec/src/current/desktop.md").endsWith(f.historical));
   assert.match(
@@ -71,6 +84,28 @@ test("preview version intent preserves earlier qualification and remains pending
     assert.match(
       receipt,
       /Full exact-source CI and candidate\/native installation qualification/,
+    );
+  }
+});
+
+test("missing or ambiguous canonical version mapping anchors fail closed", (t) => {
+  for (const [path, contents, expected] of [
+    [
+      "spec/src/current/governance.md",
+      "No release mapping.\n",
+      /governance version intent anchor/,
+    ],
+    [
+      "spec/src/current/distribution.md",
+      "Current preview intent: awaiting its reviewed version PR.\n\nCurrent preview intent: awaiting its reviewed version PR.\n",
+      /distribution version intent anchor/,
+    ],
+  ]) {
+    const f = fixture(t);
+    f.write(path, contents);
+    assert.throws(
+      () => f.prepare("2026.31.6-rc.5", "202611.29.0-rc.1"),
+      expected,
     );
   }
 });

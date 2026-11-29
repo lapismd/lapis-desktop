@@ -204,6 +204,8 @@ until the new source independently passes every release gate.
 [E-RELEASE-031](../history/E-RELEASE-031.md) records the calendar adapter,
 intent repair and Preview-only tap handoff.
 
+Current preview intent: 202611.29.0-rc.1 (E-RELEASE-034; pending).
+
 After authoritative successful main CI, the release controller checks current
 main and the immutable release tag. An unpublished candidate requests full CI
 when selective lanes were skipped, then dispatches preparation with publication

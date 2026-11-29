@@ -48,6 +48,7 @@ if (
       "src-tauri/tauri.conf.json",
       "src-tauri/tauri.preview.conf.json",
       "spec/src/current/desktop.md",
+      "spec/src/current/distribution.md",
       "spec/src/current/governance.md",
       "spec/src/navigation/history-01.md",
     ]);

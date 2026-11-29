@@ -154,13 +154,20 @@ test("real Changesets consumes notes and synchronizes all native preview identit
     join(root, "spec/src/current/governance.md"),
     "[Release](distribution.md).\n",
   );
+  writeFileSync(
+    join(root, "spec/src/current/distribution.md"),
+    "Current preview intent: awaiting its reviewed version PR.\n",
+  );
   writeFileSync(join(root, "spec/src/navigation/history-01.md"), "");
   const files = versionEvidence(result, root);
   const receipt = files.find((f) => f.startsWith("spec/src/history/"));
   const record = parseEvidence(readFileSync(join(root, receipt), "utf8"));
   assert.equal(record.result, "pending");
   assert.deepEqual(
-    validateEvidence([record], new Set(["LD-REL-001", "LD-REL-004"])),
+    validateEvidence(
+      [record],
+      new Set(["LD-GOV-002", "LD-REL-001", "LD-REL-004"]),
+    ),
     [],
   );
   assert.ok(files.includes(".changeset/change.md"));
@@ -175,6 +182,10 @@ test("real Changesets consumes notes and synchronizes all native preview identit
   assert.match(
     readFileSync(join(root, "spec/src/current/desktop.md"), "utf8"),
     /Historical qualification remains 2026\.31\.6-rc\.2\./,
+  );
+  assert.match(
+    readFileSync(join(root, "spec/src/current/distribution.md"), "utf8"),
+    /Current preview intent: 202611\.29\.0-rc\.1 \(E-RELEASE-001; pending\)\./,
   );
   assert.equal(
     JSON.parse(readFileSync(join(root, "package.json"))).version,

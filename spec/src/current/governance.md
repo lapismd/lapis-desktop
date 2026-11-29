@@ -1,6 +1,6 @@
 # Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [OS jobs](background.md) — [Core intake](../history/E-JOB-012.md) — [Catalog readiness](../history/E-JOB-016.md) — [macOS custody](../history/E-JOB-017.md)
 
-Trusted bots skip specs only; manual CI uses parent history (E-RELEASE-011).
+Version PRs retain mapped chapters on main; trusted bots skip specs only.
 [Shared screens](shared-screen-integration.md) own integration;
 [backlog](../backlog.md) retains outstanding acceptance.
 [Local validation](../../../docs/validation.md) retains Docker/native gates
@@ -396,5 +396,5 @@ Desktop's own source snapshot remains intentional.
 
 <!-- dependency-intake:validator-development:end -->
 
-[E-DEPENDENCIES-018](../history/E-DEPENDENCIES-018.md) grants no activation.
-[Preview](distribution.md); [OS](ci.md).
+[E-DEPENDENCIES-018](../history/E-DEPENDENCIES-018.md) grants no activation;
+[202611.29.0-rc.1](distribution.md); [OS](ci.md).
