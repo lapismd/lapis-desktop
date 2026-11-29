@@ -6861,7 +6861,7 @@ dependencies = [
 
 [[package]]
 name = "lapis-desktop"
-version = "202611.29.0-rc.1"
+version = "202611.29.0-rc.2"
 dependencies = [
  "async-trait",
  "axum",
