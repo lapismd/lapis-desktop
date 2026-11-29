@@ -1,3 +1,5 @@
+import { tick } from "svelte";
+import { settlePortalAnimations } from "../../support/portal-animations.ts";
 import { chooseChangedRevision } from "../../support/repository/picker-interactions.ts";
 import type { Meta, StoryObj } from "@storybook/svelte-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
@@ -289,8 +291,20 @@ export const ParentMetadataFailureAndRecovery: Story = {
     const parent = canvas.getByRole("combobox", {
       name: "Compare operation with parent",
     });
-    await userEvent.click(parent);
     const body = within(canvasElement.ownerDocument.body);
+    const openParent = async () => {
+      await userEvent.click(parent);
+      const selector = await body.findByRole("dialog", {
+        name: "Choose operation parent",
+      });
+      await tick();
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => resolve()),
+      );
+      await settlePortalAnimations(selector, false);
+      await waitFor(() => expect(selector).toBeVisible());
+    };
+    await openParent();
     await expect(
       await body.findByText("The parent operation could not be read"),
     ).toBeVisible();
@@ -300,7 +314,7 @@ export const ParentMetadataFailureAndRecovery: Story = {
     await expect(parent).toHaveValue("");
     await userEvent.click(body.getByRole("row", { name: /initialize repo/ }));
     await expect(parent).toHaveAttribute("data-parent", otherOperation);
-    await userEvent.click(parent);
+    await openParent();
     await waitFor(() =>
       expect(body.getByRole("row", { name: /Unknown parent/ })).toBeVisible(),
     );

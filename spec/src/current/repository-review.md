@@ -112,3 +112,6 @@ assertion. The tag's exact label and visibility remain required.
 Catalog revision-picker interactions MUST join the published portal render frame
 and entry animation before asserting visibility and selecting an exact revision.
 Selection and portal-removal assertions remain required.
+
+Parent-metadata failure/recovery stories MUST join each parent selector opening
+before asserting row visibility, recovery controls and retained selection.

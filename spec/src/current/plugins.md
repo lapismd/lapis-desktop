@@ -15,7 +15,7 @@ credential scope and revocation. Stories stay `visual-pending`;
 
 [Shared-screen integration](shared-screen-integration.md) retains public
 source/pin/request controls and pointer release after portalled menus. Stories
-MUST join owned Notes/AI startup, operation settlement and portal animations.
+MUST join owned Notes/AI startup, operation settlement and portal entry/exit.
 Accessible roles/names govern selectors; controls MUST await readiness and the
 absence of their named accessible loading status, including `Loading catalog`.
 Collapse checks await portal removal and pointer release before absence
