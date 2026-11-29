@@ -129,3 +129,6 @@ mod keychain;
 
 mod background;
 pub use background::background_job_scope;
+
+#[doc(hidden)]
+pub mod unattended;

@@ -220,3 +220,4 @@
 - [Verify actual macOS background notification delivery](../history/E-JOB-010.md)
 - [Qualify native bank-network acceptance](../history/E-JOB-011.md)
 - [Final Core and native bank intake](../history/E-JOB-012.md)
+- [Isolate unattended legacy Keychain reads](../history/E-JOB-013.md)

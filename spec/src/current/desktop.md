@@ -1,5 +1,10 @@
 # Desktop shell and CI — [Job network custody](background.md)
 
+LD-GOV-002 early process modes MUST reject extra arguments and bypass host/UI
+initialization. The [one-read credential child](background.md) retains bounded
+private-pipe custody without changing foreground Keychain interaction policy
+([E-JOB-013](../history/E-JOB-013.md)).
+
 [E-JOB-012](../history/E-JOB-012.md) binds the fresh native bank family to one
 Core/Protocol/Content/CLI and fixture source. Accept it only after the same
 immutable Core commit is verified on merged Server main.

@@ -48,36 +48,14 @@ pub(super) fn delete(service: &str, name: &str) -> Result<(), CredentialError> {
     }
 }
 
-/// Suppress authentication UI for this search only, without process-global policy.
+/// Isolate legacy Keychain interaction policy from every foreground caller.
 pub(super) fn get_unattended(
     service: &str,
     name: &str,
 ) -> Result<Option<Vec<u8>>, CredentialError> {
     #[cfg(target_os = "macos")]
     {
-        use security_framework::item::{ItemClass, ItemSearchOptions, SearchResult};
-        let mut query = ItemSearchOptions::new();
-        query
-            .class(ItemClass::generic_password())
-            .service(service)
-            .account(name)
-            .skip_authenticated_items(true)
-            .load_data(true);
-        match query.search() {
-            Ok(items) => match items.into_iter().next() {
-                Some(SearchResult::Data(bytes)) => Ok(Some(bytes)),
-                _ => Err(CredentialError::Unavailable),
-            },
-            Err(error) if error.code() == ITEM_NOT_FOUND => {
-                // Attribute-only lookup distinguishes absent from inaccessible data.
-                query.load_data(false).load_attributes(true);
-                match query.search() {
-                    Err(error) if error.code() == ITEM_NOT_FOUND => Ok(None),
-                    _ => Err(CredentialError::Locked),
-                }
-            }
-            Err(_) => Err(CredentialError::Locked),
-        }
+        super::unattended::read(service, name)
     }
     #[cfg(not(target_os = "macos"))]
     {

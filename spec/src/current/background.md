@@ -157,3 +157,12 @@ or release parity. Released SDK adoption and all 12 actual Linux native cases
 pass in [E-JOB-011](../history/E-JOB-011.md) and
 [E-JOB-012](../history/E-JOB-012.md). The isolated macOS Keychain journey
 remains pending.
+
+Legacy macOS file-based Keychain ACLs can ignore query-only authentication UI
+suppression. LD-JOB-008 MUST execute each background read in a bounded one-read
+child of the same signed executable, before host/UI initialization. Only that
+child MAY disable process-wide Keychain interaction; the foreground host MUST
+retain its existing policy. Requests and bounded secret replies use private
+pipes, never command arguments, logs or persistent files. Invalid helper input,
+oversized output, process failure and timeout MUST fail closed and reap the
+child. No plugin-supplied executable or credential namespace is admitted.
