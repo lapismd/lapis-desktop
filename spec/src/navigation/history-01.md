@@ -241,3 +241,5 @@
 - [Version Desktop preview 202611.29.0-rc.1](../history/E-RELEASE-034.md)
 
 - [Integrate current preview main into API adoption](../history/E-JOB-023.md)
+
+- [Record the protected-main CI comparison](../history/E-JOB-024.md)
