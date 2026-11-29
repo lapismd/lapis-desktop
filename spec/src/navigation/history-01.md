@@ -228,4 +228,22 @@
 - [Authenticate the unattended credential parent](../history/E-JOB-014.md)
 - [Join catalog readiness and actual portal exit](../history/E-JOB-016.md)
 - [Correct actual macOS custody metadata without replay](../history/E-JOB-017.md)
+
+- [Join operation parent-selector entry](../history/E-JOB-018.md)
+
+- [Parent-selector qualification supplement](../history/E-JOB-020.md)
+
+- [Adopt published metadata-domain filtering](../history/E-JOB-019.md)
+
+- [Require the adopted API in released cohort guards](../history/E-JOB-021.md)
+
+- [Require the adopted API lock context](../history/E-JOB-022.md)
 - [Version Desktop preview 202611.29.0-rc.1](../history/E-RELEASE-034.md)
+
+- [Integrate current preview main into API adoption](../history/E-JOB-023.md)
+
+- [Record the protected-main CI comparison](../history/E-JOB-024.md)
+
+- [Resolve parent-selector navigation against current main](../history/E-JOB-025.md)
+
+- [Retain every parent during evidence validation](../history/E-JOB-026.md)

@@ -91,15 +91,15 @@ canonical architecture audits reject other implementation files. Moves update
 spec-first mappings and their regression cases without old-path re-exports,
 path-routing attributes or weaker unsafe-code boundaries.
 
-Evidence uses a JSON metadata block inside readable Markdown. Record independent
-runs and all failed attempts. An appended record may resolve an older failure;
-it cannot rewrite that result. Use `enclosing-change` for evidence in the change
-being verified rather than inventing a future commit hash. Evidence paths
-resolve against current files, actual base-revision deletions, or an immutable
-record's enclosing ancestry, including earlier deletion parents. Fresh evidence
-cannot claim an unrelated historical path. Historical lookup rejects later-only
-or missing paths; removing an obsolete component does not authorize rewriting
-its old evidence.
+Evidence uses one JSON metadata block in Markdown. Record independent runs and
+all failed attempts. An appended record may resolve an older failure; it cannot
+rewrite that result. Use `enclosing-change` for the verified change; never
+invent a future commit hash. Paths resolve against current files, actual base
+deletions, or an immutable record's enclosing ancestry, including earlier
+deletion parents. Both validation modes MUST retain every parent and the
+explicit base. Fresh evidence cannot claim unrelated historical paths. Lookup
+rejects later-only or missing paths. Removing obsolete components does not
+authorize rewriting old evidence.
 
 ## Change map
 
@@ -349,12 +349,12 @@ Seeding stays exclusive; ordinary AI execution remains unavailable.
 
 CLI preparation stages pinned CLI 2.9.2 with source/checksum identity; native
 engine pins stay fixed. Packaging checks the resource and exact main-window
-grants. Patched localization intake selects API 0.6.14, UI 0.2.8 and direct
+grants. Metadata-domain intake on main selects API 0.6.20, UI 0.2.8 and direct
 i18next ^26.3.4 through registry ranges.
 [E-DEPENDENCIES-020](../history/E-DEPENDENCIES-020.md) records the audit gate;
 [E-RETIRE-014](../history/E-RETIRE-014.md) preserves other cohort boundaries,
 while [E-RETIRE-016](../history/E-RETIRE-016.md) removes retired fixture
-commands. The peer guard checks it and one API context (E-REPO-059). Native
+commands. The peer guard checks API 0.6.20 and one locked API context. Native
 Notes stays pinned; earlier UI archives remain historical evidence.
 [Native acceptance](native-acceptance.md) includes `api --sync` and isolated
 custody probes; source/hash guards remain.

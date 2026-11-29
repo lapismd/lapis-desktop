@@ -112,7 +112,7 @@ export function evidenceFindings(
   // its immutable receipts. Never choose one side of a merge as authoritative.
   const anchors = new Set([
     ...revisions(base),
-    ...(checkRevision ? revisions(`parents(${head})`) : []),
+    ...revisions(`parents(${checkRevision ? head : "@"})`),
   ]);
   if (!anchors.size) throw new Error("Evidence base resolved to no revisions.");
   const trees = new Map(
@@ -141,7 +141,7 @@ export function evidenceFindings(
   );
   errors.push(
     ...evidenceFileErrors(evidence, new Set(files), previousFiles, (path) =>
-      historicalFiles(root, base, path),
+      historicalFiles(root, [...anchors].join(" | "), path),
     ),
   );
   if (checkRevision) {

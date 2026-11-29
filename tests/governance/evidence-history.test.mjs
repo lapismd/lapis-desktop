@@ -169,3 +169,44 @@ test("inherited receipts cannot cover new changes made after a merge", (context)
     mergedFindings(f).includes("src/right.ts: no fresh evidence coverage."),
   );
 });
+
+test("read-only evidence retains merge-parent deletion history without admitting invented files", (context) => {
+  const f = fixture(context, ["src/retired.ts"]);
+  const base = f.jj("log", "-r", "@-", "--no-graph", "-T", "commit_id").trim();
+  f.jj("new", base, "-m", "Source retained only on the left parent");
+  f.write("src/parent-only.ts", "export const parentOnly = true;\n");
+  f.jj("commit", "-m", "Qualify the source parent");
+  const left = f.jj("log", "-r", "@-", "--no-graph", "-T", "commit_id").trim();
+  f.jj("new", base, "-m", "Independent right base");
+  f.write("src/right.ts", "export const right = true;\n");
+  f.jj("commit", "-m", "Qualify the explicit base");
+  const right = f.jj("log", "-r", "@-", "--no-graph", "-T", "commit_id").trim();
+  f.jj("new", left, right, "-m", "Merge and retire left-only source");
+  rmSync(join(f.root, "src/parent-only.ts"));
+  const record = JSON.parse(
+    readFileSync(join(f.root, "spec/src/history/E-TEST-001.md"), "utf8")
+      .split("```json\n")[1]
+      .split("\n```")[0],
+  );
+  record.id = "E-TEST-004";
+  record.files = ["src/parent-only.ts"];
+  const writeReceipt = () =>
+    f.write(
+      "spec/src/history/E-TEST-004.md",
+      "# Merge receipt\n\n```json\n" +
+        JSON.stringify(record, null, 2) +
+        "\n```\n",
+    );
+  writeReceipt();
+  f.jj("commit", "-m", "Record actual merge-parent deletion");
+  assert.deepEqual(
+    evidenceFindings(f.root, { checkRevision: false, base: right }).errors,
+    [],
+  );
+  record.files = ["src/never-existed.ts"];
+  writeReceipt();
+  assert.deepEqual(
+    evidenceFindings(f.root, { checkRevision: false, base: right }).errors,
+    ["E-TEST-004: evidence names missing file src/never-existed.ts."],
+  );
+});
