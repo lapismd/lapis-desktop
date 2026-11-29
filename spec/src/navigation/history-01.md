@@ -228,3 +228,4 @@
 - [Authenticate the unattended credential parent](../history/E-JOB-014.md)
 - [Join catalog readiness and actual portal exit](../history/E-JOB-016.md)
 - [Correct actual macOS custody metadata without replay](../history/E-JOB-017.md)
+- [Version Desktop preview 202611.29.0-rc.1](../history/E-RELEASE-034.md)
