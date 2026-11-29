@@ -1,4 +1,4 @@
-# Desktop AI and optional compute — [diagnostics](native-acceptance.md)
+# Desktop AI and optional compute — [diagnostics](native-acceptance.md) — [Catalog fixtures](../history/E-JOB-016.md)
 
 Core chat retains History and exact scope/conversation reuse; restoration never
 submits. E-CORE-022 qualifies fixture/native adoption; E-CORE-025 seals runner

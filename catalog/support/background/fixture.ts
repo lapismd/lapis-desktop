@@ -1,4 +1,5 @@
 import type { App } from "@lapis-notes/api";
+import { AiPlugin } from "../../../src/components/ai/plugin/ai-plugin.ts";
 import { nativeNotesPorts } from "../ai/native-notes.ts";
 import { operationFixture } from "../repository/operations.ts";
 import { CommandWorkerError } from "../../../src/lib/ai/commands/parser-port.ts";
@@ -25,6 +26,12 @@ export function backgroundFixture(failParsing = false) {
     },
     releaseCommands: commands.release,
     releaseHistory: history.release,
+    async settleCommands() {
+      const plugin = ports.app?.plugins.plugins.get("ai");
+      if (!(plugin instanceof AiPlugin))
+        throw new Error("AI fixture is unavailable");
+      await plugin.application.operations.settle();
+    },
     release() {
       commands.release();
       history.release();

@@ -108,3 +108,7 @@ Snapshot acceptance MUST scope the marked operation row in the Operation graph
 and await a visible Snapshot list item in its Operation tags. Design Core's
 inert measurement copies are not displayed metadata and cannot qualify this
 assertion. The tag's exact label and visibility remain required.
+
+Catalog revision-picker interactions MUST join the published portal render frame
+and entry animation before asserting visibility and selecting an exact revision.
+Selection and portal-removal assertions remain required.

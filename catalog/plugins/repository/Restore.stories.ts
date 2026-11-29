@@ -21,21 +21,30 @@ async function open(element: HTMLElement) {
     await panel.findByRole("button", { name: "Restore this file version" }),
   );
   const body = within(element.ownerDocument.body);
-  const dialog = within(await body.findByRole("alertdialog"));
+  const dialogElement = await body.findByRole("alertdialog");
+  const dialog = within(dialogElement);
   await waitFor(() =>
     expect(
       dialog.getByText(/safety checkpoint saves your current files/),
     ).toBeVisible(),
   );
-  return { body, dialog };
+  return { body, dialog, dialogElement };
+}
+async function closed(element: HTMLElement, dialog: HTMLElement) {
+  const body = within(element.ownerDocument.body);
+  await waitFor(() => {
+    expect(body.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(dialog).not.toBeInTheDocument();
+    expect(getComputedStyle(element.ownerDocument.body).pointerEvents).not.toBe(
+      "none",
+    );
+  });
 }
 export const SafetyCheckpoint: StoryObj = {
   play: async ({ canvasElement }) => {
-    const { body, dialog } = await open(canvasElement);
+    const { dialog, dialogElement } = await open(canvasElement);
     await userEvent.click(dialog.getByRole("button", { name: "Restore file" }));
-    await waitFor(() =>
-      expect(body.queryByRole("alertdialog")).not.toBeInTheDocument(),
-    );
+    await closed(canvasElement, dialogElement);
     await expect(
       canvasElement.querySelector("[data-restored-file]"),
     ).toHaveAttribute("data-restored-file", "Welcome.md");
@@ -44,15 +53,13 @@ export const SafetyCheckpoint: StoryObj = {
 export const LostResponseAndRetry: StoryObj = {
   args: { scenario: "failed" },
   play: async ({ canvasElement }) => {
-    const { body, dialog } = await open(canvasElement);
+    const { body, dialog, dialogElement } = await open(canvasElement);
     await userEvent.click(dialog.getByRole("button", { name: "Restore file" }));
     await expect(
       await body.findByText("Restore response was lost"),
     ).toBeVisible();
     await userEvent.click(dialog.getByRole("button", { name: "Restore file" }));
-    await waitFor(() =>
-      expect(body.queryByRole("alertdialog")).not.toBeInTheDocument(),
-    );
+    await closed(canvasElement, dialogElement);
     await waitFor(() =>
       expect(
         body.queryByText("Restore response was lost"),
@@ -72,7 +79,8 @@ export const WholeVaultSafetyCheckpoint: StoryObj = {
       await panel.findByRole("button", { name: "Restore vault…" }),
     );
     const body = within(canvasElement.ownerDocument.body);
-    const dialog = within(await body.findByRole("alertdialog"));
+    const dialogElement = await body.findByRole("alertdialog");
+    const dialog = within(dialogElement);
     await waitFor(() =>
       expect(
         dialog.getByText(/2 files added, 3 changed and 1 removed/),
@@ -81,24 +89,20 @@ export const WholeVaultSafetyCheckpoint: StoryObj = {
     await userEvent.click(
       dialog.getByRole("button", { name: "Restore vault" }),
     );
-    await waitFor(() =>
-      expect(body.queryByRole("alertdialog")).not.toBeInTheDocument(),
-    );
+    await closed(canvasElement, dialogElement);
     await expect(
       canvasElement.querySelector("[data-restored-checkpoint]"),
     ).not.toBeNull();
   },
 };
 async function recover(element: HTMLElement) {
-  const { body, dialog } = await open(element);
+  const { body, dialog, dialogElement } = await open(element);
   await userEvent.click(dialog.getByRole("button", { name: "Restore file" }));
   await expect(
     await body.findByText("Restore response was lost"),
   ).toBeVisible();
   await userEvent.click(dialog.getByRole("button", { name: "Cancel" }));
-  await waitFor(() =>
-    expect(body.queryByRole("alertdialog")).not.toBeInTheDocument(),
-  );
+  await closed(element, dialogElement);
   const workspace = getWorkspaceHostBinding(
     historyContext(element).app.workspace,
   ).controller.workspace;
@@ -119,22 +123,21 @@ async function recover(element: HTMLElement) {
     expect(getComputedStyle(historyButton).pointerEvents).not.toBe("none"),
   );
   await userEvent.click(historyButton);
-  const recovery = within(await body.findByRole("alertdialog"));
+  const recoveryElement = await body.findByRole("alertdialog");
+  const recovery = within(recoveryElement);
   await waitFor(() =>
     expect(recovery.getByText(/earlier restore was interrupted/)).toBeVisible(),
   );
-  return { body, recovery };
+  return { body, recovery, recoveryElement };
 }
 export const InterruptedRestore: StoryObj = {
   args: { scenario: "failed" },
   play: async ({ canvasElement }) => {
-    const { body, recovery } = await recover(canvasElement);
+    const { body, recovery, recoveryElement } = await recover(canvasElement);
     await userEvent.click(
       recovery.getByRole("button", { name: "Restore file" }),
     );
-    await waitFor(() =>
-      expect(body.queryByRole("alertdialog")).not.toBeInTheDocument(),
-    );
+    await closed(canvasElement, recoveryElement);
     await waitFor(() =>
       expect(
         body.queryByText("Restore response was lost"),
@@ -145,13 +148,11 @@ export const InterruptedRestore: StoryObj = {
 export const KeepCurrentFiles: StoryObj = {
   args: { scenario: "failed" },
   play: async ({ canvasElement }) => {
-    const { body, recovery } = await recover(canvasElement);
+    const { body, recovery, recoveryElement } = await recover(canvasElement);
     await userEvent.click(
       recovery.getByRole("button", { name: "Keep current files" }),
     );
-    await waitFor(() =>
-      expect(body.queryByRole("alertdialog")).not.toBeInTheDocument(),
-    );
+    await closed(canvasElement, recoveryElement);
     await expect(
       canvasElement.querySelector("[data-kept-current]"),
     ).toHaveAttribute("data-kept-current", "true");

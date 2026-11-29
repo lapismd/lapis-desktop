@@ -222,3 +222,5 @@
 - [Final Core and native bank intake](../history/E-JOB-012.md)
 - [Isolate unattended legacy Keychain reads](../history/E-JOB-013.md)
 - [Authenticate the unattended credential parent](../history/E-JOB-014.md)
+- [Join catalog readiness and actual portal exit](../history/E-JOB-016.md)
+- [Correct actual macOS custody metadata without replay](../history/E-JOB-017.md)

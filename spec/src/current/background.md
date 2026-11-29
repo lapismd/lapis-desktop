@@ -168,8 +168,9 @@ bundle's source/hash receipt and verifies Keychain replacement/removal and
 noninteractive unavailable reads. Its local OS receipt does not establish hosted
 or release parity. Released SDK adoption and all 12 actual Linux native cases
 pass in [E-JOB-011](../history/E-JOB-011.md) and
-[E-JOB-012](../history/E-JOB-012.md). The isolated macOS Keychain journey
-remains pending.
+[E-JOB-012](../history/E-JOB-012.md). The actual isolated macOS Keychain journey
+passes in [E-JOB-017](../history/E-JOB-017.md), including parent authentication,
+rotation, removal and noninteractive ACL refusal.
 
 Legacy macOS file-based Keychain ACLs can ignore query-only authentication UI
 suppression. LD-JOB-008 MUST execute each background read in a bounded one-read
