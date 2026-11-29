@@ -243,3 +243,7 @@
 - [Integrate current preview main into API adoption](../history/E-JOB-023.md)
 
 - [Record the protected-main CI comparison](../history/E-JOB-024.md)
+
+- [Resolve parent-selector navigation against current main](../history/E-JOB-025.md)
+
+- [Retain every parent during evidence validation](../history/E-JOB-026.md)

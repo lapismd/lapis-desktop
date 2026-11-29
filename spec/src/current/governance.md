@@ -91,15 +91,15 @@ canonical architecture audits reject other implementation files. Moves update
 spec-first mappings and their regression cases without old-path re-exports,
 path-routing attributes or weaker unsafe-code boundaries.
 
-Evidence uses a JSON metadata block inside readable Markdown. Record independent
-runs and all failed attempts. An appended record may resolve an older failure;
-it cannot rewrite that result. Use `enclosing-change` for evidence in the change
-being verified rather than inventing a future commit hash. Evidence paths
-resolve against current files, actual base-revision deletions, or an immutable
-record's enclosing ancestry, including earlier deletion parents. Fresh evidence
-cannot claim an unrelated historical path. Historical lookup rejects later-only
-or missing paths; removing an obsolete component does not authorize rewriting
-its old evidence.
+Evidence uses one JSON metadata block in Markdown. Record independent runs and
+all failed attempts. An appended record may resolve an older failure; it cannot
+rewrite that result. Use `enclosing-change` for the verified change; never
+invent a future commit hash. Paths resolve against current files, actual base
+deletions, or an immutable record's enclosing ancestry, including earlier
+deletion parents. Both validation modes MUST retain every parent and the
+explicit base. Fresh evidence cannot claim unrelated historical paths. Lookup
+rejects later-only or missing paths. Removing obsolete components does not
+authorize rewriting old evidence.
 
 ## Change map
 
