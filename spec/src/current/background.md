@@ -116,6 +116,19 @@ also include the fresh-App safe-mode drain and re-enable journey.
 | LD-JOB-007 | macOS job credentials MUST remain in native Keychain custody, scoped to the installation profile, vault, plugin and job. Job controls MUST accept write-only replacement/removal and return status without stored values. Existing foreground plugin credential behavior MUST remain unchanged.      |
 | LD-JOB-008 | Unattended credential reads MUST use a noninteractive per-query policy. Locked or unavailable custody MUST fail closed. Unsupported platforms MUST report native custody unavailable without falling back to renderer or plaintext persistence.                                                      |
 
+## Registry intake
+
+Published API `^0.6.19` and Workspace `^0.4.12` provide background-network
+controls. [E-JOB-012](../history/E-JOB-012.md) binds one immutable Core pin,
+accepted only on merged Server main. SDK overlays cannot qualify adoption. API
+0.6.19's late-admission leave repair and registry/native qualification are
+tracked in [E-JOB-014](../history/E-JOB-014.md).
+
+Background jobs and credentials MUST share one Server revision across Core,
+Protocol, Content, CLI and native fixtures. Keychain identities stay unchanged.
+The reviewed helper regenerates SDK projection shape; other ranges, registry
+integrities and private source pins remain unchanged.
+
 ## Native Linux qualification
 
 The explicit `pnpm test:plugin-jobs:native` lane MUST run in an unprivileged
@@ -166,3 +179,14 @@ retain its existing policy. Requests and bounded secret replies use private
 pipes, never command arguments, logs or persistent files. Invalid helper input,
 oversized output, process failure and timeout MUST fail closed and reap the
 child. No plugin-supplied executable or credential namespace is admitted.
+
+Before Keychain access, that helper MUST validate both its own active code and
+its kernel-identified parent's active code against the same architecture's
+CodeDirectory hash, and recheck parent continuity. An identifier, executable
+path or caller-provided namespace alone MUST NOT authenticate the parent.
+Malformed or legacy requests and foreign parents MUST receive only refusal. The
+host MAY cache a bounded read-only code-signature inspection; its child MUST
+receive a cleared environment. Every inspection/read subprocess MUST be bounded,
+drained and reaped. Native acceptance MUST attempt both legacy and current
+helper requests from a foreign process against an actual disposable credential,
+then retain all positive host/network/custody assertions.

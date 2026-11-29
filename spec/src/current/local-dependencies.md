@@ -1,13 +1,8 @@
 # Local dependency intake
 
-The background-network intake selects published API `^0.6.18` and Workspace
-`^0.4.12`. [E-JOB-012](../history/E-JOB-012.md) binds one immutable Core pin.
-Accept it only on merged Server main; SDK overlays cannot qualify adoption.
-
-Background jobs and credentials MUST share one Server revision across Core,
-Protocol, Content, CLI and native fixtures. Keychain identities stay unchanged.
-The reviewed helper regenerates SDK projection shape; other ranges, registry
-integrities and private source pins remain unchanged.
+The [background registry intake](background.md#registry-intake) owns the
+released API/Workspace tuple, shared Core pin, projection and consumer
+qualification.
 
 The shared-AI retirement intake used released API ^0.6.9, UI ^0.2.5 and App
 Profile ^0.2.6 through normal npm ranges. [E-CLI-008](../history/E-CLI-008.md)

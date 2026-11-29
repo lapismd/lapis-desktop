@@ -17,8 +17,13 @@ import { spawnSync } from "node:child_process";
 import { notificationSession } from "./notification-session.mjs";
 import { nativeLaneGate } from "../../scripts/macos-native-lanes.mjs";
 import { dirname, isAbsolute } from "node:path";
+import {
+  credentialExecutableIdentity,
+  assertForeignCredentialReaderRefused,
+} from "./credential-helper.mjs";
 
 let verifiedBuild;
+let executableCodeHash;
 if (process.platform === "darwin") {
   const gate = nativeLaneGate();
   if (!gate.ok) throw Error(gate.reason);
@@ -48,6 +53,7 @@ if (process.platform === "darwin") {
       .status,
     0,
   );
+  executableCodeHash = credentialExecutableIdentity(binary);
 }
 async function networkSession(name, root, binary) {
   if (process.platform === "darwin")
@@ -336,6 +342,12 @@ test("native network jobs survive window detach and cold restart with opaque cus
       credentialId: "bank",
       value: keys[0],
     });
+    assertForeignCredentialReaderRefused(
+      process.env.LAPIS_DESKTOP_ACCEPTANCE_BINARY,
+      service,
+      executableCodeHash,
+    );
+    receipt.steps.push("Foreign command-line credential reader refused");
   } else {
     assert.equal(job.credentials[0].configured, false);
     assert.match(

@@ -5,7 +5,7 @@ use std::io::{Read, Write};
 #[cfg(target_os = "macos")]
 use std::process::{Command, Stdio};
 #[cfg(target_os = "macos")]
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use zeroize::Zeroizing;
 
 pub const ARGUMENT: &str = "--background-credential-read";
@@ -16,58 +16,26 @@ const DEADLINE: Duration = Duration::from_secs(3);
 #[cfg(target_os = "macos")]
 pub(super) fn read(service: &str, name: &str) -> Result<Option<Vec<u8>>, CredentialError> {
     let executable = std::env::current_exe().map_err(|_| CredentialError::Unavailable)?;
-    let mut child = Command::new(executable)
+    let identity = super::unattended_parent::identity()?;
+    let request = serde_json::to_vec(&(service, name, identity))
+        .map_err(|_| CredentialError::InvalidInput)?;
+    let child = Command::new(executable)
         .arg(ARGUMENT)
+        .env_clear()
+        .env("PATH", "/usr/bin:/bin")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
         .map_err(|_| CredentialError::Unavailable)?;
-    let result = (|| {
-        let request =
-            serde_json::to_vec(&(service, name)).map_err(|_| CredentialError::InvalidInput)?;
-        child
-            .stdin
-            .take()
-            .ok_or(CredentialError::Unavailable)?
-            .write_all(&request)
-            .map_err(|_| CredentialError::Unavailable)?;
-        let output = child.stdout.take().ok_or(CredentialError::Unavailable)?;
-        // Drain concurrently: an allowed secret can exceed the OS pipe capacity.
-        let reader = std::thread::spawn(move || {
-            let mut bytes = Zeroizing::new(Vec::new());
-            output
-                .take((MAX_SECRET_BYTES + 2) as u64)
-                .read_to_end(&mut bytes)?;
-            Ok::<_, std::io::Error>(bytes)
-        });
-        let start = Instant::now();
-        let status = loop {
-            match child.try_wait() {
-                Ok(Some(status)) => break Some(status),
-                Ok(None) if start.elapsed() < DEADLINE => {
-                    std::thread::sleep(Duration::from_millis(10));
-                }
-                _ => {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    break None;
-                }
-            }
-        };
-        let bytes = reader
-            .join()
-            .map_err(|_| CredentialError::Unavailable)?
-            .map_err(|_| CredentialError::Unavailable)?;
-        if !status.is_some_and(|status| status.success()) {
-            return Err(CredentialError::Locked);
-        }
-        decode(&bytes)
-    })();
-    // Also reap on a broken input pipe or an unexpected helper failure.
-    let _ = child.kill();
-    let _ = child.wait();
-    result
+    let bytes = super::unattended_process::capture(
+        child,
+        Some(&request),
+        super::unattended_process::Output::Stdout,
+        MAX_SECRET_BYTES + 1,
+        DEADLINE,
+    )?;
+    decode(&bytes)
 }
 
 #[cfg(any(target_os = "macos", test))]
@@ -87,17 +55,22 @@ pub fn run() -> std::io::Result<()> {
         .take(MAX_REQUEST + 1)
         .read_to_end(&mut request)?;
     let value = if request.len() as u64 <= MAX_REQUEST {
-        serde_json::from_slice::<(String, String)>(&request).ok()
+        serde_json::from_slice::<(String, String, String)>(&request).ok()
     } else {
         None
     };
-    let Some((service, name)) = value.filter(|(service, name)| {
+    let Some((service, name, code_hash)) = value.filter(|(service, name, code_hash)| {
         service.starts_with("org.lapismd.desktop.job-secrets.v1.")
             && service.len() <= 512
             && SecretName::new(name).is_ok()
+            && valid_code_hash(code_hash)
     }) else {
         return std::io::stdout().write_all(&[3]);
     };
+    #[cfg(target_os = "macos")]
+    if super::unattended_parent::verify(&code_hash).is_err() {
+        return std::io::stdout().write_all(&[3]);
+    }
     #[cfg(target_os = "macos")]
     let result = {
         // This guard lives only in the one-read child, never in the host.
@@ -110,7 +83,7 @@ pub fn run() -> std::io::Result<()> {
     };
     #[cfg(not(target_os = "macos"))]
     let result = {
-        let _ = (service, name);
+        let _ = (service, name, code_hash);
         Err::<Option<Vec<u8>>, _>(CredentialError::Unavailable)
     };
     let mut output = std::io::stdout().lock();
@@ -129,9 +102,26 @@ pub fn run() -> std::io::Result<()> {
     }
 }
 
+pub(super) fn valid_code_hash(hash: &str) -> bool {
+    hash.len() == 40 && hash.bytes().all(|byte| byte.is_ascii_hexdigit())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn code_identity_claim_cannot_inject_a_requirement() {
+        assert!(valid_code_hash(&"a".repeat(40)));
+        for value in [
+            "a".repeat(39),
+            "a".repeat(41),
+            "g".repeat(40),
+            "a\" or true".into(),
+        ] {
+            assert!(!valid_code_hash(&value));
+        }
+    }
 
     #[test]
     fn helper_protocol_fails_closed_on_truncation_and_oversized_output() {

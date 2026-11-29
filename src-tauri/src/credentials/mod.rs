@@ -132,3 +132,8 @@ pub use background::background_job_scope;
 
 #[doc(hidden)]
 pub mod unattended;
+
+#[cfg(target_os = "macos")]
+mod unattended_parent;
+#[cfg(any(target_os = "macos", all(test, unix)))]
+mod unattended_process;
