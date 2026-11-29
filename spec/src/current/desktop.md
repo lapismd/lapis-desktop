@@ -336,11 +336,10 @@ Published preview: [2026.31.6-rc.5](../history/E-JOB-005.md).
 
 Preview intent: awaiting its reviewed version PR.
 
-Release `2026.31.6-rc.2` retains complete non-publishing three-platform
-candidate qualification in [E-CLI-007](../history/E-CLI-007.md).
+Release `2026.31.6-rc.2` retains non-publishing three-platform qualification in
+[E-CLI-007](../history/E-CLI-007.md).
 
-Shared remotes retain main-window/vault admission, Core operations and OS
-custody (LD-DESK-003). E-REPO-059 separates transport, catalog and distribution
-gates.
+Shared remotes retain main-window/vault admission and OS custody (LD-DESK-003).
+E-REPO-059 separates transport, catalog and distribution gates.
 
 [Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md).
