@@ -27,8 +27,8 @@ import {
 
 const target = "aarch64-unknown-linux-gnu";
 const identity = {
-  version: "2026.31.6-rc.1",
-  tag: "desktop-v2026.31.6-rc.1",
+  version: "202611.29.0-rc.1",
+  tag: "desktop-v202611.29.0-rc.1",
   sourceCommit: "a".repeat(40),
 };
 function elf(machine = 183) {

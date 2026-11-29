@@ -3,12 +3,39 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { changesetBin } from "./changesets.mjs";
+import { bundleVersionPattern, parsePreviewVersion } from "./contract.mjs";
 
-export function nextPreviewVersion(version) {
-  const match = /^(20\d{2}\.\d+\.\d+)-rc\.([1-9]\d*)$/.exec(version);
-  if (!match || !Number.isSafeInteger(Number(match[2]) + 1))
-    throw Error("A valid existing preview version is required");
-  return `${match[1]}-rc.${Number(match[2]) + 1}`;
+export function nextPreviewVersion(version, date = new Date()) {
+  const current = parsePreviewVersion(version);
+  if (!(date instanceof Date) || Number.isNaN(date.getTime()))
+    throw Error("A valid UTC version date is required");
+  const year = date.getUTCFullYear();
+  const month = date.getUTCMonth() + 1;
+  const day = date.getUTCDate();
+  const prefix = `${year}${String(month).padStart(2, "0")}.${day}.0`;
+  if (current.format === "calendar") {
+    const currentDay = Date.UTC(current.year, current.month - 1, current.day);
+    const versionDay = Date.UTC(year, month - 1, day);
+    if (versionDay < currentDay)
+      throw Error("UTC version date cannot move backwards");
+    if (versionDay === currentDay) {
+      const rc = current.rc + 1;
+      if (!Number.isSafeInteger(rc))
+        throw Error("Preview release candidate number is too large");
+      return `${prefix}-rc.${rc}`;
+    }
+  }
+  return `${prefix}-rc.1`;
+}
+
+export function nextBundleVersion(version) {
+  if (!bundleVersionPattern.test(version))
+    throw Error("A valid numeric macOS bundle version is required");
+  const parts = version.split(".").map(Number);
+  parts[2] += 1;
+  if (!parts.every(Number.isSafeInteger))
+    throw Error("macOS bundle version is too large");
+  return parts.join(".");
 }
 export function releasePlan(root = process.cwd()) {
   if (
@@ -33,10 +60,12 @@ export function releasePlan(root = process.cwd()) {
     throw Error("Only the Desktop preview package may be versioned");
   return plan;
 }
-export function versionDesktop(root = process.cwd()) {
+export function versionDesktop(root = process.cwd(), date = new Date()) {
   const read = (p) => readFileSync(join(root, p), "utf8");
   const pkg = JSON.parse(read("package.json")),
-    version = nextPreviewVersion(pkg.version);
+    version = nextPreviewVersion(pkg.version, date),
+    overlay = JSON.parse(read("src-tauri/tauri.preview.conf.json")),
+    bundleVersion = nextBundleVersion(overlay.bundle?.macOS?.bundleVersion);
   for (const [path, pattern] of [
     [
       "src-tauri/Cargo.toml",
@@ -53,8 +82,7 @@ export function versionDesktop(root = process.cwd()) {
   }
   if (
     JSON.parse(read("src-tauri/tauri.conf.json")).version !== pkg.version ||
-    JSON.parse(read("src-tauri/tauri.preview.conf.json")).bundle?.macOS
-      ?.bundleVersion !== pkg.version.split("-rc.")[0]
+    !bundleVersionPattern.test(overlay.bundle?.macOS?.bundleVersion)
   )
     throw Error("Desktop bundle version preflight failed");
   const plan = releasePlan(root);
@@ -76,7 +104,7 @@ export function versionDesktop(root = process.cwd()) {
   json("src-tauri/tauri.conf.json", (v) => (v.version = version));
   json(
     "src-tauri/tauri.preview.conf.json",
-    (v) => (v.bundle.macOS.bundleVersion = version.split("-rc.")[0]),
+    (v) => (v.bundle.macOS.bundleVersion = bundleVersion),
   );
   for (const [p, pattern] of [
     [
@@ -106,6 +134,7 @@ export function versionDesktop(root = process.cwd()) {
   );
   return {
     version,
+    bundleVersion,
     previousVersion: pkg.version,
     changesets: plan.changesets.map((c) => c.id),
   };

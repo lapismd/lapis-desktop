@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-export function versionEvidence({ version, changesets }, root = process.cwd()) {
+export function versionEvidence(
+  { version, bundleVersion, changesets },
+  root = process.cwd(),
+) {
   if (!changesets.every((id) => /^[a-z0-9-]+$/.test(id)))
     throw Error("Invalid Changeset identity");
   const history = join(root, "spec/src/history");
@@ -27,14 +30,18 @@ export function versionEvidence({ version, changesets }, root = process.cwd()) {
   const edit = (p, fn) =>
     writeFileSync(join(root, p), fn(readFileSync(join(root, p), "utf8")));
   edit("spec/src/current/desktop.md", (s) => {
-    const anchor =
+    const intent =
       /^Preview intent: (?:awaiting its reviewed version PR\.|\[[^\n]+\]\(\.\.\/history\/E-RELEASE-\d+\.md\) \(pending\)\.)$/gm;
-    if ([...s.matchAll(anchor)].length !== 1)
+    const replacement = `Preview intent: [${version}](../history/${id}.md) (pending).`;
+    const intents = [...s.matchAll(intent)];
+    if (intents.length > 1)
       throw Error("Missing or ambiguous version intent anchor");
-    return s.replace(
-      anchor,
-      `Preview intent: [${version}](../history/${id}.md) (pending).`,
-    );
+    if (intents.length === 1) return s.replace(intent, replacement);
+    const published =
+      /^Published preview: \[[^\n]+\]\(\.\.\/history\/[^)\n]+\)\.$/gm;
+    if ([...s.matchAll(published)].length !== 1)
+      throw Error("Missing or ambiguous version intent anchor");
+    return s.replace(published, (line) => `${line}\n\n${replacement}`);
   });
   edit("spec/src/current/governance.md", (s) =>
     s.replace(
@@ -56,7 +63,7 @@ export function versionEvidence({ version, changesets }, root = process.cwd()) {
     requirements: ["LD-REL-001", "LD-REL-004"],
     files,
     contractReview:
-      "Changesets consumes reviewed Desktop release notes and advances only the existing preview rc number. Package, Cargo, lock, Tauri and bundle versions are synchronized; no npm package or stable cutover is authorized.",
+      "Changesets consumes reviewed Desktop release notes and advances the UTC calendar preview: a new date starts rc.1 and the same date increments rc.N. Package, Cargo, lock and Tauri public versions stay synchronized while the numeric Apple bundle version advances independently; no npm package or stable cutover is authorized.",
     acceptanceReview:
       "Version preparation is not release acceptance. Full exact-source CI, candidate packaging, native Linux Homebrew qualification and immutable-publication verification must pass after this PR merges.",
     runs: [
@@ -71,6 +78,7 @@ export function versionEvidence({ version, changesets }, root = process.cwd()) {
       node: process.versions.node,
       changesets: "3.0.3",
       candidate: version,
+      macOSBundle: bundleVersion,
     },
     remaining: [
       "Full exact-source CI and candidate/native installation qualification",

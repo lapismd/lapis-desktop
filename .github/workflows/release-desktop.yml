@@ -22,7 +22,7 @@ on:
         required: false
       tag:
         description:
-          Exact published desktop-v<CalVer>-rc.<N> tag for tap recovery
+          Exact published desktop-v<YYYYMM.D.0-rc.N> tag for tap recovery
         type: string
         required: false
 permissions:
@@ -33,7 +33,7 @@ concurrency:
   group: desktop-preview-release
   cancel-in-progress: false
 env:
-  HOMEBREW_TAP_REF: 2dffdb8d056dce83a3dfb52a46277185b57c941e
+  HOMEBREW_TAP_REF: 4939879eef82a33e6feda6a0255c162898cdf3a8
 jobs:
   ci-tools:
     name: Prepare verified CI tools

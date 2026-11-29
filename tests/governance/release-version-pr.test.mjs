@@ -30,19 +30,19 @@ function fixture({ moved = false, unrelated = false } = {}) {
 test("version PR binds generated file contents and consumed notes to exact main", async (t) => {
   const root = mkdtempSync(join(tmpdir(), "desktop-version-pr-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  writeFileSync(join(root, "package.json"), '{"version":"2026.31.6-rc.3"}\n');
+  writeFileSync(join(root, "package.json"), '{"version":"202611.29.0-rc.1"}\n');
   const f = fixture();
   await openVersionPR(
     source,
     ["package.json", ".changeset/note.md"],
-    "2026.31.6-rc.3",
+    "202611.29.0-rc.1",
     f.request,
     root,
   );
   const tree = f.calls.find((c) => c.path.endsWith("/git/trees")).body;
   assert.equal(tree.base_tree, "base-tree");
   assert.equal(tree.tree[1].sha, null);
-  assert.equal(JSON.parse(tree.tree[0].content).version, "2026.31.6-rc.3");
+  assert.equal(JSON.parse(tree.tree[0].content).version, "202611.29.0-rc.1");
   assert.deepEqual(
     f.calls.find((c) => c.path.endsWith("/git/commits")).body.parents,
     [source],
@@ -52,7 +52,7 @@ test("moved main and unrelated existing version branch cannot be overwritten", a
   for (const options of [{ moved: true }, { unrelated: true }]) {
     const f = fixture(options);
     await assert.rejects(
-      openVersionPR(source, ["package.json"], "2026.31.6-rc.3", f.request),
+      openVersionPR(source, ["package.json"], "202611.29.0-rc.1", f.request),
     );
     assert.equal(
       f.calls.filter((c) => c.method === "POST" || c.method === "PATCH").length,

@@ -212,6 +212,10 @@
 - [Prepare isolated macOS notification acceptance](../history/E-JOB-004.md)
 
 - [Verify published background-job preview](../history/E-JOB-005.md)
+
+- [Calendar Preview version and tap retirement handoff](../history/E-RELEASE-031.md)
+- [Compact calendar Preview release requirements](../history/E-RELEASE-032.md)
+- [Map the hosted Validator update](../history/E-RELEASE-033.md)
 - [Record notification acceptance release intent](../history/E-JOB-006.md)
 - [Repair notification artifact renderer prerequisite](../history/E-JOB-007.md)
 
@@ -228,3 +232,6 @@
 - [Join operation parent-selector entry](../history/E-JOB-018.md)
 
 - [Parent-selector qualification supplement](../history/E-JOB-020.md)
+- [Version Desktop preview 202611.29.0-rc.1](../history/E-RELEASE-034.md)
+
+- [Resolve parent-selector navigation against current main](../history/E-JOB-025.md)

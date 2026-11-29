@@ -16,11 +16,11 @@ ordinary preview distribution in [E-JOB-005](../history/E-JOB-005.md).
 
 | ID         | Requirement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LD-REL-001 | Changesets version PRs MUST advance synchronized preview candidates; automatic preparation MUST require successful authoritative CI for the identical main commit. Only the latest push/manual attempt MAY qualify; scheduled runs MUST NOT qualify or mask it. Package, Rust and public app versions MUST agree on forward CalVer with an rc suffix; the numeric macOS bundle version MUST equal its base. Preview MUST retain distinct bundle/profile identity without stable URL schemes.                                                                                      |
+| LD-REL-001 | Changesets PRs MUST advance Preview candidates; preparation MUST require successful authoritative CI for the identical main commit. Only the latest push/manual attempt MAY qualify; scheduled runs MUST NOT qualify or mask it. Package, Rust and app versions MUST agree on `YYYYMM.D.0-rc.N` from the UTC date, restarting at rc.1 on a new date; legacy rc versions are predecessor state only. The independently monotonic numeric macOS bundle version MUST retain distinct Preview identity without stable URL schemes.                                                    |
 | LD-REL-002 | Release packaging MUST use ordinary release binaries without e2e instrumentation, release-built bundled AI helpers and CLI and verified pinned private public archives. All preparation, assembly, publication and recovery jobs MUST use the exact tracked Node patch. Nested signing MUST finish before helper checksum inventory; the outer bundle MUST be signed last without changing helper bytes. Build metadata MUST record source/toolchain identities, archive hashes and exact-source Linux CI, including the macOS build-only limitation and existing RC limitations. |
 | LD-REL-003 | Schema-v2 `desktop-manifest.json` MUST bind runtime tauri, channel preview, lapismd/lapis-desktop, source commit and desktop-v tag to canonical versioned macOS ARM64 ZIP and Linux ARM64/x64 tar.gz archives with actual sizes and SHA-256. Final candidates MUST contain all three targets and per-target build metadata, plus native Homebrew receipts for both Linux targets, under a complete checksum inventory. macOS MUST have no runtime receipt while it is build-only. Altered, incomplete, extra or mismatched assets MUST fail closed.                               |
 | LD-REL-004 | Manual publication MUST default off; automatic publication MUST follow a reviewed Changesets version PR and full exact-source CI/candidate qualification in the main-only publication environment. It MUST promote tested bytes, publish a source-bound prerelease and reject changed tags/assets. Draft recovery MUST preserve identical bytes, require full exact-main CI and reject ambiguous source/channel/release identity. Public downloads MUST verify before tap updates.                                                                                                |
-| LD-REL-005 | A verified published preview MUST open or recover a restricted App-authored tap update and enable auto-merge behind the existing four required checks. Stable and preview state MUST remain separate. Recovery MUST verify the public release without rebuilding or republishing. Linux native install, reinstall, uninstall and data retention MUST pass, with upgrades tested when a prior different preview exists; the macOS archive is build-only and MUST NOT be described as installed or runtime-qualified.                                                               |
+| LD-REL-005 | A published Preview MUST open or recover a restricted App-authored tap update, refresh its generated available-releases table and enable auto-merge behind four required checks. The retired Deno Desktop MUST NOT remain active. Recovery MUST verify the public release without rebuilding or republishing. Linux install, reinstall, uninstall and data retention MUST pass, with upgrades tested when a prior Preview exists; the macOS archive is build-only and MUST NOT be described as runtime-qualified.                                                                 |
 | LD-REL-006 | Linux archives MUST retain the ordinary release executable, its Tauri resource directory, release-built AI helpers, preview desktop entry and icon. Their launcher/profile/desktop identity MUST remain separate from stable. Ubuntu 24.04 ARM64/x64 installation, reinstall, uninstall, profile/vault retention, visible native window and graceful quit MUST qualify the actual installed application without Node/Deno or acceptance drivers. Linux ABI/dependency prerequisites and feature-coverage limits MUST be explicit.                                                 |
 
 ## Candidate and publication boundary
@@ -115,8 +115,9 @@ registry manifests and lockfiles remain portable.
 
 First preview install/reinstall/uninstall and real profile/vault retention are
 required. An upgrade without an existing different preview is reported not-run.
-The stable schema-v1 cask and both Linux packages remain unchanged. A later
-approved stable migration owns old-to-new upgrade and rollback qualification.
+The Deno schema-v1 cask is retired from the active tap; its immutable upstream
+archives remain historical. A later approved stable migration owns old-to-new
+upgrade and rollback qualification without reviving that cask.
 
 Linux candidate installation provisions the same pinned Homebrew setup action
 used by tap CI before invoking trust, audit and native installation. The macOS
@@ -156,12 +157,12 @@ pinned to its owning Server source, with checksum/provenance and executable
 checks. Registration stores a private copy so moving the app does not strand
 PATH.
 
-The published preview is `2026.31.6-rc.2`, source `c2971126`, including shared
-Repository remotes and bundled CLI delivery.
-[E-RELEASE-024](../history/E-RELEASE-024.md) records full exact-main
-qualification, sealed candidate promotion and verified public assets. Earlier
-E-CLI-007 and rc.1 retain their own source/bytes; that older prepared candidate
-was not reused for this release.
+The published preview is `2026.31.6-rc.5`, source `4b20715f`, including shared
+credentials and background-job delivery. [E-JOB-005](../history/E-JOB-005.md)
+records exact candidate qualification, sealed publication, public bytes and the
+tap update. Earlier releases retain their own source and bytes; current main
+stays on that public version until a reviewed version PR consumes its pending
+Changesets notes into the first calendar candidate.
 
 The CLI resource manifest MUST match the CLI tooling source pin, package target,
 release profile, executable flag and actual SHA-256. A matching outer file
@@ -190,13 +191,18 @@ Reviewed Changesets notes are aggregated using the pinned public Changesets CLI.
 Version qualification includes the real root formatter configuration and the
 workflow's public docs-tools installation before Changesets runs. Generated
 version documents retain the same formatting and file limits. The preview
-adapter increments only `rc.N`, synchronizes Package/Cargo/lock/Tauri identities
-and records a generated pending evidence receipt in the version PR. No npm
-package or stable cutover is published. Private application archives are not
-needed to run the independent source-owned release toolchain. Versioning MUST
-change only the dedicated release-intent statement and preserve earlier
-qualification versions and evidence links. Intent remains pending until the new
-source independently passes every release gate.
+adapter derives `YYYYMM.D.0` from the version PR's UTC date, starts rc.1 on a
+new date and increments only `rc.N` on the same date. It synchronizes
+Package/Cargo/lock/Tauri public identities, advances the independent numeric
+Apple bundle version and records a generated pending evidence receipt in the
+version PR. No npm package or stable cutover is published. Private application
+archives are not needed to run the independent source-owned release toolchain.
+Versioning MUST change only the dedicated release-intent statement, never the
+published-preview statement, and preserve earlier qualification versions and
+evidence links. Missing or multiple anchors fail closed. Intent remains pending
+until the new source independently passes every release gate.
+[E-RELEASE-031](../history/E-RELEASE-031.md) records the calendar adapter,
+intent repair and Preview-only tap handoff.
 
 After authoritative successful main CI, the release controller checks current
 main and the immutable release tag. An unpublished candidate requests full CI
