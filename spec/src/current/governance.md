@@ -354,8 +354,8 @@ grants. Metadata-domain intake selects API 0.6.20, UI 0.2.8 and direct i18next
 [E-DEPENDENCIES-020](../history/E-DEPENDENCIES-020.md) records the audit gate;
 [E-RETIRE-014](../history/E-RETIRE-014.md) preserves other cohort boundaries,
 while [E-RETIRE-016](../history/E-RETIRE-016.md) removes retired fixture
-commands. The peer guard checks it and one API context (E-REPO-059). Native
-Notes stays pinned; earlier UI archives remain historical evidence.
+commands. The peer guard checks API 0.6.20 and one API context. Native Notes
+stays pinned; earlier UI archives remain historical evidence.
 [Native acceptance](native-acceptance.md) includes `api --sync` and isolated
 custody probes; source/hash guards remain.
 [Tool gates](../verification-notes.md) remain.
