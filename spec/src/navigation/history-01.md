@@ -215,6 +215,7 @@
 
 - [Calendar Preview version and tap retirement handoff](../history/E-RELEASE-031.md)
 - [Compact calendar Preview release requirements](../history/E-RELEASE-032.md)
+- [Map the hosted Validator update](../history/E-RELEASE-033.md)
 - [Record notification acceptance release intent](../history/E-JOB-006.md)
 - [Repair notification artifact renderer prerequisite](../history/E-JOB-007.md)
 
