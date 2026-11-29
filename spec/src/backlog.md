@@ -59,7 +59,9 @@ LD-JOB-006–008 are native-qualified by [E-JOB-014](history/E-JOB-014.md) and
 [E-JOB-017](history/E-JOB-017.md): released API0.6.19/Workspace0.4.12, all12
 actual Linux cases and actual macOS parent-authenticated Keychain custody,
 rotation/removal and noninteractive refusal pass. Earlier registry/catalog
-qualification remains immutable in E-JOB-011/012. Complete the current cohort's
-local catalog recovery and remaining hosted checks before normal merge.
-Beancount provider/project admission and revision-checked imports remain owned
-by its native service plan.
+qualification remains immutable in E-JOB-011/012.
+[E-JOB-028](history/E-JOB-028.md) closes the current API0.6.20 runtime cohort,
+local catalog recovery, exact-head hosted checks and delivered main source.
+PR75's later qualification-only supplement is independently tracked and changes
+no runtime input. Beancount provider/project admission and revision-checked
+imports remain owned by its native service plan.

@@ -57,6 +57,14 @@ builds: versioning and packaging change native release identities and resources.
 Their required target contexts MUST be emitted by PR CI itself. Release-tool
 tests retain governance coverage without unrelated feature/browser suites.
 
+Ordinary PR CI MUST instantiate both required Linux target contexts after a
+successful planner, including when Linux execution is unselected. Unselected
+jobs MUST report that no native build or test ran. Step-level selection MUST
+retain all planned native tests and release builds; a failed planner MUST NOT
+admit either matrix job. A separate manual workflow does not replace missing
+PR-associated contexts. [E-CI-107](../history/E-CI-107.md) records the
+regression.
+
 A small published, locked docs toolchain supplies spec-validator, TypeScript,
 Svelte parsing and formatting. It installs no private app package and starts no
 application. Documentation validation retains full ancestry and immutable

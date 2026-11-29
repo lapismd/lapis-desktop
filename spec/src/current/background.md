@@ -123,8 +123,9 @@ controls. [E-JOB-012](../history/E-JOB-012.md) binds one immutable Core pin,
 accepted only on merged Server main. SDK overlays cannot qualify adoption. API
 0.6.19's late-admission leave repair and registry/native qualification are
 tracked in [E-JOB-014](../history/E-JOB-014.md). API 0.6.20 scopes metadata
-refresh to the requesting domain; Desktop intake qualification remains pending
-in [E-JOB-019](../history/E-JOB-019.md).
+refresh to the requesting domain. [E-JOB-028](../history/E-JOB-028.md) closes
+its registry/native/source/catalog qualification and normal main merge;
+[E-JOB-019](../history/E-JOB-019.md) retains the original intake.
 
 Background jobs and credentials MUST share one Server revision across Core,
 Protocol, Content, CLI and native fixtures. Keychain identities stay unchanged.
