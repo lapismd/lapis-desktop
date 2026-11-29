@@ -16,7 +16,7 @@ import {
 import { fullCIJobs } from "../../scripts/release/source-ci.mjs";
 import { publishCandidate } from "../../scripts/release/publish.mjs";
 const source = "a".repeat(40),
-  version = "2026.31.6-rc.1",
+  version = "202611.29.0-rc.1",
   tag = `desktop-v${version}`;
 const ci = {
   id: 9,

@@ -6,6 +6,7 @@ import {
   createManifest,
   hostedMain,
   productName,
+  readBundleVersion,
   readIdentity,
   target,
 } from "./contract.mjs";
@@ -72,7 +73,7 @@ run("/usr/bin/ditto", [
   archive,
 ]);
 const manifest = createManifest(identity, await readFile(archive));
-verifyInstalled(app, manifest);
+verifyInstalled(app, manifest, { bundleVersion: readBundleVersion() });
 const metadata = await buildMetadata(
   identity,
   target,
