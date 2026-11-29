@@ -1,5 +1,18 @@
 # @lapismd/lapis-desktop
 
+## 202611.29.0-rc.1
+
+### Patch Changes
+
+- cc8c909: Add isolated, on-demand macOS qualification for background-job
+  notification permission and delivery. Ordinary application bundles retain
+  their existing notification behavior.
+- d265d68: Adopt UTC calendar versions for Preview releases, keep Apple bundle
+  versions monotonic independently, and preserve published release evidence when
+  preparing the next reviewed version.
+- 7979ec7: Admit shared native network jobs with isolated macOS Keychain
+  credential custody and noninteractive unattended reads.
+
 ## 2026.31.6-rc.5
 
 ### Minor Changes

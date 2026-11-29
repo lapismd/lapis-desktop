@@ -6,6 +6,8 @@ import {
   createManifest,
   validateManifest,
   compareCalendar,
+  isCalendarPreviewVersion,
+  isPreviewVersion,
   versionPattern,
 } from "../../scripts/release/contract.mjs";
 import { fullCIJobs, requireFullCI } from "../../scripts/release/source-ci.mjs";
@@ -13,8 +15,8 @@ import { verifySource } from "../../scripts/release/gate.mjs";
 import { selectCandidate } from "../../scripts/release/select-candidate.mjs";
 const source = "a".repeat(40),
   identity = {
-    version: "2026.31.6-rc.1",
-    tag: "desktop-v2026.31.6-rc.1",
+    version: "202611.29.0-rc.1",
+    tag: "desktop-v202611.29.0-rc.1",
     sourceCommit: source,
   };
 const ci = {
@@ -54,6 +56,9 @@ function sourceServer({
 }
 test("public preview identities agree and unhosted release operations reject", () => {
   assert.match(readIdentity().version, versionPattern);
+  assert.equal(isPreviewVersion("2026.31.6-rc.5"), true);
+  assert.equal(isCalendarPreviewVersion(identity.version), true);
+  assert.equal(isPreviewVersion("202602.30.0-rc.1"), false);
   assert.throws(() => hostedMain({}), /hosted main/);
   const env = {
     GITHUB_ACTIONS: "true",
@@ -97,7 +102,7 @@ test("public preview identities agree and unhosted release operations reject", (
     change(invalid);
     assert.throws(() => validateManifest(invalid));
   }
-  assert.equal(compareCalendar("2026.31.10-rc.1", "2026.31.9"), 1);
+  assert.equal(compareCalendar("202611.29.0-rc.1", "2026.31.9"), 1);
 });
 test("candidate preparation requires the latest successful exact-source main CI", async () => {
   assert.equal((await verifySource(identity, sourceServer())).ciRun, 9);
@@ -115,12 +120,7 @@ test("candidate preparation requires the latest successful exact-source main CI"
 });
 test("preparation checks the actual stable calendar baseline and refuses published version reuse", async () => {
   await assert.rejects(
-    verifySource(
-      identity,
-      sourceServer({
-        releases: [{ ...legacy[0], tag_name: "desktop-v2026.31.6" }],
-      }),
-    ),
+    verifySource(identity, sourceServer({ releases: [] })),
     /advance/,
   );
   await assert.rejects(

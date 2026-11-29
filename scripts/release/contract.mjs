@@ -42,8 +42,71 @@ export const helpers = [
   "lapis-agent-tools",
   "lapis-compute",
 ];
-export const versionPattern =
+const legacyVersionPattern =
   /^(20\d{2})\.(0|[1-9]\d*)\.(0|[1-9]\d*)-rc\.([1-9]\d*)$/;
+const calendarVersionPattern =
+  /^(20\d{2})(0[1-9]|1[0-2])\.([1-9]\d*)\.0-rc\.([1-9]\d*)$/;
+export const versionPattern =
+  /^(?:20\d{2}\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)|20\d{2}(?:0[1-9]|1[0-2])\.[1-9]\d*\.0)-rc\.[1-9]\d*$/;
+export const bundleVersionPattern =
+  /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;
+
+export function parsePreviewVersion(version) {
+  const calendar = calendarVersionPattern.exec(version);
+  if (calendar) {
+    const year = Number(calendar[1]);
+    const month = Number(calendar[2]);
+    const day = Number(calendar[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (
+      date.getUTCFullYear() === year &&
+      date.getUTCMonth() === month - 1 &&
+      date.getUTCDate() === day
+    )
+      return {
+        format: "calendar",
+        year,
+        month,
+        day,
+        rc: Number(calendar[4]),
+      };
+  }
+  const legacy = legacyVersionPattern.exec(version);
+  if (legacy)
+    return {
+      format: "legacy",
+      year: Number(legacy[1]),
+      rc: Number(legacy[4]),
+    };
+  throw Error("Invalid preview version");
+}
+
+export function isPreviewVersion(version) {
+  try {
+    parsePreviewVersion(version);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function isCalendarPreviewVersion(version) {
+  try {
+    return parsePreviewVersion(version).format === "calendar";
+  } catch {
+    return false;
+  }
+}
+
+export function readBundleVersion(root = process.cwd()) {
+  const overlay = JSON.parse(
+    readFileSync(join(root, "src-tauri/tauri.preview.conf.json"), "utf8"),
+  );
+  const version = overlay.bundle?.macOS?.bundleVersion;
+  if (!bundleVersionPattern.test(version))
+    throw Error("Invalid numeric macOS bundle version");
+  return version;
+}
 export const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 export function archiveName(version, value = target) {
   const item = targetInfo(value);
@@ -61,7 +124,7 @@ export function readIdentity(root = process.cwd()) {
     /^version = "([^"]+)"/m,
   )?.[1];
   if (
-    !versionPattern.test(pkg.version) ||
+    !isPreviewVersion(pkg.version) ||
     config.version !== pkg.version ||
     cargo !== pkg.version
   )
@@ -70,7 +133,7 @@ export function readIdentity(root = process.cwd()) {
     config.productName !== productName ||
     config.identifier !== identifier ||
     overlay.bundle?.macOS?.minimumSystemVersion !== "15.0" ||
-    overlay.bundle?.macOS?.bundleVersion !== pkg.version.split("-rc.")[0] ||
+    !bundleVersionPattern.test(overlay.bundle?.macOS?.bundleVersion) ||
     overlay.bundle?.macOS?.signingIdentity !== "-" ||
     overlay.plugins?.["deep-link"]?.desktop?.schemes?.length !== 0
   )
@@ -103,7 +166,7 @@ export function validateManifest(m) {
     m.runtime !== "tauri" ||
     m.channel !== "preview" ||
     m.repository !== repository ||
-    !versionPattern.test(m.version) ||
+    !isPreviewVersion(m.version) ||
     m.tag !== `desktop-v${m.version}` ||
     !/^[a-f0-9]{40}$/.test(m.sourceCommit) ||
     !Array.isArray(m.artifacts) ||

@@ -6,10 +6,11 @@ import {
   identifier,
   productName,
   helpers,
+  bundleVersionPattern,
   validateManifest,
 } from "./contract.mjs";
 import { verifyOrdinary } from "./ordinary.mjs";
-export function verifyInstalled(app, manifest) {
+export function verifyInstalled(app, manifest, { bundleVersion } = {}) {
   validateManifest(manifest);
   if (!lstatSync(app).isDirectory() || lstatSync(app).isSymbolicLink())
     throw Error("Expected a regular app bundle");
@@ -23,7 +24,8 @@ export function verifyInstalled(app, manifest) {
   assert.equal(plist.CFBundleIdentifier, identifier);
   assert.equal(plist.CFBundleName, productName);
   assert.equal(plist.CFBundleShortVersionString, manifest.version);
-  assert.equal(plist.CFBundleVersion, manifest.version.split("-rc.")[0]);
+  assert.match(plist.CFBundleVersion, bundleVersionPattern);
+  if (bundleVersion) assert.equal(plist.CFBundleVersion, bundleVersion);
   assert.equal(plist.LSMinimumSystemVersion, "15.0");
   assert.ok(
     !plist.CFBundleURLTypes?.length,
@@ -62,6 +64,7 @@ export function verifyInstalled(app, manifest) {
   return {
     identifier,
     version: manifest.version,
+    bundleVersion: plist.CFBundleVersion,
     architecture: "arm64",
     minimumMacOS: "15.0",
     signature: "verified",

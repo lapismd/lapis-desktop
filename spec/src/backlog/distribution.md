@@ -80,14 +80,14 @@ Node tooling: E-RETIRE-008.
 
 ## Retained release decisions
 
-The first preview targets Apple Silicon macOS 15+ (ad-hoc signed, unnotarized)
-and Ubuntu 24.04 Linux ARM64/x64 through Homebrew. Preserve Lapis Notes.app and
-the canonical bundle identity; keep preview configuration separate. Continue
-desktop CalVer above the actual installed Deno release, checking that version
-when release work resumes. At approved Tauri cutover, retain qualified
-platforms, keep retired CI absent and preserve archives and data. Preview
-installation and window/quit checks do not establish full Linux native feature
-parity.
+Preview targets Apple Silicon macOS 15+ (ad-hoc signed, unnotarized) and Ubuntu
+24.04 Linux ARM64/x64 through Homebrew. The active tap exposes only the Tauri
+Preview and CLI; immutable Deno releases remain historical. Preview public
+versions use `YYYYMM.D.0-rc.N` while the numeric Apple bundle version advances
+independently. A future approved stable cutover retains the stable application
+name and canonical bundle identity, qualified platforms, retired CI absence,
+archives and data. Preview installation and window/quit checks do not establish
+full Linux native feature parity.
 
 Reconcile currently published upstream packages and consumer contracts before a
 registry-only build. The retired release-wave register predates newer published

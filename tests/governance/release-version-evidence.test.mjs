@@ -13,7 +13,7 @@ import { versionEvidence } from "../../scripts/release/version-evidence.mjs";
 
 function fixture(
   t,
-  intent = "Preview intent: awaiting its reviewed version PR.",
+  intent = "Published preview: [2026.31.6-rc.5](../history/E-JOB-005.md).",
 ) {
   const root = mkdtempSync(join(tmpdir(), "desktop-version-history-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -49,17 +49,21 @@ function fixture(
 
 test("preview version intent preserves earlier qualification and remains pending across releases", (t) => {
   const f = fixture(t);
-  f.prepare("2026.31.6-rc.2", "2026.31.6-rc.3");
+  f.prepare("2026.31.6-rc.5", "202611.29.0-rc.1");
   assert.ok(f.read("spec/src/current/desktop.md").endsWith(f.historical));
   assert.match(
     f.read("spec/src/current/desktop.md"),
-    /Preview intent: \[2026\.31\.6-rc\.3\]\(\.\.\/history\/E-RELEASE-001\.md\) \(pending\)\./,
+    /Preview intent: \[202611\.29\.0-rc\.1\]\(\.\.\/history\/E-RELEASE-001\.md\) \(pending\)\./,
   );
-  f.prepare("2026.31.6-rc.3", "2026.31.6-rc.4");
+  assert.match(
+    f.read("spec/src/current/desktop.md"),
+    /Published preview: \[2026\.31\.6-rc\.5\]/,
+  );
+  f.prepare("202611.29.0-rc.1", "202611.29.0-rc.2");
   assert.ok(f.read("spec/src/current/desktop.md").endsWith(f.historical));
   assert.match(
     f.read("spec/src/current/desktop.md"),
-    /\[2026\.31\.6-rc\.4\]\(\.\.\/history\/E-RELEASE-002\.md\) \(pending\)\./,
+    /\[202611\.29\.0-rc\.2\]\(\.\.\/history\/E-RELEASE-002\.md\) \(pending\)\./,
   );
   for (const id of ["001", "002"]) {
     const receipt = f.read(`spec/src/history/E-RELEASE-${id}.md`);
@@ -75,12 +79,12 @@ test("missing or ambiguous version-intent anchors fail before rewriting qualific
   for (const intent of [
     "No intent anchor",
     "Preview intent: awaiting its reviewed version PR.\n\nPreview intent: awaiting its reviewed version PR.",
-    "Preview intent: awaiting its reviewed version PR. Historical qualification remains rc.2.",
+    "Published preview: [one](../history/E-ONE.md).\n\nPublished preview: [two](../history/E-TWO.md).",
   ]) {
     const f = fixture(t, intent);
     const before = f.read("spec/src/current/desktop.md");
     assert.throws(
-      () => f.prepare("2026.31.6-rc.2", "2026.31.6-rc.3"),
+      () => f.prepare("2026.31.6-rc.5", "202611.29.0-rc.1"),
       /version intent anchor/,
     );
     assert.equal(f.read("spec/src/current/desktop.md"), before);

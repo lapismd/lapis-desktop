@@ -112,9 +112,9 @@ its old evidence.
 Native window/chrome modules and popup proof map to `windows.md`. M7.1 admits
 related blank windows only with the debug acceptance feature and explicit
 fixture opt-in; ordinary permissions remain exact. Bundle audits reject proof
-markers. Native tests retain isolated profiles and no Node/Deno app PATH.
-`spec-validator.config.mjs` owns audits (`0.2.1`). Bounded `navigation/*.md`
-SUMMARY fragments preserve chapter order/routes; Spec Validator builds/serves
+markers. Native tests retain isolated profiles and no Node/Deno app PATH. Hosted
+docs and configuration use Validator `0.2.1` for audits. Bounded
+`navigation/*.md` fragments preserve order/routes; Validator builds/serves
 ignored `spec/.generated/`. `spec:first` checks full JJ changes and CI PRs.
 `file:` report paths are decoded before fail-closed canonical inventory checks.
 The local archive installer validates each checksum, packed package identity,
@@ -349,8 +349,8 @@ Seeding stays exclusive; ordinary AI execution remains unavailable.
 
 CLI preparation stages pinned CLI 2.9.2 with source/checksum identity; native
 engine pins stay fixed. Packaging checks the resource and exact main-window
-grants. Metadata-domain intake selects API 0.6.20, UI 0.2.8 and direct i18next
-^26.3.4 through registry ranges.
+grants. Metadata-domain intake on main selects API 0.6.20, UI 0.2.8 and direct
+i18next ^26.3.4 through registry ranges.
 [E-DEPENDENCIES-020](../history/E-DEPENDENCIES-020.md) records the audit gate;
 [E-RETIRE-014](../history/E-RETIRE-014.md) preserves other cohort boundaries,
 while [E-RETIRE-016](../history/E-RETIRE-016.md) removes retired fixture

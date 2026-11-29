@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: lapismd/homebrew-tap
-          ref: 2dffdb8d056dce83a3dfb52a46277185b57c941e
+          ref: 4939879eef82a33e6feda6a0255c162898cdf3a8
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
