@@ -118,11 +118,13 @@ also include the fresh-App safe-mode drain and re-enable journey.
 
 ## Registry intake
 
-Published API `^0.6.19` and Workspace `^0.4.12` provide background-network
+Published API `^0.6.20` and Workspace `^0.4.12` provide background-network
 controls. [E-JOB-012](../history/E-JOB-012.md) binds one immutable Core pin,
 accepted only on merged Server main. SDK overlays cannot qualify adoption. API
 0.6.19's late-admission leave repair and registry/native qualification are
-tracked in [E-JOB-014](../history/E-JOB-014.md).
+tracked in [E-JOB-014](../history/E-JOB-014.md). API 0.6.20 scopes metadata
+refresh to the requesting domain; Desktop intake qualification remains pending
+in [E-JOB-019](../history/E-JOB-019.md).
 
 Background jobs and credentials MUST share one Server revision across Core,
 Protocol, Content, CLI and native fixtures. Keychain identities stay unchanged.

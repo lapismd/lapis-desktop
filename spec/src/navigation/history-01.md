@@ -228,3 +228,5 @@
 - [Join operation parent-selector entry](../history/E-JOB-018.md)
 
 - [Parent-selector qualification supplement](../history/E-JOB-020.md)
+
+- [Adopt published metadata-domain filtering](../history/E-JOB-019.md)
