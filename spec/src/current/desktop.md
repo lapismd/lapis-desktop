@@ -1,5 +1,9 @@
 # Desktop shell and CI — [Job network custody](background.md)
 
+[E-JOB-012](../history/E-JOB-012.md) binds the fresh native bank family to one
+Core/Protocol/Content/CLI and fixture source. Accept it only after the same
+immutable Core commit is verified on merged Server main.
+
 [Sync](lapis-sync.md) scopes, calls and bounded observations MUST retain native
 admission. Sync is disabled. Leave MUST prepare Sync before writer teardown,
 unfence on refusal and await detach.

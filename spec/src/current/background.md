@@ -153,5 +153,7 @@ Native network acceptance uses a synthetic provider in
 family on Linux. The explicit macOS `job-network` lane requires the isolated
 bundle's source/hash receipt and verifies Keychain replacement/removal and
 noninteractive unavailable reads. Its local OS receipt does not establish hosted
-or release parity. Released SDK adoption and fresh native execution remain
-pending until their owning receipts pass.
+or release parity. Released SDK adoption and all 12 actual Linux native cases
+pass in [E-JOB-011](../history/E-JOB-011.md) and
+[E-JOB-012](../history/E-JOB-012.md). The isolated macOS Keychain journey
+remains pending.

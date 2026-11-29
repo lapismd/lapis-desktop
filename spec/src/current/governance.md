@@ -1,4 +1,4 @@
-# Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [OS jobs](background.md)
+# Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [OS jobs](background.md) — [Core intake](../history/E-JOB-012.md) — [Report ownership](ci.md)
 
 Trusted bots skip specs only; manual CI uses parent history (E-RELEASE-011).
 [Shared screens](shared-screen-integration.md) own integration;

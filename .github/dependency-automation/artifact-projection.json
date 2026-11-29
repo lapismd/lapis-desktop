@@ -3,5 +3,5 @@
   "kind": "seeded-sdk-development-lock",
   "repository": "lapismd/lapis-desktop",
   "dependency": "@lapismd/spec-validator",
-  "immutableShapeSha256": "6a46d12ab7fbb649d1eb935e7e48d8e773c073fb88ca34f57072ae43735e8566"
+  "immutableShapeSha256": "95d0d443e7ccf46e2b42601ebdd5d510b7ee8033621ab7317acda419101df749"
 }

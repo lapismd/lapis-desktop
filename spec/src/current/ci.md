@@ -1,5 +1,15 @@
 # Affected CI and release qualification
 
+Native bank fixtures MUST use the exact full Server revision selected by all
+compiled Core-family dependencies; [E-JOB-012](../history/E-JOB-012.md) records
+the candidate and merged-main reachability gate.
+
+Under LD-GOV-004 and LD-CI-001, generated `.release/ci-results/` reports MUST
+remain outside source snapshots. Producing a receipt MUST NOT replace the
+captured source head. Authored files elsewhere in `.release/` MUST retain the
+existing source-intake and release guards. Native acceptance MUST retain its
+original assertions and the following immutable-source specification check.
+
 Regular pull-request and main CI use an ordinary affected profile. Full
 qualification remains a separate explicit profile. Preview publication retains
 the separately required full exact-source qualification.

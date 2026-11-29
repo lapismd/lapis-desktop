@@ -26,3 +26,6 @@ src-tauri/resources/lapis-ai/
 /src-tauri/resources/bundled-skills.json
 
 /src-tauri/resources/lapis-cli/
+
+# Generated validation reports do not belong to the captured source.
+/.release/ci-results/

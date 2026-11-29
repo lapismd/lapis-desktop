@@ -58,8 +58,10 @@ permission and cold-process delivery on the isolated notification bundle.
 LD-JOB-006–008 require the shared native network contract, released Notes
 controls, scoped Keychain custody and noninteractive unavailable/locked reads.
 Published API0.6.18/Workspace0.4.12 integrity is verified;
-[E-JOB-011](history/E-JOB-011.md) retains pending full consumer, final
-Server-pin and actual native bank acceptance. Qualify approval, key
-rotation/removal, detach, cold restart and scope isolation through the actual
-native host. Beancount provider/project admission and revision-checked imports
-remain owned by its native service plan.
+[E-JOB-011](history/E-JOB-011.md) qualifies the full registry consumer and 2180
+catalog cases. [E-JOB-012](history/E-JOB-012.md) qualifies the merged Core pin
+and all 12 actual Linux native cases, including bank detach/cold restart and
+unsupported custody refusal. Complete the isolated macOS Keychain journey for
+rotation/removal and noninteractive unavailable reads. Beancount
+provider/project admission and revision-checked imports remain owned by its
+native service plan.
