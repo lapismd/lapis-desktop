@@ -1,7 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { settlePortalAnimations } from "../portal-animations.ts";
 export async function hoverHarnessControl(element: HTMLElement) {
   let coords = { clientX: 0, clientY: 0 };
+  await waitFor(() => expect(element).toBeVisible());
+  // Join each entering ancestor itself; descendants can contain unrelated
+  // progress indicators whose animation is intentionally continuous.
+  for (
+    let ancestor: HTMLElement | null = element;
+    ancestor;
+    ancestor = ancestor.parentElement
+  )
+    await settlePortalAnimations(ancestor, false);
   await waitFor(() => {
     expect(element).toBeVisible();
     // Match browser pointer actionability: an entering ancestor menu can
@@ -64,8 +74,12 @@ export async function dismissHarnessPreferences(canvasElement: HTMLElement) {
     const activeMenu =
       canvasElement.ownerDocument.activeElement?.closest('[role="menu"]');
     await userEvent.keyboard("{Escape}");
-    if (activeMenu)
+    if (activeMenu) {
+      // Join the actual exit animation before asserting portal removal. The
+      // animation clock can outlive a selector poll under a busy browser.
+      await settlePortalAnimations(activeMenu);
       await waitFor(() => expect(activeMenu).not.toBeInTheDocument());
+    }
     if (trigger.getAttribute("aria-expanded") === "true")
       await userEvent.keyboard("{Escape}");
   }

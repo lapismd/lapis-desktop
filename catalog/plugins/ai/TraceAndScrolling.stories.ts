@@ -241,7 +241,26 @@ export const ScrollRecovery: Story = {
       expect(canvas.getByRole("button", { name: "Jump to end" })).toBeVisible();
     });
     const scrollButton = canvas.getByRole("button", { name: "Jump to end" });
-    scrollButton!.click();
+    let onScrollEnd: () => void = () => undefined;
+    try {
+      const settled = new Promise<void>((resolve) => {
+        onScrollEnd = () => {
+          if (
+            viewport!.scrollHeight -
+              viewport!.clientHeight -
+              viewport!.scrollTop <=
+            1
+          )
+            resolve();
+        };
+        viewport!.addEventListener("scrollend", onScrollEnd);
+      });
+      await userEvent.click(scrollButton);
+      // Join the transcript's native smooth scroll before measuring its rows.
+      await settled;
+    } finally {
+      viewport!.removeEventListener("scrollend", onScrollEnd);
+    }
     await waitFor(() => {
       const latest = canvas.getByText("Latest seeded message");
       const viewBox = viewport!.getBoundingClientRect();

@@ -124,8 +124,10 @@ export const SettingsHarnessModelRefresh: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await aiReviewAction(canvasElement, "Choose Cursor in Settings");
     await waitForHarnessCatalog(canvasElement, "cursor", "acp");
-    await clickHarnessControl(
-      canvas.getByRole("button", { name: "Effort and model" }),
+    const trigger = canvas.getByRole("button", { name: "Effort and model" });
+    await clickHarnessControl(trigger);
+    await waitFor(() =>
+      expect(trigger).toHaveAttribute("aria-expanded", "true"),
     );
     await hoverHarnessControl(await body.findByTestId("ai-chat-model"));
     await expect(

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { registerAiReview } from "./review.ts";
-  import { untrack } from "svelte";
+  import { untrack, tick } from "svelte";
   import { onMount } from "svelte";
   import { AppSlashCommandRegistry } from "@lapis-notes/api/agent-skills";
   import { MemoryVaultAdapter, Vault } from "@lapis-notes/api/vault";
@@ -215,13 +215,15 @@
       return registerAiReview(root, {
         actions: {
           "Unload extension command": () => skillHarness?.unloadExtension(),
-          "Choose Cursor in Settings": () => {
+          "Choose Cursor in Settings": async () => {
             settings = {
               ...settings,
               acpAgent: "cursor",
               defaultRuntime: "acp",
               defaultModel: "",
             };
+            // Join the fixture's settings publication before observing the catalog.
+            await tick();
           },
         },
       });

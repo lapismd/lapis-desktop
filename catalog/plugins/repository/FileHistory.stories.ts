@@ -5,6 +5,7 @@ import {
   historyContext,
   repositoryView,
 } from "../../support/repository/context.ts";
+import { notesReady } from "../../support/notes/readiness.ts";
 import { cleanupCatalog } from "../../support/lifecycle.ts";
 import { operation } from "../../support/repository/fixture.ts";
 import { openHistory } from "../../support/repository/interactions.ts";
@@ -17,6 +18,7 @@ const meta: Meta = {
 };
 export default meta;
 async function sidebar(element: HTMLElement, file?: string) {
+  await notesReady(element);
   const canvas = within(element);
   await waitFor(() =>
     expect(element.querySelector('[data-notes-ready="true"]')).not.toBeNull(),

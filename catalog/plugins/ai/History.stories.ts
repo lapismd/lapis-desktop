@@ -63,11 +63,13 @@ export const ArchiveRestoreDelete: Story = {
     const panel = await readyPanel(canvasElement, "ai-conversation-history");
     const body = within(canvasElement.ownerDocument.body);
     async function action(label: string) {
-      await userEvent.click(
-        panel.getByRole("button", {
-          name: "Conversation actions for Summarize project notes",
-        }),
-      );
+      const trigger = panel.getByRole("button", {
+        name: "Conversation actions for Summarize project notes",
+      });
+      // The production row reveals its action through hover or keyboard focus.
+      trigger.focus();
+      await expect(trigger).toHaveFocus();
+      await clickHarnessControl(trigger);
       await clickHarnessControl(
         await body.findByRole("menuitem", { name: label }),
       );

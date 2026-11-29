@@ -14,16 +14,16 @@ credential scope and revocation. Stories stay `visual-pending`;
 [native gates](../history/E-CORE-022.md) remain separate.
 
 [Shared-screen integration](shared-screen-integration.md) retains public
-source/pin/request controls and pointer release after portalled menus. Owned
-Notes/AI boot promises bound catalog startup. Accessible roles/names govern
-selectors; controls MUST await readiness and the absence of their named
-accessible loading status, including `Loading catalog`. Collapse checks await
-closed state/unmount before unchanged absence assertions. E-AI-103 reviews
-independent footer approvals and agent overrides. E-AI-102 covers a single
-composer action through submission in both chat layouts. Reader acceptance MUST
-reveal a fold control in its viewport before activating it and await its
-resulting state. Fade acceptance MUST scroll away from the bottom before
-asserting below-viewport content.
+source/pin/request controls and pointer release after portalled menus. Stories
+MUST join owned Notes/AI startup, operation settlement and portal animations.
+Accessible roles/names govern selectors; controls MUST await readiness and the
+absence of their named accessible loading status, including `Loading catalog`.
+Collapse checks await portal removal and pointer release before absence
+assertions. E-AI-103 reviews independent footer approvals and agent overrides.
+E-AI-102 covers a single composer action through submission in both chat
+layouts. Reader acceptance MUST reveal a fold control in its viewport before
+activating it and await its resulting state. Fade acceptance MUST scroll away
+from the bottom before asserting below-viewport content.
 
 The active chat/settings profile is [local ACP](ai-local-history.md). Native
 conversation storage controls and catalog fixtures are retired; grouped AI

@@ -3,6 +3,11 @@
 import type { Meta, StoryObj } from "@storybook/svelte-vite";
 import { WorkspaceShell } from "@lapis-notes/workspace";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import {
+  clickHarnessControl,
+  hoverHarnessControl,
+  dismissHarnessPreferences,
+} from "../../../support/ai/menu-interactions.ts";
 import AiShellDemo from "../../../support/ai/shell/AiShellDemo.svelte";
 import {
   demoApp,
@@ -98,20 +103,20 @@ export const Desktop: Story = {
       within(panel).getByRole("textbox", { name: "Message" }),
     ).toBeVisible();
     const body = within(canvasElement.ownerDocument.body);
-    await userEvent.click(
+    await clickHarnessControl(
       within(panel).getByRole("button", { name: "Effort and model" }),
     );
     const modelMenu = body.getByTestId("ai-chat-model");
     await waitFor(() => expect(modelMenu).toBeVisible());
-    await userEvent.hover(modelMenu);
+    await hoverHarnessControl(modelMenu);
     await expect(
       await body.findByRole("menuitemradio", { name: "gpt-5.6-sol" }),
     ).toHaveAttribute("data-state", "checked");
-    await userEvent.hover(body.getByTestId("ai-chat-thinking"));
+    await hoverHarnessControl(body.getByTestId("ai-chat-thinking"));
     await expect(
       await body.findByRole("menuitemradio", { name: "Medium" }),
     ).toHaveAttribute("data-state", "checked");
-    await userEvent.keyboard("{Escape}");
+    await dismissHarnessPreferences(canvasElement);
 
     const input = within(panel).getByRole("textbox", { name: "Message" });
     await waitFor(() =>

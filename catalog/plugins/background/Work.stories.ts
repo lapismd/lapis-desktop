@@ -44,6 +44,7 @@ export const ResponsiveStartup: Story = {
       await userEvent.keyboard("{Escape}");
       fixture.releaseCommands();
       fixture.releaseHistory();
+      await fixture.settleCommands();
       await expect(
         await canvas.findByRole("button", {
           name: /Keep repository history beside the notes/,

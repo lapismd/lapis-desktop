@@ -1,4 +1,6 @@
 import { expect, userEvent, within, waitFor } from "storybook/test";
+import { clickHarnessControl } from "../../support/ai/menu-interactions.ts";
+import { settlePortalAnimations } from "../../support/portal-animations.ts";
 import type { Meta, StoryObj } from "@storybook/svelte-vite";
 import TranscriptReviewDemo from "../../support/ai/transcript/TranscriptReviewDemo.svelte";
 const meta = {
@@ -10,12 +12,17 @@ const meta = {
 } satisfies Meta<typeof TranscriptReviewDemo>;
 export default meta;
 type Story = StoryObj<typeof meta>;
-const menuSettled = (element: HTMLElement) =>
-  waitFor(() =>
+const menuSettled = async (element: HTMLElement) => {
+  for (const portal of element.ownerDocument.querySelectorAll(
+    '[data-ui-part="dropdown-menu-content"], [data-ui-part="dropdown-menu-sub-content"]',
+  ))
+    await settlePortalAnimations(portal);
+  await waitFor(() =>
     expect(getComputedStyle(element.ownerDocument.body).pointerEvents).not.toBe(
       "none",
     ),
   );
+};
 export const AgentsAndLocalHistory: Story = {};
 export const ApprovalsAndCancellation: Story = {
   args: { scenario: "addressed-approval" },
@@ -85,7 +92,7 @@ export const SupportedModesAndPin: Story = {
       body = within(canvasElement.ownerDocument.body);
     const open = async () => {
       await menuSettled(canvasElement);
-      await userEvent.click(
+      await clickHarnessControl(
         await canvas.findByRole("button", { name: "Conversation actions" }),
       );
     };
@@ -94,9 +101,9 @@ export const SupportedModesAndPin: Story = {
     });
     expect(toggle).toHaveAttribute("aria-pressed", "false");
     await menuSettled(canvasElement);
-    await userEvent.click(toggle);
+    await clickHarnessControl(toggle);
     expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(
+    await clickHarnessControl(
       canvas.queryByRole("button", { name: "Show selected session" }) ?? toggle,
     );
     const menu = canvas.getByRole("button", { name: "Conversation actions" });
@@ -112,7 +119,7 @@ export const SupportedModesAndPin: Story = {
     await waitFor(() =>
       expect(body.getByRole("menuitem", { name: "Add Agent" })).toBeVisible(),
     );
-    await userEvent.click(
+    await clickHarnessControl(
       await body.findByRole("menuitem", { name: /Mode: plan/ }),
     );
     await expect(
@@ -130,26 +137,28 @@ export const SupportedModesAndPin: Story = {
       );
     }
     expect(body.queryByRole("menuitemradio", { name: "Ask" })).toBeNull();
-    await userEvent.click(body.getByRole("menuitemradio", { name: "Build" }));
+    await clickHarnessControl(
+      body.getByRole("menuitemradio", { name: "Build" }),
+    );
     await open();
     await waitFor(() =>
       expect(
         body.getByRole("menuitem", { name: /Mode: (?:Build|build)/ }),
       ).toBeVisible(),
     );
-    await userEvent.click(body.getByRole("menuitem", { name: "Pin Chat" }));
+    await clickHarnessControl(body.getByRole("menuitem", { name: "Pin Chat" }));
     await open();
-    await userEvent.click(
+    await clickHarnessControl(
       await body.findByRole("menuitem", { name: "Unpin Chat" }),
     );
     await menuSettled(canvasElement);
-    await userEvent.click(
+    await clickHarnessControl(
       canvas.getByRole("button", {
         name: /^(?:Classic|Switch to Classic view)$/,
       }),
     );
     await open();
-    await userEvent.click(
+    await clickHarnessControl(
       await body.findByRole("menuitem", { name: /Mode: (?:Build|build)/ }),
     );
     await expect(
@@ -158,11 +167,11 @@ export const SupportedModesAndPin: Story = {
     await userEvent.keyboard("{Escape}{Escape}");
     await menuSettled(canvasElement);
     await open();
-    await userEvent.click(
+    await clickHarnessControl(
       await body.findByRole("menuitem", { name: "Archive Chat" }),
     );
     await open();
-    await userEvent.click(
+    await clickHarnessControl(
       await body.findByRole("menuitem", { name: "Restore Chat" }),
     );
     await open();

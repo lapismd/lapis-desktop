@@ -2,6 +2,7 @@
 // Retained lapis-plugins panel assertions; see src/lib/ai/NOTICE.md.
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { readyPanel, inspectPanel } from "./panel-interactions.ts";
+import { settlePortalAnimations } from "../portal-animations.ts";
 export async function historyAssertions(
   canvasElement: HTMLElement,
   prepared?: ReturnType<typeof within>,
@@ -106,6 +107,9 @@ export async function historyAssertions(
     ).toHaveTextContent("New chat in Notes");
   });
   await userEvent.unhover(newChat);
+  await settlePortalAnimations(
+    canvasElement.ownerDocument.querySelector('[data-slot="tooltip-content"]'),
+  );
   await waitFor(() => {
     expect(
       canvasElement.ownerDocument.body.querySelector(
@@ -126,6 +130,9 @@ export async function historyAssertions(
     ).toHaveTextContent("Expand all conversation folders");
   });
   await userEvent.unhover(expandAll);
+  await settlePortalAnimations(
+    canvasElement.ownerDocument.querySelector('[data-slot="tooltip-content"]'),
+  );
   await waitFor(() => {
     expect(
       canvasElement.ownerDocument.body.querySelector(
