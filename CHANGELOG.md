@@ -1,5 +1,14 @@
 # @lapismd/lapis-desktop
 
+## 202611.29.0-rc.2
+
+### Patch Changes
+
+- 73ce739: Adopt the published API repair that scopes metadata refresh to its
+  requesting domain, preserving background-job scheduling and host ownership.
+- e97d53e: Map generated Preview versions to their canonical governance and
+  distribution chapters before exact-source main qualification.
+
 ## 202611.29.0-rc.1
 
 ### Patch Changes
