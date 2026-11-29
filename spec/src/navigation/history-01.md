@@ -200,6 +200,7 @@
 - [Version intent preserves prior qualification](../history/E-VERSION-001.md)
 
 - [Release tooling native CI selection](../history/E-CI-106.md)
+- [Required Linux matrix contexts](../history/E-CI-107.md)
 - [Version Desktop preview 2026.31.6-rc.3](../history/E-RELEASE-027.md)
 - [Linux startup resource repair](../history/E-RELEASE-028.md)
 - [Version Desktop preview 2026.31.6-rc.4](../history/E-RELEASE-029.md)
@@ -227,6 +228,7 @@
 - [Isolate unattended legacy Keychain reads](../history/E-JOB-013.md)
 - [Authenticate the unattended credential parent](../history/E-JOB-014.md)
 - [Join catalog readiness and actual portal exit](../history/E-JOB-016.md)
+- [Bind full qualification to checked source](../history/E-JOB-027.md)
 - [Correct actual macOS custody metadata without replay](../history/E-JOB-017.md)
 
 - [Join operation parent-selector entry](../history/E-JOB-018.md)
