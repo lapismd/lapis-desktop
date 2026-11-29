@@ -57,6 +57,9 @@ The [background contract](current/background.md) and its
 permission and cold-process delivery on the isolated notification bundle.
 LD-JOB-006–008 require the shared native network contract, released Notes
 controls, scoped Keychain custody and noninteractive unavailable/locked reads.
-Qualify approval, key rotation/removal, detach, cold restart and scope isolation
-through the actual native host. Beancount provider/project admission and
-revision-checked imports remain owned by its native service plan.
+Published API0.6.18/Workspace0.4.12 integrity is verified;
+[E-JOB-011](history/E-JOB-011.md) retains pending full consumer, final
+Server-pin and actual native bank acceptance. Qualify approval, key
+rotation/removal, detach, cold restart and scope isolation through the actual
+native host. Beancount provider/project admission and revision-checked imports
+remain owned by its native service plan.

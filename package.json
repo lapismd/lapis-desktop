@@ -75,11 +75,12 @@
     "changeset": "node scripts/release/changesets.mjs",
     "release:version": "node scripts/release/version.mjs",
     "test:plugin-jobs:native": "node scripts/validation.mjs run test:plugin-jobs:native",
-    "test:desktop:notifications": "node scripts/notification-acceptance.mjs"
+    "test:desktop:notifications": "node scripts/notification-acceptance.mjs",
+    "test:desktop:job-network": "node scripts/job-network-acceptance.mjs"
   },
   "dependencies": {
     "@lapismd/ai-host": "^0.3.0",
-    "@lapis-notes/api": "^0.6.16",
+    "@lapis-notes/api": "^0.6.18",
     "@lapis-notes/file-explorer": "^0.2.8",
     "@lapis-notes/graph": "^0.1.12",
     "@lapis-notes/history": "^0.5.1",
@@ -88,7 +89,7 @@
     "@lapis-notes/search": "^0.1.12",
     "@lapis-notes/source-editor": "^0.1.11",
     "@lapis-notes/ui": "^0.2.8",
-    "@lapis-notes/workspace": "^0.4.11",
+    "@lapis-notes/workspace": "^0.4.12",
     "@lapismd/design-core": "^0.13.4",
     "@lapismd/mira": "~0.2.0",
     "@lapismd/mira-editor": "~0.0.4",

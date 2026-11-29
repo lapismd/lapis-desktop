@@ -147,3 +147,11 @@ authorized phase MUST verify existing approval and MUST NOT claim fresh
 permission proof or reset OS permission. Separate receipts MUST match the exact
 dedicated bundle and executable when combined with user-approved Settings
 recovery ([E-JOB-010](../history/E-JOB-010.md)).
+
+Native network acceptance uses a synthetic provider in
+`tests/desktop/background-network.test.mjs`, collected in the headed Workspace
+family on Linux. The explicit macOS `job-network` lane requires the isolated
+bundle's source/hash receipt and verifies Keychain replacement/removal and
+noninteractive unavailable reads. Its local OS receipt does not establish hosted
+or release parity. Released SDK adoption and fresh native execution remain
+pending until their owning receipts pass.

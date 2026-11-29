@@ -1,10 +1,13 @@
 # Local dependency intake
 
-Background jobs and credentials use one combined Server revision for Core,
-Protocol, Content and CLI. Existing Keychain identities stay unchanged. The
-native fixture inventory MUST select that same revision; its exact SDK
-projection shape is regenerated with the unchanged reviewed helper. SDK ranges,
-registry integrity and other private sources remain unchanged.
+The background-network intake selects published API `^0.6.18` and Workspace
+`^0.4.12` with registry integrity. Native bank acceptance and the final Server
+merge pin remain pending; unpublished SDK overlays cannot qualify adoption.
+
+Background jobs and credentials MUST share one Server revision across Core,
+Protocol, Content, CLI and native fixtures. Keychain identities stay unchanged.
+The reviewed helper regenerates SDK projection shape; other ranges, registry
+integrities and private source pins remain unchanged.
 
 The shared-AI retirement intake used released API ^0.6.9, UI ^0.2.5 and App
 Profile ^0.2.6 through normal npm ranges. [E-CLI-008](../history/E-CLI-008.md)
@@ -36,16 +39,13 @@ fetch admission. Source pins and archive hashes identify the cohort. A restored
 public root lock cannot substitute for its actual installed
 production/development audit graph.
 
-CI MUST retain App Profile's source-owned normal dependency build for remaining
-Notes and fixture outputs, but MUST NOT project released API, UI or App Profile
-archives over npm. Only Tasks, Workspace, File Explorer, Language Service and AI
-remain in the mandatory five-package private npm projection. Published registry
-ranges and the portable lock remain tracked; private archive hashes and source
-provenance remain explicit migration prerequisites. The removed native-chat-only
-build cannot qualify the current package exports. AI and Tasks retain their
-separately pinned prerequisites. This renderer intake MUST NOT change Rust pins,
-enable the deferred native conversation store or publish packages.
-Installed-data/native acceptance remains separate.
+CI MUST retain source-owned App Profile and Language Service builds for fixture
+outputs. Only AI remains privately projected; API, UI, App Profile, Tasks,
+Workspace, File Explorer and Language Service MUST use released npm ranges.
+Track the portable lock and AI archive/source hashes. Removed native-chat builds
+cannot qualify current exports. AI and Tasks keep separate source prerequisites.
+This SDK refresh MUST NOT change Rust pins, enable deferred native conversation
+storage or publish packages. Installed-data/native acceptance remains separate.
 
 CI preparation MUST build the direct Language Service package explicitly in
 addition to App Profile's dependency closure. A present App Profile marker does

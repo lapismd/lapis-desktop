@@ -23,6 +23,7 @@ const tests = [
   "tests/desktop/metadata-owner.test.mjs",
   "tests/desktop/navigation-metadata.test.mjs",
   "tests/desktop/background-jobs.test.mjs",
+  "tests/desktop/background-network.test.mjs",
   "tests/desktop/tasks-owner.test.mjs",
   "tests/desktop/editing-recovery.test.mjs",
 ];

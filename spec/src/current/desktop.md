@@ -14,19 +14,13 @@ admitted vault session. The [credential contract](repository-remotes.md) defines
 host approval and OS storage. The Notes App receives the host adapter through
 its workspace, and releasing the session revokes its leases.
 
-LD-DESK-003 keeps AI/History admission native; renderer
-paths/generations/actors/executables/environment stay denied. Docker uses
-compatible bundles; helpers/windows/platform resources need native proof.
-Fixtures match versions/hashes and stream logs. E-CI-009/056 retain
-assertions/deadlines and await review teardown. Terminal 0.1.2 uses qualified
-Git ([intake](local-dependencies.md), E-CI-011/013). Denied cleanup settles only
-on close. Tasks use pin (E-CI-034); Graph hover (E-CI-012). ARM64 skips:
-E-CI-036/042/044/076, E-RELEASE-004/006/008/010/012/013/014. [CI](ci.md):
-E-CI-054/057/059/060 transcripts; E-CI-058 recovery sync; E-CI-063/064 native
-close/readiness; E-CI-072: unadmitted Terminal list is empty; recovered preview
-edits stay dirty before close. E-CI-081/082/084 require ready/focused CodeMirror
-input and mirror equality before replacement/Close; synced mirrors need no
-review UI. E-RELEASE-023: picker search focus.
+Detailed native admission, fixture and prior quarantine boundaries remain in
+[native acceptance](native-acceptance.md).
+
+[E-JOB-011](../history/E-JOB-011.md) owns the actual bank-network window-close
+and cold-reopen case under [background jobs](background.md). It checks saved
+cursor use and import state before a resumed request; Keychain proof remains a
+separately identified macOS adapter gate.
 
 ## Requirements
 

@@ -11,12 +11,10 @@ pin Core/Tasks and DTOs; E-CORE-028/M16.6 share History ownership/controls.
 E-CORE-029/030 qualify metadata/Search; 033/034 qualify editing. Core readers
 use scoped IPC and bounded Sync waits. Plugin credentials need host approval.
 Tasks/default/Sync retain native leave guards. SSH retains literal arguments,
-authentication and endpoints. Artifact roles MUST separate dependencies from
-fixtures. Archive rewriting is idempotent only for exact verified tarball paths;
-CI hooks MUST relocate. ARM64 diagnostics use hosted SHA, pinned `jj` and exact
-args. E-CI-054–064/084 retain deadlines/assertions, exact editor readiness and
-no-retry/quarantine/release policy. Native close never retries; empty
-comparisons continue; unavailable/conflicting fail closed.
+authentication and endpoints. Artifact roles and archive relocation follow
+[native acceptance](native-acceptance.md).
+[Native acceptance](native-acceptance.md) owns the ARM64 diagnostic contracts.
+
 [Local intake](local-dependencies.md) owns cohort audit and gates (E-CI-015/018;
 LD-GOV-006/008). JavaScript/private-profile and Rust pins are independent;
 renderer retains Rust pins; builders audit retirement. Hosted logs stream.
@@ -29,13 +27,15 @@ imports instrumentation; bundles reject its startup marker. Planned
 [native queues](ai-queue.md) are canonical owners registered in
 `scripts/spec-contracts.mjs` (E-PLAN-005; LD-GOV-001/002/004).
 
-The catalog uses `.storybook`, `catalog/plugins` and `catalog/support`. Import
-audits resolve relative paths before distinguishing the repository's development
-catalog from production AI catalog features; test and fixture imports remain
-prohibited, including re-exports and dynamic imports. Catalog Vite/Vitest
-configs map to `plugins.md`; production source audits reject catalog imports.
-Generated static catalog and browser artifacts are excluded from
-repository-source traversal, formatting and commits.
+Catalog source lives in `.storybook`, `catalog/plugins` and `catalog/support`.
+Audits resolve relative imports before classifying development catalog versus
+production AI features. Test/fixture imports, re-exports and dynamic imports
+remain prohibited. Vite/Vitest catalog config maps to `plugins.md`; production
+audits reject catalog imports. Generated static catalog/browser artifacts stay
+outside source traversal, formatting and commits.
+
+[E-JOB-011](../history/E-JOB-011.md) separates SDK, collection and OS proof.
+Memory workspaces MUST retain bounded capacity and complete reports.
 
 ## Requirements
 

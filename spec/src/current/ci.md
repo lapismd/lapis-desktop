@@ -17,6 +17,12 @@ invalid parent history rejects qualification. The existing initial-push root
 comparison remains separate; a manual run must not reclassify every old receipt
 as newly authored.
 
+The inventoried macOS `job-network` lane requires the existing explicit native
+opt-in and verified dedicated e2e artifact. Linux Workspace and plugin-jobs
+native lanes collect the same bank scenario. Source/governance collection and
+actual native execution retain separate evidence under
+[E-JOB-011](../history/E-JOB-011.md).
+
 ## Requirements
 
 | ID        | Requirement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
