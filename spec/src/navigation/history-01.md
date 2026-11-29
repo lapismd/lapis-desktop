@@ -226,3 +226,5 @@
 - [Correct actual macOS custody metadata without replay](../history/E-JOB-017.md)
 
 - [Join operation parent-selector entry](../history/E-JOB-018.md)
+
+- [Parent-selector qualification supplement](../history/E-JOB-020.md)
