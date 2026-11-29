@@ -260,3 +260,20 @@ test("hosted CI keeps tests on Linux and excludes on-demand macOS lanes", () => 
     "only the runner mechanism, the on-demand dispatcher and hosted CI may select native",
   );
 });
+
+test("native bank acceptance refuses missing opt-in before argument handling", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const entry = fileURLToPath(
+    new URL("../../scripts/job-network-acceptance.mjs", import.meta.url),
+  );
+  const result = spawnSync(process.execPath, [entry, "--must-not-run"], {
+    env: { ...process.env, LAPIS_DESKTOP_NATIVE_LANE: "0" },
+    encoding: "utf8",
+    timeout: 10000,
+  });
+  assert.equal(result.error, undefined);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /explicit LAPIS_DESKTOP_NATIVE_LANE=1/u);
+  assert.doesNotMatch(result.stderr, /takes no arguments/u);
+});

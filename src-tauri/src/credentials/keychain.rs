@@ -47,3 +47,19 @@ pub(super) fn delete(service: &str, name: &str) -> Result<(), CredentialError> {
         Err(CredentialError::Unavailable)
     }
 }
+
+/// Isolate legacy Keychain interaction policy from every foreground caller.
+pub(super) fn get_unattended(
+    service: &str,
+    name: &str,
+) -> Result<Option<Vec<u8>>, CredentialError> {
+    #[cfg(target_os = "macos")]
+    {
+        super::unattended::read(service, name)
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (service, name);
+        Err(CredentialError::Unavailable)
+    }
+}

@@ -214,3 +214,11 @@
 - [Verify published background-job preview](../history/E-JOB-005.md)
 - [Record notification acceptance release intent](../history/E-JOB-006.md)
 - [Repair notification artifact renderer prerequisite](../history/E-JOB-007.md)
+
+- [Admit native job credential custody](../history/E-JOB-008.md)
+- [Seal notification artifact and retain required resources](../history/E-JOB-009.md)
+- [Verify actual macOS background notification delivery](../history/E-JOB-010.md)
+- [Qualify native bank-network acceptance](../history/E-JOB-011.md)
+- [Final Core and native bank intake](../history/E-JOB-012.md)
+- [Isolate unattended legacy Keychain reads](../history/E-JOB-013.md)
+- [Authenticate the unattended credential parent](../history/E-JOB-014.md)

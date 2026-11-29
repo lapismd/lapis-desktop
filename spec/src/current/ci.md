@@ -1,5 +1,15 @@
 # Affected CI and release qualification
 
+Native bank fixtures MUST use the exact full Server revision selected by all
+compiled Core-family dependencies; [E-JOB-012](../history/E-JOB-012.md) records
+the candidate and merged-main reachability gate.
+
+Under LD-GOV-004 and LD-CI-001, generated `.release/ci-results/` reports MUST
+remain outside source snapshots. Producing a receipt MUST NOT replace the
+captured source head. Authored files elsewhere in `.release/` MUST retain the
+existing source-intake and release guards. Native acceptance MUST retain its
+original assertions and the following immutable-source specification check.
+
 Regular pull-request and main CI use an ordinary affected profile. Full
 qualification remains a separate explicit profile. Preview publication retains
 the separately required full exact-source qualification.
@@ -16,6 +26,12 @@ specification/evidence base, retaining historical receipt ancestry. Missing or
 invalid parent history rejects qualification. The existing initial-push root
 comparison remains separate; a manual run must not reclassify every old receipt
 as newly authored.
+
+The inventoried macOS `job-network` lane requires the existing explicit native
+opt-in and verified dedicated e2e artifact. Linux Workspace and plugin-jobs
+native lanes collect the same bank scenario. Source/governance collection and
+actual native execution retain separate evidence under
+[E-JOB-011](../history/E-JOB-011.md).
 
 ## Requirements
 
@@ -311,3 +327,10 @@ production bootstrap without the broad distribution-fixture entry. A cold
 renderer build verifies this prerequisite before the build-only macOS attempt;
 [E-JOB-007](../history/E-JOB-007.md) retains the original missing-fixture
 failure.
+
+The isolated notification bundle MUST include production bundled skills and a
+verified ad-hoc signature before hashing/archive creation
+([E-JOB-009](../history/E-JOB-009.md)).
+
+[E-JOB-010](../history/E-JOB-010.md) records separate fresh-permission and
+authorized-delivery receipts for the same verified isolated executable.

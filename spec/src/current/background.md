@@ -112,6 +112,22 @@ also include the fresh-App safe-mode drain and re-enable journey.
 | LD-JOB-003 | Cold startup MUST resume eligible job owners only through recorded native vault identities and revalidated roots. Invalid or unavailable roots MUST remain unavailable without inventing filesystem authority.                                                                                       |
 | LD-JOB-004 | Optional job system alerts MUST require explicit configuration and existing OS permission. Unattended execution MUST NOT prompt for permission; Lapis notification history MUST remain available when OS delivery fails.                                                                             |
 | LD-JOB-005 | Native metadata MUST be the default startup owner. Explicit renderer compatibility mode MUST disable background-job admission and controls so competing metadata writers cannot run. Default qualification MUST retain typed metadata, Search and Graph acceptance and cold native ownership checks. |
+| LD-JOB-006 | Desktop network jobs MUST use the shared Core broker and explicit approved origins, methods and credential bindings. Renderer code MUST NOT supply an HTTP fallback or a second scheduler. Native cancellation, deadlines and external-effect recovery MUST retain the shared contract.              |
+| LD-JOB-007 | macOS job credentials MUST remain in native Keychain custody, scoped to the installation profile, vault, plugin and job. Job controls MUST accept write-only replacement/removal and return status without stored values. Existing foreground plugin credential behavior MUST remain unchanged.      |
+| LD-JOB-008 | Unattended credential reads MUST use a noninteractive per-query policy. Locked or unavailable custody MUST fail closed. Unsupported platforms MUST report native custody unavailable without falling back to renderer or plaintext persistence.                                                      |
+
+## Registry intake
+
+Published API `^0.6.19` and Workspace `^0.4.12` provide background-network
+controls. [E-JOB-012](../history/E-JOB-012.md) binds one immutable Core pin,
+accepted only on merged Server main. SDK overlays cannot qualify adoption. API
+0.6.19's late-admission leave repair and registry/native qualification are
+tracked in [E-JOB-014](../history/E-JOB-014.md).
+
+Background jobs and credentials MUST share one Server revision across Core,
+Protocol, Content, CLI and native fixtures. Keychain identities stay unchanged.
+The reviewed helper regenerates SDK projection shape; other ranges, registry
+integrities and private source pins remain unchanged.
 
 ## Native Linux qualification
 
@@ -137,3 +153,40 @@ The e2e-only native admission receipt MAY observe successful restore, picker and
 recent-vault admissions for the real Notes workspace. It MUST remain bounded and
 passive, contain no resource token and introduce no production command or
 writer.
+
+Notification acceptance receipts MUST identify their phase. The default fresh
+phase retains its unattended/NotDetermined assertions. An explicitly selected
+authorized phase MUST verify existing approval and MUST NOT claim fresh
+permission proof or reset OS permission. Separate receipts MUST match the exact
+dedicated bundle and executable when combined with user-approved Settings
+recovery ([E-JOB-010](../history/E-JOB-010.md)).
+
+Native network acceptance uses a synthetic provider in
+`tests/desktop/background-network.test.mjs`, collected in the headed Workspace
+family on Linux. The explicit macOS `job-network` lane requires the isolated
+bundle's source/hash receipt and verifies Keychain replacement/removal and
+noninteractive unavailable reads. Its local OS receipt does not establish hosted
+or release parity. Released SDK adoption and all 12 actual Linux native cases
+pass in [E-JOB-011](../history/E-JOB-011.md) and
+[E-JOB-012](../history/E-JOB-012.md). The isolated macOS Keychain journey
+remains pending.
+
+Legacy macOS file-based Keychain ACLs can ignore query-only authentication UI
+suppression. LD-JOB-008 MUST execute each background read in a bounded one-read
+child of the same signed executable, before host/UI initialization. Only that
+child MAY disable process-wide Keychain interaction; the foreground host MUST
+retain its existing policy. Requests and bounded secret replies use private
+pipes, never command arguments, logs or persistent files. Invalid helper input,
+oversized output, process failure and timeout MUST fail closed and reap the
+child. No plugin-supplied executable or credential namespace is admitted.
+
+Before Keychain access, that helper MUST validate both its own active code and
+its kernel-identified parent's active code against the same architecture's
+CodeDirectory hash, and recheck parent continuity. An identifier, executable
+path or caller-provided namespace alone MUST NOT authenticate the parent.
+Malformed or legacy requests and foreign parents MUST receive only refusal. The
+host MAY cache a bounded read-only code-signature inspection; its child MUST
+receive a cleared environment. Every inspection/read subprocess MUST be bounded,
+drained and reaped. Native acceptance MUST attempt both legacy and current
+helper requests from a foreign process against an actual disposable credential,
+then retain all positive host/network/custody assertions.

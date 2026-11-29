@@ -423,6 +423,7 @@ test("every nonvisual test command uses the portable runner", async () => {
     "test:desktop:api",
     "test:desktop:onnx",
     "test:desktop:notifications",
+    "test:desktop:job-network",
     "test:provider:live",
     "test:native:macos",
     "test:quarantine:diagnostic",

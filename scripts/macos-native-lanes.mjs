@@ -34,6 +34,12 @@ export const macosNativeLanes = [
     needs: "isolated macOS permission and actual Notification Center delivery",
   },
   {
+    name: "job-network",
+    script: "test:desktop:job-network",
+    delegate: "scripts/job-network-acceptance.mjs",
+    needs: "isolated native network jobs, cold ownership and Keychain custody",
+  },
+  {
     name: "quarantine",
     script: "test:quarantine:diagnostic",
     delegate: "scripts/native-quarantine.mjs",

@@ -199,7 +199,14 @@ pub fn initialize(
         .state::<lapis_desktop::database::MetadataOwner>()
         .is_core()
     {
-        core_vaults.with_jobs(&profile, crate::host::integration::services::job_delivery())?
+        core_vaults.with_jobs(
+            &profile,
+            crate::host::integration::services::job_delivery(),
+            Some(
+                app.state::<crate::host::vault::credentials::PluginCredentials>()
+                    .job_scope(),
+            ),
+        )?
     } else {
         core_vaults
     };

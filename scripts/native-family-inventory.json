@@ -337,6 +337,12 @@
       "family": "workspace",
       "mode": "feature",
       "coldProcess": true
+    },
+    {
+      "file": "tests/desktop/background-network.test.mjs",
+      "family": "workspace",
+      "mode": "feature",
+      "coldProcess": true
     }
   ]
 }

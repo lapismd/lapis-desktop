@@ -11,6 +11,11 @@ const gate = nativeLaneGate();
 if (!gate.ok) throw Error(gate.reason);
 if (process.argv.length !== 2)
   throw Error("Notification acceptance takes no arguments");
+const phase = process.env.LAPIS_NOTIFICATION_ACCEPTANCE_PHASE ?? "fresh";
+if (!["fresh", "authorized"].includes(phase))
+  throw Error(
+    "Choose fresh permission acceptance or explicitly authorized delivery",
+  );
 const binary = process.env.LAPIS_DESKTOP_ACCEPTANCE_BINARY;
 const receiptPath = process.env.LAPIS_NOTIFICATION_ACCEPTANCE_RECEIPT;
 if (!binary || !isAbsolute(binary) || !receiptPath || !isAbsolute(receiptPath))
@@ -36,6 +41,7 @@ const root = mkdtempSync(join(tmpdir(), "lapis-notification-acceptance-"));
 process.env.LAPIS_DESKTOP_ACCEPTANCE_ROOT = root;
 const receipt = {
   schema: 1,
+  phase,
   build,
   root,
   platform: process.platform,
@@ -81,21 +87,28 @@ async function deliveredAfter(before) {
 try {
   session = await notificationSession("notification-permission", root, binary);
   const initial = await status();
-  assert.equal(
-    initial.authorization,
-    "NotDetermined",
-    "Use a fresh build identity; permission is never reset automatically",
-  );
-  await assert.rejects(job(), /Notifications are disabled/u);
-  assert.equal((await status()).authorization, "NotDetermined");
-  receipt.steps.push({
-    name: "Unattended delivery did not request permission",
-    status: "passed",
-  });
-  save();
-  console.log(
-    "Allow the isolated Lapis Notification Acceptance app in the macOS permission prompt.",
-  );
+  if (phase === "fresh") {
+    assert.equal(
+      initial.authorization,
+      "NotDetermined",
+      "Use a fresh build identity; permission is never reset automatically",
+    );
+    await assert.rejects(job(), /Notifications are disabled/u);
+    assert.equal((await status()).authorization, "NotDetermined");
+    receipt.steps.push({
+      name: "Unattended delivery did not request permission",
+      status: "passed",
+    });
+    save();
+    console.log(
+      "Allow the isolated Lapis Notification Acceptance app in the macOS permission prompt.",
+    );
+  } else {
+    assert.ok(
+      ["Authorized", "Provisional"].includes(initial.authorization),
+      "Authorized delivery requires the user's existing OS approval for this exact test bundle",
+    );
+  }
   await session.browser.execute(() =>
     globalThis.__TAURI__.core.invoke("desktop_notify", {
       notification: {
@@ -109,7 +122,10 @@ try {
   const foreground = await deliveredAfter(initial.deliveredIds);
   assert.ok(["Authorized", "Provisional"].includes(foreground.authorization));
   receipt.steps.push({
-    name: "Explicit foreground permission and OS delivery",
+    name:
+      phase === "fresh"
+        ? "Explicit foreground permission and OS delivery"
+        : "Explicit foreground delivery under user-approved OS permission",
     status: "passed",
     authorization: foreground.authorization,
   });
