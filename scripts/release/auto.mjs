@@ -4,12 +4,10 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { requireFullCI } from "./source-ci.mjs";
 import { github } from "./github.mjs";
+import { isCalendarPreviewVersion } from "./contract.mjs";
 const prefix = "/repos/lapismd/lapis-desktop";
 export async function advanceRelease(source, version, request) {
-  if (
-    !/^[a-f0-9]{40}$/.test(source) ||
-    !/^20\d{2}\.\d+\.\d+-rc\.[1-9]\d*$/.test(version)
-  )
+  if (!/^[a-f0-9]{40}$/.test(source) || !isCalendarPreviewVersion(version))
     throw Error("Invalid automatic release identity");
   if ((await request(`${prefix}/git/ref/heads/main`)).object.sha !== source)
     return "superseded";

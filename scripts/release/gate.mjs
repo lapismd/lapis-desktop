@@ -5,11 +5,14 @@ import {
   hostedMain,
   readIdentity,
   compareCalendar,
+  isCalendarPreviewVersion,
   repository,
 } from "./contract.mjs";
 import { requireFullCI } from "./source-ci.mjs";
 import { github } from "./github.mjs";
 export async function verifySource(identity, request) {
+  if (!isCalendarPreviewVersion(identity.version))
+    throw Error("Preview releases require a UTC calendar version");
   const sourceCI = await requireFullCI(identity.sourceCommit, request);
   let highest;
   for (let page = 1; page <= 100; page++) {

@@ -1,6 +1,9 @@
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
-import { nextPreviewVersion } from "../../scripts/release/version.mjs";
+import {
+  nextBundleVersion,
+  nextPreviewVersion,
+} from "../../scripts/release/version.mjs";
 before(() =>
   execFileSync(
     "pnpm",
@@ -15,10 +18,23 @@ before(() =>
     { stdio: "pipe" },
   ),
 );
-test("Changesets intent advances the preview monotonically without a stable cutover", () => {
-  assert.equal(nextPreviewVersion("2026.31.6-rc.2"), "2026.31.6-rc.3");
+test("Changesets intent advances a real UTC calendar preview without a stable cutover", () => {
+  const date = new Date("2026-11-29T23:59:59Z");
+  assert.equal(nextPreviewVersion("2026.31.6-rc.5", date), "202611.29.0-rc.1");
+  assert.equal(
+    nextPreviewVersion("202611.29.0-rc.2", date),
+    "202611.29.0-rc.3",
+  );
+  assert.equal(
+    nextPreviewVersion("202611.29.0-rc.3", new Date("2026-11-30T00:00:00Z")),
+    "202611.30.0-rc.1",
+  );
+  assert.throws(() => nextPreviewVersion("202611.30.0-rc.1", date));
+  assert.throws(() => nextPreviewVersion("202602.30.0-rc.1", date));
   assert.throws(() => nextPreviewVersion("2026.31.6"));
   assert.throws(() => nextPreviewVersion("0.1.0"));
+  assert.equal(nextBundleVersion("2026.31.6"), "2026.31.7");
+  assert.throws(() => nextBundleVersion("2026.31"));
 });
 
 import {
@@ -125,13 +141,14 @@ test("real Changesets consumes notes and synchronizes all native preview identit
     "2026.31.6-rc.2",
   );
   writeFileSync(join(root, "src-tauri/Cargo.lock"), nativeLock);
-  const result = versionDesktop(root);
-  assert.equal(result.version, "2026.31.6-rc.3");
+  const result = versionDesktop(root, new Date("2026-11-29T14:00:00Z"));
+  assert.equal(result.version, "202611.29.0-rc.1");
+  assert.equal(result.bundleVersion, "2026.31.7");
   for (const p of ["history", "current", "navigation"])
     mkdirSync(join(root, "spec/src", p), { recursive: true });
   writeFileSync(
     join(root, "spec/src/current/desktop.md"),
-    "Preview intent: awaiting its reviewed version PR.\n\nHistorical qualification remains 2026.31.6-rc.2.\n",
+    "Published preview: [2026.31.6-rc.5](../history/E-JOB-005.md).\n\nHistorical qualification remains 2026.31.6-rc.2.\n",
   );
   writeFileSync(
     join(root, "spec/src/current/governance.md"),
@@ -149,7 +166,11 @@ test("real Changesets consumes notes and synchronizes all native preview identit
   assert.ok(files.includes(".changeset/change.md"));
   assert.match(
     readFileSync(join(root, "spec/src/current/desktop.md"), "utf8"),
-    /rc\.3/,
+    /Preview intent: \[202611\.29\.0-rc\.1\]/,
+  );
+  assert.match(
+    readFileSync(join(root, "spec/src/current/desktop.md"), "utf8"),
+    /Published preview: \[2026\.31\.6-rc\.5\]/,
   );
   assert.match(
     readFileSync(join(root, "spec/src/current/desktop.md"), "utf8"),
@@ -157,23 +178,29 @@ test("real Changesets consumes notes and synchronizes all native preview identit
   );
   assert.equal(
     JSON.parse(readFileSync(join(root, "package.json"))).version,
-    "2026.31.6-rc.3",
+    "202611.29.0-rc.1",
   );
   assert.equal(
     JSON.parse(readFileSync(join(root, "src-tauri/tauri.conf.json"))).version,
-    "2026.31.6-rc.3",
+    "202611.29.0-rc.1",
   );
   assert.match(
     readFileSync(join(root, "src-tauri/Cargo.toml"), "utf8"),
-    /2026\.31\.6-rc\.3/,
+    /202611\.29\.0-rc\.1/,
   );
   assert.match(
     readFileSync(join(root, "src-tauri/Cargo.lock"), "utf8"),
-    /2026\.31\.6-rc\.3/,
+    /202611\.29\.0-rc\.1/,
   );
   assert.match(
     readFileSync(join(root, "CHANGELOG.md"), "utf8"),
-    /## 2026\.31\.6-rc\.3/,
+    /## 202611\.29\.0-rc\.1/,
+  );
+  assert.equal(
+    JSON.parse(
+      readFileSync(join(root, "src-tauri/tauri.preview.conf.json"), "utf8"),
+    ).bundle.macOS.bundleVersion,
+    "2026.31.7",
   );
   assert.equal(existsSync(join(root, ".changeset/change.md")), false);
   assert.throws(() => versionDesktop(root), /No Changesets release intent/);

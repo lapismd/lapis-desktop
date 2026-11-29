@@ -4,7 +4,7 @@ import { advanceRelease } from "../../scripts/release/auto.mjs";
 import { fullCIJobs } from "../../scripts/release/source-ci.mjs";
 import { github } from "../../scripts/release/github.mjs";
 const source = "a".repeat(40),
-  version = "2026.31.6-rc.3";
+  version = "202611.29.0-rc.1";
 function fixture({
   full = true,
   published = false,
