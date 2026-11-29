@@ -22,6 +22,7 @@ export function versionEvidence(
     "src-tauri/tauri.conf.json",
     "src-tauri/tauri.preview.conf.json",
     "spec/src/current/desktop.md",
+    "spec/src/current/distribution.md",
     "spec/src/current/governance.md",
     "spec/src/navigation/history-01.md",
     receipt,
@@ -29,6 +30,11 @@ export function versionEvidence(
   ];
   const edit = (p, fn) =>
     writeFileSync(join(root, p), fn(readFileSync(join(root, p), "utf8")));
+  const replaceRequired = (source, pattern, replacement, label) => {
+    if ([...source.matchAll(pattern)].length !== 1)
+      throw Error(`Missing or ambiguous ${label} anchor`);
+    return source.replace(pattern, replacement);
+  };
   edit("spec/src/current/desktop.md", (s) => {
     const intent =
       /^Preview intent: (?:awaiting its reviewed version PR\.|\[[^\n]+\]\(\.\.\/history\/E-RELEASE-\d+\.md\) \(pending\)\.)$/gm;
@@ -43,10 +49,20 @@ export function versionEvidence(
       throw Error("Missing or ambiguous version intent anchor");
     return s.replace(published, (line) => `${line}\n\n${replacement}`);
   });
+  edit("spec/src/current/distribution.md", (s) =>
+    replaceRequired(
+      s,
+      /^Current preview intent: (?:awaiting its reviewed version PR\.|\S+ \(E-RELEASE-\d+; pending\)\.)$/gm,
+      `Current preview intent: ${version} (${id}; pending).`,
+      "distribution version intent",
+    ),
+  );
   edit("spec/src/current/governance.md", (s) =>
-    s.replace(
-      /\[(?:Release|Intent|20\d{2}[^\]]+)\]\(distribution\.md\)/,
+    replaceRequired(
+      s,
+      /\[(?:Preview|Release|Intent|20\d{2}[^\]]+)\]\(distribution\.md\)/g,
       `[${version}](distribution.md)`,
+      "governance version intent",
     ),
   );
   edit(
@@ -60,10 +76,10 @@ export function versionEvidence(
     date: new Date().toISOString().slice(0, 10),
     revision: "enclosing-change",
     result: "pending",
-    requirements: ["LD-REL-001", "LD-REL-004"],
+    requirements: ["LD-GOV-002", "LD-REL-001", "LD-REL-004"],
     files,
     contractReview:
-      "Changesets consumes reviewed Desktop release notes and advances the UTC calendar preview: a new date starts rc.1 and the same date increments rc.N. Package, Cargo, lock and Tauri public versions stay synchronized while the numeric Apple bundle version advances independently; no npm package or stable cutover is authorized.",
+      "Changesets consumes reviewed Desktop release notes and advances the UTC calendar preview: a new date starts rc.1 and the same date increments rc.N. Package, Cargo, lock and Tauri public versions stay synchronized, mapped governance and distribution chapters carry the same pending intent, and the numeric Apple bundle version advances independently; no npm package or stable cutover is authorized.",
     acceptanceReview:
       "Version preparation is not release acceptance. Full exact-source CI, candidate packaging, native Linux Homebrew qualification and immutable-publication verification must pass after this PR merges.",
     runs: [

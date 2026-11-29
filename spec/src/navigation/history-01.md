@@ -239,7 +239,6 @@
 
 - [Require the adopted API lock context](../history/E-JOB-022.md)
 - [Version Desktop preview 202611.29.0-rc.1](../history/E-RELEASE-034.md)
-
 - [Integrate current preview main into API adoption](../history/E-JOB-023.md)
 
 - [Record the protected-main CI comparison](../history/E-JOB-024.md)
@@ -247,3 +246,5 @@
 - [Resolve parent-selector navigation against current main](../history/E-JOB-025.md)
 
 - [Retain every parent during evidence validation](../history/E-JOB-026.md)
+
+- [Map generated versions before main release](../history/E-RELEASE-035.md)
