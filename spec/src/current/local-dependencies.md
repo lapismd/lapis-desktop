@@ -23,16 +23,16 @@ archives from exact Notes source `5ffb33c152404b6880debd1b5fd70762121d6196`. The
 approved App Profile optional Vite peer cleanup keeps its active public build
 helper and development toolchain. Its actual installed production graph has zero
 advisories. The former development-only Picomatch GHSA-fc5q-39xc-vjpf edges are
-gone from the public-UI installed graph, so that exception was removed; retain
-only the approved glob/minimatch development exceptions through 2026-11-30.
-Released Core 0.13.5 satisfies the API dependency through the existing
-single-version override. E-RETIRE-014 seals the public-UI consumer gates for
-this cohort; the older E-SYNC-006/009 receipts do not qualify it. The installed
-public installer rejects retired provenance before network IO without writing
-settings, conversations or memory; ordinary third-party `ai` origins retain
-fetch admission. Source pins and archive hashes identify the cohort. A restored
-public root lock cannot substitute for its actual installed
-production/development audit graph.
+gone from the public-UI installed graph, so that exception was removed. The
+exact glob/minimatch development exceptions expired on 2026-11-30. Released Core
+0.13.5 satisfies the API dependency through the existing single-version
+override. E-RETIRE-014 seals the public-UI consumer gates for this cohort; the
+older E-SYNC-006/009 receipts do not qualify it. The installed public installer
+rejects retired provenance before network IO without writing settings,
+conversations or memory; ordinary third-party `ai` origins retain fetch
+admission. Source pins and archive hashes identify the cohort. A restored public
+root lock cannot substitute for its actual installed production/development
+audit graph.
 
 CI MUST retain source-owned App Profile and Language Service builds for fixture
 outputs. Only AI remains privately projected; API, UI, App Profile, Tasks,
@@ -242,17 +242,12 @@ tracked files. Full and production audits remain blocking. Test tooling consumes
 released security repairs in Vite 7.3.7, Storybook 10.6.5, Vitest 4.1.12 and
 WebdriverIO 9.32, with upstream browser-download and Mocha serializer overrides.
 The language-service chain uses released KaTeX 0.18.10; private App Profile uses
-Markdown 0.2.0 without the former Mira/KaTeX cohort.
-
-Approved development audit exceptions run through 2026-11-30. E-DEPENDENCIES-006
-removes the stale deepmerge exception: current full and production reports no
-longer contain GHSA-gcqx-w48m-w2h4. GHSA-3g3m-2fjr-6pw4 is glob 10.5.0.
-GHSA-g3hv-75wg-m249 retains only the WebdriverIO minimatch 9.0.9 and 10.2.6
-edges after its upstream range narrowed (E-DEPENDENCIES-004). E-RETIRE-014
-removes the stale Picomatch GHSA-fc5q-39xc-vjpf exception after the public-UI
-graph no longer reports those Storybook/WebdriverIO edges. Enforce each exact
-path, version and expiry; retain full diagnostics. Production findings and any
-new or changed advisory remain blocking. Remove stale exceptions.
+Markdown 0.2.0 without the former Mira/KaTeX cohort. E-DEPENDENCIES-021 resolves
+the December production findings to cross-spawn 7.1.2 and ws 8.23.1. Production
+audit is clean. The user renewed GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249 and
+approved GHSA-c859-jr93-m5j4 through 2026-12-31 only for their exact WebdriverIO
+development paths. Production findings, changed paths or versions, increased
+severity and expired approvals remain blocking.
 
 ## Authorized Bits UI patch
 

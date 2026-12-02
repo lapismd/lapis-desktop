@@ -351,13 +351,13 @@ CLI preparation stages pinned CLI 2.9.2 with source/checksum identity; native
 engine pins stay fixed. Packaging checks the resource and exact main-window
 grants. Metadata-domain intake on main selects API 0.6.20, UI 0.2.8 and direct
 i18next ^26.3.4 through registry ranges.
-[E-DEPENDENCIES-020](../history/E-DEPENDENCIES-020.md) records the audit gate;
-[E-RETIRE-014](../history/E-RETIRE-014.md) preserves other cohort boundaries,
-while [E-RETIRE-016](../history/E-RETIRE-016.md) removes retired fixture
-commands. The peer guard checks API 0.6.20 and one locked API context. Native
-Notes stays pinned; earlier UI archives remain historical evidence.
-[Native acceptance](native-acceptance.md) includes `api --sync` and isolated
-custody probes; source/hash guards remain.
+[E-DEPENDENCIES-021](../history/E-DEPENDENCIES-021.md) records the lock and
+exact audit disposition; [E-RETIRE-014](../history/E-RETIRE-014.md) preserves
+other cohort boundaries, while [E-RETIRE-016](../history/E-RETIRE-016.md)
+removes retired fixture commands. The peer guard checks API 0.6.20 and one
+locked API context. Native Notes stays pinned; earlier UI archives remain
+historical evidence. [Native acceptance](native-acceptance.md) includes
+`api --sync` and isolated custody probes; source/hash guards remain.
 [Tool gates](../verification-notes.md) remain.
 
 CLI keeps source/build-schema guards; [preview receipts](distribution.md).

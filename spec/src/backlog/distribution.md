@@ -370,16 +370,16 @@ Carry both gaps into candidate notes and receipts.
 
 ## Development audit exceptions
 
-[E-RETIRE-001](../history/E-RETIRE-001.md) records the approved temporary
-Picomatch exception through 2026-11-30 for the exact Storybook and WDIO paths.
-The installed peer-cleaned Notes cohort has zero production advisories.
-Production findings, new paths/versions and expiry remain blocking.
+[E-RETIRE-001](../history/E-RETIRE-001.md) retains the expired Picomatch
+exception as history; it is absent from current policy. The installed
+peer-cleaned Notes cohort has zero production advisories. Production findings,
+new paths/versions and expiry remain blocking.
 
-[E-CI-037](../history/E-CI-037.md) retains the two existing development-only
-Glob/Minimatch approvals under WebdriverIO. Their exact findings, production
-prohibition and 2026-11-30 expiry remain unchanged (LD-GOV-006). Desktop owns
-removal when the listed edges are patched or gone; they grant no release
-authority.
+[E-DEPENDENCIES-021](../history/E-DEPENDENCIES-021.md) renews the exact
+Glob/Minimatch WebdriverIO findings and approves the new same-path minimatch
+finding through 2026-12-31. Production occurrence, changed shape/severity and
+expiry remain blocking (LD-GOV-006). Desktop owns removal when patched or gone;
+these exceptions grant no independent release authority.
 
 The hosted Dependency audits job starts with the other lanes
 ([E-CI-041](../history/E-CI-041.md)). It does not wait for Governance, Quality,
