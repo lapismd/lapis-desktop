@@ -72,6 +72,8 @@ fn main() {
         "vault_editing_snapshot",
         "vault_tasks",
         "vault_background_jobs",
+        "vault_service_grants",
+        "vault_plugin_services",
         "vault_credential_grants",
         "vault_plugin_credentials",
         "vault_skills",

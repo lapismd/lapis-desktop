@@ -1,7 +1,7 @@
-# File management (M5) — [Job network custody](background.md)
+# File management (M5) — [Native plugin calls](background.md)
 
 Notes follows [mobile layout](mobile-layout.md) without forcing a mode. Vault
-retirement revokes its [plugin credential leases](repository-remotes.md). Leave
+retirement revokes its [plugin credential leases](repository-remotes.md) and native service leases. Leave
 MUST retain [Sync authority](lapis-sync.md#app-leave-and-transport-detachment).
 
 Native missing-file recovery waits for the captured review's disk-accept action

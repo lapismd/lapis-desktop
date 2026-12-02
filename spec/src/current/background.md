@@ -116,6 +116,8 @@ also include the fresh-App safe-mode drain and re-enable journey.
 | LD-JOB-007 | macOS job credentials MUST remain in native Keychain custody, scoped to the installation profile, vault, plugin and job. Job controls MUST accept write-only replacement/removal and return status without stored values. Existing foreground plugin credential behavior MUST remain unchanged.      |
 | LD-JOB-008 | Unattended credential reads MUST use a noninteractive per-query policy. Locked or unavailable custody MUST fail closed. Unsupported platforms MUST report native custody unavailable without falling back to renderer or plaintext persistence.                                                      |
 
+| LD-JOB-009 | Native plugin service grants and calls MUST use the admitted main-window Core client and explicit installation approval. The default registry grants nothing. Native trust, module/project admission, bounded messages and observer retirement MUST remain shared Core policy. Bank custody MUST use the existing scoped host backend; unsupported platforms refuse without fallback. |
+
 ## Registry intake
 
 Published API `^0.6.20` and Workspace `^0.4.12` provide background-network

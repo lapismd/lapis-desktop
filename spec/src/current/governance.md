@@ -1,4 +1,4 @@
-# Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [OS jobs](background.md) — [Core intake](../history/E-JOB-012.md) — [Catalog readiness](../history/E-JOB-016.md) — [macOS custody](../history/E-JOB-017.md)
+# Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [Native calls](background.md) — [Core intake](../history/E-JOB-012.md) — [Catalog readiness](../history/E-JOB-016.md) — [macOS custody](../history/E-JOB-017.md)
 
 Version PRs retain mapped chapters on main; trusted bots skip specs only.
 [Shared screens](shared-screen-integration.md) own integration;

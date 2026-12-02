@@ -343,6 +343,12 @@
       "family": "workspace",
       "mode": "feature",
       "coldProcess": true
+    },
+    {
+      "file": "tests/desktop/plugin-services.test.mjs",
+      "family": "workspace",
+      "mode": "feature",
+      "coldProcess": true
     }
   ]
 }
