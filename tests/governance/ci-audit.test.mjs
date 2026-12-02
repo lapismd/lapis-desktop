@@ -154,3 +154,48 @@ test("current minimatch policy matches only the advisory's retained findings", (
     ).length,
   );
 });
+
+test("new minimatch policy matches only the same development paths", () => {
+  const config = JSON.parse(
+    readFileSync("config/dependency-audit.json", "utf8"),
+  );
+  const rules = {
+    exceptions: config.exceptions.filter(
+      ({ advisory }) => advisory === "GHSA-c859-jr93-m5j4",
+    ),
+  };
+  const minimatch = {
+    github_advisory_id: "GHSA-c859-jr93-m5j4",
+    module_name: "minimatch",
+    severity: "moderate",
+    findings: [
+      {
+        version: "9.0.9",
+        paths: [".>@wdio/cli>@wdio/config>glob>minimatch"],
+      },
+      {
+        version: "10.2.6",
+        paths: [".>webdriverio>archiver>readdir-glob>minimatch"],
+      },
+    ],
+  };
+  assert.deepEqual(assess(minimatch, report({}), rules, "2026-12-31"), []);
+  assert.ok(assess(minimatch, report({}), rules, "2027-01-01").length);
+  assert.ok(
+    assess(
+      {
+        ...minimatch,
+        findings: [
+          ...minimatch.findings,
+          {
+            version: "10.2.6",
+            paths: [".>runtime>minimatch"],
+          },
+        ],
+      },
+      report({}),
+      rules,
+      "2026-12-02",
+    ).length,
+  );
+});

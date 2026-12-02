@@ -13,6 +13,26 @@ const production = read("../fixtures/desktop-audit-production.json");
 const sourcePolicy = read("../../config/dependency-audit.json");
 const legacy = { exceptions: sourcePolicy.exceptions };
 const now = "2026-11-18T02:00:00.000Z";
+function currentLegacyAudit() {
+  const report = structuredClone(full);
+  report.advisories["1251034"] = {
+    findings: [
+      {
+        version: "9.0.9",
+        paths: [".>@wdio/cli>@wdio/config>glob>minimatch"],
+      },
+      {
+        version: "10.2.6",
+        paths: [".>webdriverio>archiver>readdir-glob>minimatch"],
+      },
+    ],
+    severity: "moderate",
+    module_name: "minimatch",
+    github_advisory_id: "GHSA-c859-jr93-m5j4",
+  };
+  report.metadata.vulnerabilities.moderate = 5;
+  return report;
+}
 function fixture() {
   const projection = {
     platform: "linux-x64",
@@ -69,7 +89,12 @@ const assess = (d) =>
     d.context.now,
   );
 test("retired legacy exception blocks its historical finding without granting fresh authority", () => {
-  const errors = auditFindings(full, production, legacy, "2026-11-18");
+  const errors = auditFindings(
+    currentLegacyAudit(),
+    production,
+    legacy,
+    "2026-12-02",
+  );
   assert.deepEqual(errors, [
     "Blocking advisory: GHSA-fc5q-39xc-vjpf (picomatch)",
   ]);
