@@ -334,7 +334,7 @@ version custody selects Server 2.9.2; qualified native engine pins stay fixed.
 
 Published preview: [2026.31.6-rc.5](../history/E-JOB-005.md).
 
-Preview intent: [202611.29.0-rc.2](../history/E-RELEASE-036.md) (pending).
+Preview intent: [202612.3.0-rc.1](../history/E-RELEASE-037.md) (pending).
 
 Release `2026.31.6-rc.2` retains non-publishing three-platform qualification in
 [E-CLI-007](../history/E-CLI-007.md).

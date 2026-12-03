@@ -1,5 +1,15 @@
 # @lapismd/lapis-desktop
 
+## 202612.3.0-rc.1
+
+### Patch Changes
+
+- 2cb9397: Add an installation-approved native plugin-service IPC port backed by
+  shared Core admission and custody. Beancount remains opt-in, with main-window
+  and native-metadata guards and no renderer or plaintext fallback.
+- 8b5ecbc: Adopt released Notes API 0.6.22 and App Profile 0.3.3 for the native
+  plugin-services SDK and optional capability declarations.
+
 ## 202611.29.0-rc.2
 
 ### Patch Changes
