@@ -385,7 +385,7 @@ prerequisites and native source pins remain enforced. Reviewed application
 intake renews the SDK context descriptor without changing its projection
 algorithm or held authority.
 
-Background services and credentials consume released API `^0.6.20`, Workspace
-`^0.4.12` and Profile `^0.3.1` in one API peer context; only private AI retains
+Background services and credentials consume released API `^0.6.22`, Workspace
+`^0.4.12` and Profile `^0.3.3` in one API peer context; only private AI retains
 an explicit archive. Refresh the SDK shape from the reviewed manifest, lock and
 CI inventory without changing its algorithm or held automation authority.

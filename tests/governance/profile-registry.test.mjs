@@ -14,9 +14,9 @@ test("released retirement cohort preserves npm ranges and bounds the remaining p
   const projected = projectUnpublished(manifest, () => true);
   assert.deepEqual(manifest, original);
   const released = {
-    "@lapis-notes/api": "^0.6.20",
+    "@lapis-notes/api": "^0.6.22",
     "@lapis-notes/ui": "^0.2.8",
-    "@lapis-notes/app-profile": "^0.3.1",
+    "@lapis-notes/app-profile": "^0.3.3",
     i18next: "^26.3.4",
   };
   for (const [name, range] of Object.entries(released)) {
