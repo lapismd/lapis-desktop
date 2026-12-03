@@ -66,6 +66,8 @@ PR75's later qualification-only supplement is independently tracked and changes
 no runtime input. Beancount provider/project admission and revision-checked
 imports remain owned by its native service plan.
 
-The generic Tauri bank-service port is under qualification in
-[E-BANK-001](history/E-BANK-001.md). Renderer SDK consumption, Studio workflows,
-scheduling, reviewed imports and live-provider acceptance remain separate.
+The generic Tauri bank-service port and released API0.6.22/Profile0.3.3
+dependency intake pass complete source and cold Linux native qualification in
+[E-BANK-005](history/E-BANK-005.md). Renderer service-host wiring, installed
+Beancount activation, Studio workflows, scheduling, reviewed imports and
+live-provider acceptance remain separate.

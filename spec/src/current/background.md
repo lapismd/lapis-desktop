@@ -133,6 +133,10 @@ Protocol, Content, CLI and native fixtures. Keychain identities stay unchanged.
 The reviewed helper regenerates SDK projection shape; other ranges, registry
 integrities and private source pins remain unchanged.
 
+[E-BANK-005](../history/E-BANK-005.md) qualifies the released API0.6.22 and
+Profile0.3.3 dependency cohort through the complete source and cold Linux native
+lanes. Renderer service-host wiring and Studio activation remain in the backlog.
+
 ## Native Linux qualification
 
 The explicit `pnpm test:plugin-jobs:native` lane MUST run in an unprivileged

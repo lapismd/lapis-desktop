@@ -1,4 +1,5 @@
 - [Specification and backlog consolidation](../history/E-SPEC-001.md)
+- [Native services SDK source and cold-process qualification](../history/E-BANK-005.md)
 - [Sync planning evidence](../history/index.md)
 - [Current compatible dependency and native intake](../history/current-intake.md)
 - [Shared Desktop OS credential storage](../history/E-REPO-060.md)
