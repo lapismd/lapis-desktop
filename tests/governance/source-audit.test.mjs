@@ -370,3 +370,42 @@ test("Sync transport grants remain exact, local and restricted to the main windo
     );
   }
 });
+
+test("native plugin services retain exact local command grants", () => {
+  const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+  const capabilities = JSON.parse(
+    readFileSync("src-tauri/capabilities/main.json", "utf8"),
+  );
+  const config = JSON.parse(readFileSync("src-tauri/tauri.conf.json", "utf8"));
+  assert.deepEqual(auditManifest(manifest, capabilities, config), []);
+  for (const permission of [
+    "allow-vault-service-grants",
+    "allow-vault-plugin-services",
+  ]) {
+    assert.ok(
+      auditManifest(
+        manifest,
+        {
+          ...capabilities,
+          permissions: capabilities.permissions.filter(
+            (value) => value !== permission,
+          ),
+        },
+        config,
+      ).some((finding) => finding.code === "LD-CAPABILITY-SCOPE"),
+    );
+  }
+  for (const extra of [
+    { windows: ["*"] },
+    { local: false },
+    { remote: { urls: ["https://example.com"] } },
+    { permissions: [...capabilities.permissions, "allow-vault-plugin-*"] },
+    { permissions: [...capabilities.permissions, "allow-vault-service-call"] },
+  ]) {
+    assert.ok(
+      auditManifest(manifest, { ...capabilities, ...extra }, config).some(
+        (finding) => finding.code === "LD-CAPABILITY-SCOPE",
+      ),
+    );
+  }
+});

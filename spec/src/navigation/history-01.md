@@ -257,3 +257,5 @@
 - [Native bank service transport qualification](../history/E-BANK-001.md)
 
 - [Native bank source-intake repair](../history/E-BANK-002.md)
+
+- [Native bank permission and specification repair](../history/E-BANK-003.md)
