@@ -259,3 +259,5 @@
 - [Native bank source-intake repair](../history/E-BANK-002.md)
 
 - [Native bank permission and specification repair](../history/E-BANK-003.md)
+
+- [Released native services SDK intake](../history/E-BANK-004.md)
