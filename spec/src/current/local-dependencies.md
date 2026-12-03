@@ -2,7 +2,8 @@
 
 The [background registry intake](background.md#registry-intake) owns the
 released API/Workspace tuple, shared Core pin, projection and consumer
-qualification.
+qualification. Native source-pin updates refresh the sealed projection from the
+actual tracked source inputs; the projection validator remains unchanged.
 
 The shared-AI retirement intake used released API ^0.6.9, UI ^0.2.5 and App
 Profile ^0.2.6 through normal npm ranges. [E-CLI-008](../history/E-CLI-008.md)

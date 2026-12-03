@@ -255,3 +255,5 @@
 - [Repair the December release dependency audit](../history/E-DEPENDENCIES-021.md)
 
 - [Native bank service transport qualification](../history/E-BANK-001.md)
+
+- [Native bank source-intake repair](../history/E-BANK-002.md)
