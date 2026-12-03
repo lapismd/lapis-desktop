@@ -262,3 +262,4 @@
 - [Native bank permission and specification repair](../history/E-BANK-003.md)
 
 - [Released native services SDK intake](../history/E-BANK-004.md)
+- [Version Desktop preview 202612.3.0-rc.1](../history/E-RELEASE-037.md)
