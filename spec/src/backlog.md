@@ -65,3 +65,7 @@ local catalog recovery, exact-head hosted checks and delivered main source.
 PR75's later qualification-only supplement is independently tracked and changes
 no runtime input. Beancount provider/project admission and revision-checked
 imports remain owned by its native service plan.
+
+The generic Tauri bank-service port is under qualification in
+[E-BANK-001](history/E-BANK-001.md). Renderer SDK consumption, Studio workflows,
+scheduling, reviewed imports and live-provider acceptance remain separate.

@@ -33,6 +33,7 @@ test("each original native file has exactly one independent family and execution
       ...original,
       "background-jobs.test.mjs",
       "background-network.test.mjs",
+      "plugin-services.test.mjs",
     ].sort(),
   );
   for (const entry of nativeInventory.files)

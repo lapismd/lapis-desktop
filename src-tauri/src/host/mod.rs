@@ -125,6 +125,8 @@ pub fn run() -> tauri::Result<()> {
     };
     builder
         .invoke_handler(tauri::generate_handler![
+            vault::services::vault_service_grants,
+            vault::services::vault_plugin_services,
             vault::credentials::vault_credential_grants,
             vault::credentials::vault_plugin_credentials,
             sync::desktop_sync_open,

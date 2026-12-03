@@ -1,4 +1,4 @@
-# Desktop shell and CI — [Job network custody](background.md)
+# Desktop shell and CI — [Native plugin calls](background.md)
 
 LD-GOV-002 early process modes MUST reject extra arguments and bypass host/UI
 initialization. The [one-read credential child](background.md) retains bounded

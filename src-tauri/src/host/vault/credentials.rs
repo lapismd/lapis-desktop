@@ -12,7 +12,8 @@ impl PluginCredentials {
     pub fn job_scope(&self) -> lapis_app_core::services::JobCredentialScope {
         let profile = self.profile.clone();
         // Job-specific explicit approval owns admission; foreground admin grants
-        // cannot grant or alias background custody.
+        // cannot grant or alias background custody. Bank calls use separately
+        // admitted, native-derived service scopes in this same backend.
         Arc::new(move |vault, plugin, job| {
             lapis_desktop::credentials::background_job_scope(&profile, vault, plugin, job)
         })
@@ -34,7 +35,7 @@ impl PluginCredentials {
     }
 }
 
-fn require_local(window: &WebviewWindow) -> io::Result<()> {
+pub(super) fn require_local(window: &WebviewWindow) -> io::Result<()> {
     let url = window.url().map_err(io::Error::other)?;
     if window.label() != "main"
         || !crate::host::windows::navigation::allowed(&url, cfg!(debug_assertions))

@@ -1,8 +1,9 @@
-# File management (M5) — [Job network custody](background.md)
+# File management (M5) — [Native plugin calls](background.md)
 
 Notes follows [mobile layout](mobile-layout.md) without forcing a mode. Vault
-retirement revokes its [plugin credential leases](repository-remotes.md). Leave
-MUST retain [Sync authority](lapis-sync.md#app-leave-and-transport-detachment).
+retirement revokes its [plugin credential leases](repository-remotes.md) and
+native service leases. Leave MUST retain
+[Sync authority](lapis-sync.md#app-leave-and-transport-detachment).
 
 Native missing-file recovery waits for the captured review's disk-accept action
 to become enabled after refresh, then retains exact draft, deletion, renamed
@@ -374,12 +375,11 @@ proof and two-phase transition. Independent service registries do not grant one
 another access. Native vault closure still waits for each owned service's
 retirement before releasing the underlying folder admission.
 
-Native history closure shares the vault leave boundary. Database blockers reject
-before AI or repository fences; history replacement/release/close serialize
-through actual reader drain before the vault is released. Delayed old-vault
-cleanup cannot revoke a newer repository generation. Database opening uses the
-same transition guard; it cannot race a successful close preflight. See
-`repository.md`.
+Native history closure shares vault leave. Database blockers reject before AI or
+repository fences; history replacement/release/close serialize through reader
+drain before vault release. Delayed old-vault cleanup cannot revoke a newer
+repository generation. Database opening uses the same transition guard; it
+cannot race a successful close preflight. See `repository.md`.
 
 Staged native AI views read portable conversations through the admitted vault
 adapter. Their selected Core service is the only transcript writer. Explicit

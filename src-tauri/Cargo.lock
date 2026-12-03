@@ -1338,7 +1338,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "117725a109d387c937a1533ce01b450cbde6b88abceea8473c4d7a85853cda3c"
 dependencies = [
  "lazy_static",
- "windows-sys 0.48.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -2846,8 +2846,8 @@ dependencies = [
  "libc",
  "log",
  "rustversion",
- "windows-link 0.1.3",
- "windows-result 0.3.4",
+ "windows-link 0.2.1",
+ "windows-result 0.4.1",
 ]
 
 [[package]]
@@ -5327,7 +5327,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.61.2",
+ "windows-core 0.62.2",
 ]
 
 [[package]]
@@ -6746,7 +6746,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-core"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=f438962a20f81a85c610367049489eec103b5876#f438962a20f81a85c610367049489eec103b5876"
+source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -6795,7 +6795,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-protocol"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=f438962a20f81a85c610367049489eec103b5876#f438962a20f81a85c610367049489eec103b5876"
+source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
 dependencies = [
  "indexmap 2.14.2",
  "inventory",
@@ -6809,8 +6809,8 @@ dependencies = [
 
 [[package]]
 name = "lapis-cli"
-version = "2.10.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=f438962a20f81a85c610367049489eec103b5876#f438962a20f81a85c610367049489eec103b5876"
+version = "2.11.0"
+source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
 dependencies = [
  "clap",
  "lapis-app-protocol",
@@ -6829,7 +6829,7 @@ dependencies = [
 [[package]]
 name = "lapis-content-http"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=f438962a20f81a85c610367049489eec103b5876#f438962a20f81a85c610367049489eec103b5876"
+source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
 dependencies = [
  "axum",
  "lapis-app-core",
@@ -6843,7 +6843,7 @@ dependencies = [
 [[package]]
 name = "lapis-content-mcp"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=f438962a20f81a85c610367049489eec103b5876#f438962a20f81a85c610367049489eec103b5876"
+source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
 dependencies = [
  "axum",
  "lapis-app-core",
@@ -6934,7 +6934,7 @@ dependencies = [
 [[package]]
 name = "lapis-plugin-jobs"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=f438962a20f81a85c610367049489eec103b5876#f438962a20f81a85c610367049489eec103b5876"
+source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
 dependencies = [
  "chrono",
  "chrono-tz 0.10.4",
@@ -8813,7 +8813,7 @@ version = "0.14.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "03da047801ff44bb6a4d407d4860c05fd70bb81714e6b2f3812603d5b145b042"
 dependencies = [
- "heck 0.4.1",
+ "heck 0.5.0",
  "itertools 0.14.0",
  "log",
  "multimap",
@@ -13105,7 +13105,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

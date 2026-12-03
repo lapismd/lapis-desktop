@@ -232,6 +232,8 @@ export function auditManifest(manifest, capabilities, normalConfig) {
     "allow-vault-editing-snapshot",
     "allow-vault-tasks",
     "allow-vault-background-jobs",
+    "allow-vault-service-grants",
+    "allow-vault-plugin-services",
     "allow-vault-credential-grants",
     "allow-vault-plugin-credentials",
     "allow-vault-skills",
