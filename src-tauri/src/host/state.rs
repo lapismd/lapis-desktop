@@ -162,11 +162,14 @@ pub fn initialize(
     )?);
     app.manage(crate::host::vault::services::PluginServices::from_environment()?);
     let fs_gate = Arc::new(Mutex::new(()));
+    let bundled_skills = crate::host::vault::skills::bundled(app)?;
     let core_vaults = lapis_desktop::vault::services::VaultServices::new_with_backup(
         &profile,
         &history_root(app)?,
         fs_gate.clone(),
-    )?;
+    )?
+    .with_cli_skills(bundled_skills.0.clone())?;
+    app.manage(bundled_skills);
     let core_vaults =
         core_vaults.with_remotes(lapis_desktop::repository::remote_installation::open(
             &profile,

@@ -210,7 +210,6 @@ pub fn run() -> tauri::Result<()> {
             }
             crate::host::state::initialize(app.handle())?;
             crate::host::repository::initialize(app.handle())?;
-            app.manage(crate::host::vault::skills::bundled(app.handle())?);
             crate::host::ai::owner::initialize(app.handle())?;
             #[cfg(not(feature = "e2e"))]
             let ai_config = app.path().app_data_dir()?.join("ai-runtime.json");

@@ -34,6 +34,23 @@ impl Default for VaultServices {
     }
 }
 impl VaultServices {
+    /// Connect the same immutable skill bundles to the scoped loopback listener.
+    pub fn with_cli_skills(
+        mut self,
+        bundles: Vec<lapis_app_core::skills::PackagedSkill>,
+    ) -> io::Result<Self> {
+        use lapis_app_core::{
+            services::{content::ContentGrants, plugin_operations::OperationRegistry},
+            skills::provider::SkillsProvider,
+        };
+        let mut operations = OperationRegistry::default();
+        operations
+            .register(Arc::new(SkillsProvider::default().with_bundled(bundles)))
+            .map_err(|error| io::Error::other(error.message))?;
+        self.content = Arc::new(ContentGrants::with_operations(Arc::new(operations)));
+        Ok(self)
+    }
+
     pub fn with_remotes(mut self, storage: lapis_app_core::services::RemoteStorage) -> Self {
         self.runtime = self.runtime.with_remotes(storage);
         self

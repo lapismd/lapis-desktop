@@ -397,4 +397,4 @@ accepted-command retry rules remain unchanged.
 
 CLI settings use their owning controller and admitted Core clients; vault close
 revokes grants, retaining writer guards and remote fences (E-REPO-059). Native
-receipts protect edited/unmanaged/interrupted skills (LD-SKILL-001).
+receipts protect edited/unmanaged/interrupted skills (LD-SKILL-001). The main window and local content listener share the admitted skill sources.

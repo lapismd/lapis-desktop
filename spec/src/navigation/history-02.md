@@ -367,7 +367,7 @@
 - [Public profile and skill release intake](../history/E-SKILL-002.md)
 
 - [Current-main released native skill intake](../history/E-SKILL-003.md)
-- [Integrate the current Sync plan and full-run contract](../history/E-SKILL-004.md)
+- [Integrate the current Sync plan and full-run contract](../history/E-SKILL-004.md) and [Desktop loopback skill operations](../history/E-SKILL-005.md)
 - [Shared AI retirement public consumer intake](../history/E-RETIRE-001.md)
 
 - [Shared AI final consumer qualification](../history/E-RETIRE-002.md)
