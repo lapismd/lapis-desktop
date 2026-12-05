@@ -396,5 +396,5 @@ Desktop's own source snapshot remains intentional.
 
 <!-- dependency-intake:validator-development:end -->
 
-[E-DEPENDENCIES-018](../history/E-DEPENDENCIES-018.md) grants no activation;
-[202612.3.0-rc.1](distribution.md); [OS](ci.md).
+[Validator](../history/E-DEPENDENCIES-018.md) grants no activation. [OS](ci.md).
+[Audit](../history/E-SKILL-009.md).

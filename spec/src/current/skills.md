@@ -23,5 +23,5 @@ cannot select resource paths or bytes. [E-SKILL-004](../history/E-SKILL-004.md)
 retains the full-run spec-first repair and current-main navigation integration.
 
 Desktop's approved loopback content listener MUST use the same packaged skill
-sources and vault service as the main window. Discovery and installation
-through the CLI and MCP require the corresponding scoped content credential.
+sources and vault service as the main window. Discovery and installation through
+the CLI and MCP require the corresponding scoped content credential.

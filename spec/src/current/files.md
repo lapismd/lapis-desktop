@@ -395,6 +395,6 @@ first failure; passing a later attempt cannot silently re-enable the case or
 qualify missing native input/recovery boundaries. Product file behavior and
 accepted-command retry rules remain unchanged.
 
-CLI settings use their owning controller and admitted Core clients; vault close
-revokes grants, retaining writer guards and remote fences (E-REPO-059). Native
-receipts protect edited/unmanaged/interrupted skills (LD-SKILL-001). The main window and local content listener share the admitted skill sources.
+CLI settings use admitted Core clients. Vault close revokes grants and retains
+writer guards and remote fences (E-REPO-059). Shared skill sources and native
+receipts protect edits, unmanaged files and interrupted installs (LD-SKILL-001).
