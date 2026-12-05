@@ -127,16 +127,28 @@ test("current minimatch policy matches only the advisory's retained findings", (
     severity: "moderate",
     findings: [
       {
-        version: "9.0.9",
-        paths: [".>@wdio/cli>@wdio/config>glob>minimatch"],
-      },
-      {
         version: "10.2.6",
         paths: [".>webdriverio>archiver>readdir-glob>minimatch"],
       },
     ],
   };
   assert.deepEqual(assess(minimatch, report({}), rules), []);
+  assert.ok(
+    assess(
+      {
+        ...minimatch,
+        findings: [
+          ...minimatch.findings,
+          {
+            version: "9.0.9",
+            paths: [".>@wdio/cli>@wdio/config>glob>minimatch"],
+          },
+        ],
+      },
+      report({}),
+      rules,
+    ).length,
+  );
   assert.ok(
     assess(
       {
@@ -169,10 +181,6 @@ test("new minimatch policy matches only the same development paths", () => {
     module_name: "minimatch",
     severity: "moderate",
     findings: [
-      {
-        version: "9.0.9",
-        paths: [".>@wdio/cli>@wdio/config>glob>minimatch"],
-      },
       {
         version: "10.2.6",
         paths: [".>webdriverio>archiver>readdir-glob>minimatch"],
