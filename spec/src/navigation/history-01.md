@@ -6,6 +6,7 @@
 - [Release intent for shared Desktop credentials](../history/E-REPO-061.md)
 - [Desktop renderer credential admission](../history/E-REPO-062.md)
 - [Released Repository status and settings in Desktop](../history/E-REPO-063.md)
+- [Desktop dependency fingerprint refresh](../history/E-REPO-064.md)
   - [Stored migration plan](../history/E-PLAN-001.md)
   - [Native shell foundation](../history/E-SHELL-001.md)
   - [Native shell qualification](../history/E-SHELL-002.md)
