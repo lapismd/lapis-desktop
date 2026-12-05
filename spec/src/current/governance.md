@@ -11,17 +11,16 @@ pin Core/Tasks and DTOs; E-CORE-028/M16.6 share History ownership/controls.
 E-CORE-029/030 qualify metadata/Search; 033/034 qualify editing. Core readers
 use scoped IPC and bounded Sync waits. Plugin credentials need host approval.
 Tasks/default/Sync retain native leave guards. SSH retains literal arguments,
-authentication and endpoints. Artifact roles and archive relocation follow
-[native acceptance](native-acceptance.md).
-[Native acceptance](native-acceptance.md) owns the ARM64 diagnostic contracts.
+authentication and endpoints. [Native acceptance](native-acceptance.md) owns
+artifact roles, archive relocation and ARM64 diagnostics.
 
 [Local intake](local-dependencies.md) owns cohort audit and gates (E-CI-015/018;
-LD-GOV-006/008). JavaScript/private-profile and Rust pins are independent;
-renderer retains Rust pins; builders audit retirement. Hosted logs stream.
-LD-CI-005 health grants no release authority (E-CI-009/089). Protected changes
-require full checks. Release tooling selects both Linux builds (E-CI-106).
-Ordinary CI preserves required Linux names (E-CI-107); Rust evidence stays
-separate. Images trust only the exact mounted workspace; source checks use
+LD-GOV-006/008). JavaScript and Rust pins are independent. Builders audit
+retirement. Hosted logs stream. WebdriverIO and Mocha must preserve spec
+discovery. LD-CI-005 health grants no release authority (E-CI-009/089).
+Protected changes require full checks. Release tooling selects both Linux builds
+(E-CI-106). Ordinary CI preserves required Linux names (E-CI-107); Rust evidence
+stays separate. Images trust only the exact mounted workspace; source checks use
 built-ins. E2e imports instrumentation; bundles reject its startup marker.
 Planned [Review](../backlog/markdown-review-contract.md) and staged
 [native queues](ai-queue.md) are canonical owners registered in
@@ -396,5 +395,5 @@ Desktop's own source snapshot remains intentional.
 
 <!-- dependency-intake:validator-development:end -->
 
-[E-DEPENDENCIES-018](../history/E-DEPENDENCIES-018.md) grants no activation;
-[202612.3.0-rc.1](distribution.md); [OS](ci.md).
+[Validator](../history/E-DEPENDENCIES-018.md) grants no activation. [OS](ci.md).
+[Audit](../history/E-SKILL-009.md).

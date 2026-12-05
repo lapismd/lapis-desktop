@@ -139,3 +139,99 @@ async fn mcp_mount_shares_desktop_grants_and_revocation() {
     grants.set_enabled(false).unwrap();
     listener.stop().await.unwrap();
 }
+
+#[tokio::test]
+async fn loopback_exposes_only_granted_packaged_skill_operations() {
+    let temporary = tempfile::tempdir().unwrap();
+    let path = temporary.path().join("vault");
+    fs::create_dir(&path).unwrap();
+    let mut manager = VaultManager::new(&temporary.path().join("profile")).unwrap();
+    let vault = manager.select(Some(path), None).unwrap().unwrap();
+    let bundled = lapis_app_core::skills::PackagedSkill {
+        name: "desktop-fixture".into(),
+        source: "desktop-fixture".into(),
+        version: "1.0.0".into(),
+        files: [(
+            "SKILL.md".into(),
+            "---\nname: desktop-fixture\ndescription: Test packaged input.\n---\n".into(),
+        )]
+        .into(),
+    };
+    let mut services = VaultServices::default()
+        .with_cli_skills(vec![bundled])
+        .unwrap();
+    let service = services.service(&manager, &vault.session_id).unwrap();
+    let grants = services.content.clone();
+    assert!(!grants.is_enabled().unwrap());
+    grants.set_enabled(true).unwrap();
+    let grant = grants
+        .issue_named_operations(
+            "Read skills",
+            vec![ContentVault {
+                name: vault.name,
+                client: service.attach().unwrap(),
+            }],
+            Duration::from_secs(60),
+            &["skills:read".into()],
+        )
+        .unwrap();
+    let listener = Listener::start(grants).await.unwrap();
+    let http = reqwest::Client::builder().no_proxy().build().unwrap();
+    let catalog: serde_json::Value = serde_json::from_str(
+        &http
+            .get(format!(
+                "{}/api/content/v1/operations?vault_id={}",
+                listener.origin, vault.profile_id
+            ))
+            .bearer_auth(grant.token.expose_secret())
+            .header("x-lapis-content-api", "1")
+            .header("x-lapis-request-id", uuid::Uuid::new_v4().to_string())
+            .send()
+            .await
+            .unwrap()
+            .error_for_status()
+            .unwrap()
+            .text()
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    let operations = catalog["operations"].as_array().unwrap();
+    assert_eq!(operations.len(), 1);
+    assert_eq!(operations[0]["plugin_id"], "skills");
+    assert_eq!(operations[0]["id"], "list");
+    let invoke = |operation| {
+        let id = uuid::Uuid::new_v4();
+        http.post(format!(
+            "{}/api/content/v1/vaults/{}/plugins/skills/operations/{operation}",
+            listener.origin, vault.profile_id
+        ))
+        .bearer_auth(grant.token.expose_secret())
+        .header("content-type", "application/json")
+        .header("x-lapis-content-api", "1")
+        .header("x-lapis-request-id", id.to_string())
+        .body(
+            serde_json::json!({
+                "protocol_version": 1, "version": 1, "request_id": id, "input": {}
+            })
+            .to_string(),
+        )
+    };
+    let listed = invoke("list")
+        .send()
+        .await
+        .unwrap()
+        .error_for_status()
+        .unwrap();
+    let listed: serde_json::Value = serde_json::from_str(&listed.text().await.unwrap()).unwrap();
+    let names = listed["outcome"]["value"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|skill| skill["name"].as_str().unwrap())
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(names, ["desktop-fixture", "lapis-cli"].into());
+
+    assert_eq!(invoke("install").send().await.unwrap().status(), 403);
+    listener.stop().await.unwrap();
+}

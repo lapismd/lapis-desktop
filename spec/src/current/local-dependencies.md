@@ -245,10 +245,15 @@ WebdriverIO 9.32, with upstream browser-download and Mocha serializer overrides.
 The language-service chain uses released KaTeX 0.18.10; private App Profile uses
 Markdown 0.2.0 without the former Mira/KaTeX cohort. E-DEPENDENCIES-021 resolves
 the December production findings to cross-spawn 7.1.2 and ws 8.23.1. Production
-audit is clean. The user renewed GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249 and
-approved GHSA-c859-jr93-m5j4 through 2026-12-31 only for their exact WebdriverIO
-development paths. Production findings, changed paths or versions, increased
-severity and expired approvals remain blocking.
+audit is clean. WebdriverIO 9.32 keeps its existing test runner and Tauri
+service. The `@wdio/config` and Mocha 10.8.2 test discovery paths resolve
+patched glob 14.0.6. WebdriverIO's synchronous spec discovery must pass against
+the Desktop inventory, and Mocha's CLI must discover and execute a suite
+selected by a glob. This retires the glob exception and the associated minimatch
+9 findings. The user-approved GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4
+exceptions apply through 2026-12-31 to the single retained minimatch 10.2.6
+archive-discovery path. Production findings, changed paths or versions,
+increased severity and expired approvals remain blocking.
 
 ## Authorized Bits UI patch
 

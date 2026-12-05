@@ -254,6 +254,7 @@
 - [Map generated versions before main release](../history/E-RELEASE-035.md)
 - [Version Desktop preview 202611.29.0-rc.2](../history/E-RELEASE-036.md)
 - [Repair the December release dependency audit](../history/E-DEPENDENCIES-021.md)
+- [Patch glob in Desktop native test discovery](../history/E-DEPENDENCIES-022.md)
 
 - [Native bank service transport qualification](../history/E-BANK-001.md)
 

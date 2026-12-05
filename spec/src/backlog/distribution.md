@@ -375,11 +375,10 @@ exception as history; it is absent from current policy. The installed
 peer-cleaned Notes cohort has zero production advisories. Production findings,
 new paths/versions and expiry remain blocking.
 
-[E-DEPENDENCIES-021](../history/E-DEPENDENCIES-021.md) renews the exact
-Glob/Minimatch WebdriverIO findings and approves the new same-path minimatch
-finding through 2026-12-31. Production occurrence, changed shape/severity and
-expiry remain blocking (LD-GOV-006). Desktop owns removal when patched or gone;
-these exceptions grant no independent release authority.
+[E-DEPENDENCIES-021](../history/E-DEPENDENCIES-021.md) records approval.
+[E-DEPENDENCIES-022](../history/E-DEPENDENCIES-022.md) removes the glob and
+minimatch 9 findings. The remaining minimatch 10.2.6 approvals expire
+2026-12-31. Production findings, changes and expiry block (LD-GOV-006).
 
 The hosted Dependency audits job starts with the other lanes
 ([E-CI-041](../history/E-CI-041.md)). It does not wait for Governance, Quality,

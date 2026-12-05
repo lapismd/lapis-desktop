@@ -15,12 +15,16 @@ const legacy = { exceptions: sourcePolicy.exceptions };
 const now = "2026-11-18T02:00:00.000Z";
 function currentLegacyAudit() {
   const report = structuredClone(full);
+  for (const [id, advisory] of Object.entries(report.advisories)) {
+    if (advisory.module_name === "glob") delete report.advisories[id];
+    if (advisory.module_name === "minimatch") {
+      advisory.findings = advisory.findings.filter(
+        ({ version }) => version === "10.2.6",
+      );
+    }
+  }
   report.advisories["1251034"] = {
     findings: [
-      {
-        version: "9.0.9",
-        paths: [".>@wdio/cli>@wdio/config>glob>minimatch"],
-      },
       {
         version: "10.2.6",
         paths: [".>webdriverio>archiver>readdir-glob>minimatch"],
@@ -30,7 +34,7 @@ function currentLegacyAudit() {
     module_name: "minimatch",
     github_advisory_id: "GHSA-c859-jr93-m5j4",
   };
-  report.metadata.vulnerabilities.moderate = 5;
+  report.metadata.vulnerabilities.moderate = 2;
   return report;
 }
 function fixture() {

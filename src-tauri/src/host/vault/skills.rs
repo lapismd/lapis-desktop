@@ -22,7 +22,8 @@ pub async fn vault_skills(
         )
         .into());
     }
-    let bundled = window.state::<BundledSkills>().0.clone();
+    let mut bundled = vec![lapis_app_core::skills::provider::cli_skill()];
+    bundled.extend(window.state::<BundledSkills>().0.iter().cloned());
     let client = access(host.inner().clone(), move |services| {
         services.core_vaults.client(&services.vaults, &session_id)
     })
@@ -51,10 +52,6 @@ pub fn bundled(app: &tauri::AppHandle) -> io::Result<BundledSkills> {
     } else {
         packaged
     };
-    let mut bundles = vec![lapis_app_core::skills::provider::cli_skill()];
-    bundles.extend(
-        serde_json::from_slice::<Vec<PackagedSkill>>(&std::fs::read(path)?)
-            .map_err(io::Error::other)?,
-    );
+    let bundles = serde_json::from_slice(&std::fs::read(path)?).map_err(io::Error::other)?;
     Ok(BundledSkills(bundles))
 }
