@@ -1,5 +1,8 @@
 # Additional qualification notes
 
+LD-REPO-005 and LD-GOV-006: [E-REPO-063](history/E-REPO-063.md) records Desktop
+intake of Repository status and settings presentation patches.
+
 LD-REPO-004 picker sizing preview: [E-REPO-014](history/E-REPO-014.md). Inset
 right-sidebar blame sizing: [E-REPO-055](history/E-REPO-055.md).
 
