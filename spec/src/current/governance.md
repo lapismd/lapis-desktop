@@ -15,8 +15,8 @@ authentication and endpoints. [Native acceptance](native-acceptance.md) owns
 artifact roles, archive relocation and ARM64 diagnostics.
 
 [Local intake](local-dependencies.md) owns cohort audit and gates (E-CI-015/018;
-LD-GOV-006/008). JavaScript and Rust pins are independent. Builders audit
-retirement. Hosted logs stream. WebdriverIO and Mocha must preserve spec
+LD-GOV-006/008). JS intake is separate. Loopback and Tasks share Core. Builders
+audit retirement. Hosted logs stream. WebdriverIO and Mocha must preserve spec
 discovery. LD-CI-005 health grants no release authority (E-CI-009/089).
 Protected changes require full checks. Release tooling selects both Linux builds
 (E-CI-106). Ordinary CI preserves required Linux names (E-CI-107); Rust evidence
@@ -359,7 +359,7 @@ historical evidence. [Native acceptance](native-acceptance.md) includes
 `api --sync` and isolated custody probes; source/hash guards remain.
 [Tool gates](../verification-notes.md) remain.
 
-CLI keeps source/build-schema guards; [preview receipts](distribution.md).
+[CLI and SDK projection](../history/E-SKILL-008.md) guard source changes.
 [Skill qualification](../history/E-SKILL-004.md) retains its delivery gates.
 
 LD-GOV-002/006 admit only compatible published Node-only Validator0.2

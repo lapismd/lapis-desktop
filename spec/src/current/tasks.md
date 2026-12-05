@@ -97,3 +97,8 @@ The default cutover is qualified separately under
 [E-JOB-001](../history/E-JOB-001.md), including the actual released workspace,
 private digest checkpoint, native editing fences and cold restart. Until those
 gates pass, the default cutover remains unqualified.
+
+The Desktop loopback uses the Tasks-owned compiled provider when the selected
+vault has a verified, enabled Tasks installation. Content grants do not
+authorize either the bundled copy or a sibling vault. The provider and Desktop
+pin the same merged Server Core and Protocol.

@@ -168,7 +168,7 @@ pub fn initialize(
         &history_root(app)?,
         fs_gate.clone(),
     )?
-    .with_cli_skills(bundled_skills.0.clone())?;
+    .with_cli_operations(bundled_skills.0.clone())?;
     app.manage(bundled_skills);
     let core_vaults =
         core_vaults.with_remotes(lapis_desktop::repository::remote_installation::open(

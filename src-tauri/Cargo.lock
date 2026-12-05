@@ -6746,7 +6746,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-core"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -6768,7 +6768,7 @@ dependencies = [
  "lapis-docs-projection",
  "lapis-plugin-jobs",
  "lapis-plugin-services",
- "lapis-task-services",
+ "lapis-task-services 0.1.0 (git+https://github.com/lapismd/lapis-plugin-tasks?rev=bdb1e5834c3b1e335b2fd5e9f96bfd54dc8b2439)",
  "lapis-terminal-service",
  "libc",
  "md5",
@@ -6776,7 +6776,9 @@ dependencies = [
  "ort",
  "regress",
  "reqwest 0.12.28",
+ "ring",
  "rustix 1.1.6",
+ "ryu-js",
  "same-file",
  "serde",
  "serde_json",
@@ -6795,7 +6797,7 @@ dependencies = [
 [[package]]
 name = "lapis-app-protocol"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "indexmap 2.14.2",
  "inventory",
@@ -6809,8 +6811,8 @@ dependencies = [
 
 [[package]]
 name = "lapis-cli"
-version = "2.11.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
+version = "2.12.2"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "clap",
  "lapis-app-protocol",
@@ -6829,7 +6831,7 @@ dependencies = [
 [[package]]
 name = "lapis-content-http"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "axum",
  "lapis-app-core",
@@ -6843,7 +6845,7 @@ dependencies = [
 [[package]]
 name = "lapis-content-mcp"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "axum",
  "lapis-app-core",
@@ -6884,6 +6886,7 @@ dependencies = [
  "lapis-content-http",
  "lapis-content-mcp",
  "lapis-plugin-services",
+ "lapis-task-operations",
  "libc",
  "mac-usernotifications",
  "mime_guess",
@@ -6934,7 +6937,7 @@ dependencies = [
 [[package]]
 name = "lapis-plugin-jobs"
 version = "0.1.0"
-source = "git+https://github.com/lapismd/lapis-server?rev=6a11bc3f1903352e2f88ae90cfc662424ff7768f#6a11bc3f1903352e2f88ae90cfc662424ff7768f"
+source = "git+https://github.com/lapismd/lapis-server?rev=7db238e675688a26797ff870334e6bf38f8ea87f#7db238e675688a26797ff870334e6bf38f8ea87f"
 dependencies = [
  "chrono",
  "chrono-tz 0.10.4",
@@ -6964,6 +6967,37 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "thiserror 1.0.69",
+]
+
+[[package]]
+name = "lapis-task-operations"
+version = "0.1.0"
+source = "git+https://github.com/lapismd/lapis-plugin-tasks?rev=102d9e300855bf8d024a09f4077c784f64e38168#102d9e300855bf8d024a09f4077c784f64e38168"
+dependencies = [
+ "lapis-app-core",
+ "lapis-app-protocol",
+ "lapis-task-services 0.1.0 (git+https://github.com/lapismd/lapis-plugin-tasks?rev=102d9e300855bf8d024a09f4077c784f64e38168)",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "lapis-task-services"
+version = "0.1.0"
+source = "git+https://github.com/lapismd/lapis-plugin-tasks?rev=102d9e300855bf8d024a09f4077c784f64e38168#102d9e300855bf8d024a09f4077c784f64e38168"
+dependencies = [
+ "chrono",
+ "pulldown-cmark",
+ "regex",
+ "rrule",
+ "ryu-js",
+ "saphyr",
+ "serde",
+ "serde_json",
+ "serde_yaml",
 ]
 
 [[package]]

@@ -16,7 +16,8 @@ unfence on refusal and await detach.
 [Adapters](ai-adapter.md): E-CORE-025/027. LD-FILE-002/003: watch after
 metadata/views, drain on leave, resume on failure. [Navigation](navigation.md),
 [plugins](plugins.md), [history](repository.md), [mobile](mobile-layout.md),
-[app and loopback skills](skills.md).
+[app and loopback skills](skills.md). Loopback and Tasks share merged Core and
+Protocol pins.
 
 Desktop exposes scoped plugin credentials through the local main window and its
 admitted vault session. The [credential contract](repository-remotes.md) defines
@@ -328,9 +329,9 @@ M5 watch ownership maps to `files.md`; M7 native integration maps to
 
 [Native gates](native-acceptance.md) now include App Profile retirement.
 
-CLI main-window authority, native custody, disabled loopback and approved
-MCP/CLI discovery follow [LD-CLI-001/002/003](integration.md). Bundled CLI
-version custody selects Server 2.9.2; qualified native engine pins stay fixed.
+CLI custody and vault-scoped discovery follow
+[LD-CLI-001/002/003](integration.md).
+[Signed plugin reads](../history/E-SKILL-007.md) use the admitted Core pin.
 
 Published preview: [2026.31.6-rc.5](../history/E-JOB-005.md).
 
