@@ -34,8 +34,8 @@ impl Default for VaultServices {
     }
 }
 impl VaultServices {
-    /// Connect the same immutable skill bundles to the scoped loopback listener.
-    pub fn with_cli_skills(
+    /// Connect the packaged skills and installed Tasks provider to loopback access.
+    pub fn with_cli_operations(
         mut self,
         bundles: Vec<lapis_app_core::skills::PackagedSkill>,
     ) -> io::Result<Self> {
@@ -46,6 +46,9 @@ impl VaultServices {
         let mut operations = OperationRegistry::default();
         operations
             .register(Arc::new(SkillsProvider::default().with_bundled(bundles)))
+            .map_err(|error| io::Error::other(error.message))?;
+        operations
+            .register_installed(Arc::new(lapis_task_operations::TaskOperations))
             .map_err(|error| io::Error::other(error.message))?;
         self.content = Arc::new(ContentGrants::with_operations(Arc::new(operations)));
         Ok(self)

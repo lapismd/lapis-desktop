@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "plugins": {"tasks": {"pluginId": "tasks", "installedVersion": "0.4.0", "provenance": "official", "releaseManifestSha256": "793e5190d5e4ee3ce44fa8b39340be3807c7d899617670d324714a0970a850a9", "files": [{"path": "manifest.json", "sha256": "33a5bbc27b06dc894f455f1ca452fab837cf756f2a01c9b91408a77f4fdfd1ff", "size": 3935}]}}}

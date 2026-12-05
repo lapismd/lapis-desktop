@@ -158,7 +158,7 @@ async fn loopback_exposes_only_granted_packaged_skill_operations() {
         .into(),
     };
     let mut services = VaultServices::default()
-        .with_cli_skills(vec![bundled])
+        .with_cli_operations(vec![bundled])
         .unwrap();
     let service = services.service(&manager, &vault.session_id).unwrap();
     let grants = services.content.clone();

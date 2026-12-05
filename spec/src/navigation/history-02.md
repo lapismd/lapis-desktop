@@ -370,9 +370,9 @@
   and [Desktop loopback skill operations](../history/E-SKILL-005.md)
 - [Desktop dependency audit refresh](../history/E-SKILL-009.md)
 - [Desktop loopback release metadata](../history/E-SKILL-006.md)
+- [Desktop signed operation intake](../history/E-SKILL-007.md)
 - [Shared AI retirement public consumer intake](../history/E-RETIRE-001.md)
 - [Shared AI final consumer qualification](../history/E-RETIRE-002.md)
-
 - [Retired-free Desktop fixture source admission](../history/E-RETIRE-003.md)
 
 - [Prepare native shared AI preservation acceptance](../history/E-RETIRE-004.md)

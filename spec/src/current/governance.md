@@ -359,7 +359,7 @@ historical evidence. [Native acceptance](native-acceptance.md) includes
 `api --sync` and isolated custody probes; source/hash guards remain.
 [Tool gates](../verification-notes.md) remain.
 
-CLI keeps source/build-schema guards; [preview receipts](distribution.md).
+CLI keeps source/schema guards; [loopback proof](../history/E-SKILL-007.md).
 [Skill qualification](../history/E-SKILL-004.md) retains its delivery gates.
 
 LD-GOV-002/006 admit only compatible published Node-only Validator0.2
