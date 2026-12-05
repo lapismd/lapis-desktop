@@ -370,8 +370,8 @@ grant no activation. Existing audit authority is unchanged; the disabled new
 proposal grants none. Private CalVer/native/archive/distribution gates remain
 separate. E019 preserves ed03 native collection with held adoption. Pinned
 sibling JJ reads MUST NOT snapshot/import dirty working copies; files, operation
-IDs and exact source/tar bytes remain unchanged. UI workers skip native exports;
-Desktop's own source snapshot remains intentional.
+IDs and source bytes remain unchanged. UI workers skip native exports; Desktop
+snapshots its own source. Repository UI uses released packages.
 
 <!-- dependency-intake:validator-development:start -->
 
