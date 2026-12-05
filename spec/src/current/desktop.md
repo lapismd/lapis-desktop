@@ -16,7 +16,8 @@ unfence on refusal and await detach.
 [Adapters](ai-adapter.md): E-CORE-025/027. LD-FILE-002/003: watch after
 metadata/views, drain on leave, resume on failure. [Navigation](navigation.md),
 [plugins](plugins.md), [history](repository.md), [mobile](mobile-layout.md),
-[app and loopback skills](skills.md).
+[app and loopback skills](skills.md). Loopback and Tasks share merged Core and
+Protocol pins.
 
 Desktop exposes scoped plugin credentials through the local main window and its
 admitted vault session. The [credential contract](repository-remotes.md) defines

@@ -15,8 +15,8 @@ authentication and endpoints. [Native acceptance](native-acceptance.md) owns
 artifact roles, archive relocation and ARM64 diagnostics.
 
 [Local intake](local-dependencies.md) owns cohort audit and gates (E-CI-015/018;
-LD-GOV-006/008). JavaScript and Rust pins are independent. Builders audit
-retirement. Hosted logs stream. WebdriverIO and Mocha must preserve spec
+LD-GOV-006/008). JS intake is separate. Loopback and Tasks share Core. Builders
+audit retirement. Hosted logs stream. WebdriverIO and Mocha must preserve spec
 discovery. LD-CI-005 health grants no release authority (E-CI-009/089).
 Protected changes require full checks. Release tooling selects both Linux builds
 (E-CI-106). Ordinary CI preserves required Linux names (E-CI-107); Rust evidence
