@@ -25,6 +25,9 @@ async function settings(canvasElement: HTMLElement) {
   await userEvent.click(
     dialog.getByRole("button", { name: /^Background jobs$/ }),
   );
+  await userEvent.click(
+    await dialog.findByRole("button", { name: "Overdue task digest" }),
+  );
   await dialog.findByRole("heading", { name: "Overdue task digest" });
   return dialog;
 }
