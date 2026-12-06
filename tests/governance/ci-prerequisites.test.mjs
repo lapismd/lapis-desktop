@@ -141,7 +141,7 @@ test("the released Notes cohort has one current Design Core and API peer context
     nativeSource.find((entry) => entry.name === "lapis-notes")?.revision,
     notesNativeRevision,
   );
-  assert.match(workspace, /"@lapismd\/design-core": "0\.13\.9"/);
+  assert.match(workspace, /"@lapismd\/design-core": "0\.14\.0"/);
   assert.doesNotMatch(workspace, /peerDependencyRules/);
   assert.equal(manifest.dependencies["@lapis-notes/api"], "^0.9.0");
   assert.equal(manifest.dependencies["@lapis-notes/app-profile"], "^0.3.7");
@@ -154,7 +154,7 @@ test("the released Notes cohort has one current Design Core and API peer context
   assert.equal(manifest.dependencies["@lapis-notes/workspace"], "^0.4.16");
   assert.equal(manifest.dependencies["@lapismd/ai-host"], "^0.3.0");
   assert.equal(manifest.dependencies["@lapismd/mira"], "~0.2.0");
-  assert.equal(manifest.dependencies["@lapismd/design-core"], "^0.13.9");
+  assert.equal(manifest.dependencies["@lapismd/design-core"], "^0.14.0");
   assert.equal(manifest.dependencies["@lapismd/jj-conversations"], "^0.1.0");
   const contexts = lock.match(/^ {2}'@lapis-notes\/api@0\.9\.0\([^']+\)':$/gm);
   assert.equal(contexts?.length, 1);
