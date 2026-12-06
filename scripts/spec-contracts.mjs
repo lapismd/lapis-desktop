@@ -10,6 +10,7 @@ const chapters = [
   "integration",
   "windows",
   "plugins",
+  "plugin-oauth",
   "skills",
   "ai",
   "ai-queue",

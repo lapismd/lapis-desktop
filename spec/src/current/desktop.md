@@ -343,4 +343,5 @@ Release `2026.31.6-rc.2` retains non-publishing three-platform qualification in
 Shared remotes retain main-window/vault admission and OS custody (LD-DESK-003).
 E-REPO-059 separates transport, catalog and distribution gates.
 
-[Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md).
+[Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md);
+[OAuth](plugin-oauth.md).

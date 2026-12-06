@@ -122,6 +122,11 @@ export default defineConfig(
           },
           {
             pattern:
+              "^(?:src-tauri/src/(?:oauth/|host/oauth\\.rs$)|src/lib/native/plugin-oauth\\.ts$|tests/native/plugin-oauth\\.test\\.ts$)",
+            chapters: ["spec/src/current/plugin-oauth.md"],
+          },
+          {
+            pattern:
               "^(?:src-tauri/src/(?:host/integration/|integration/|acceptance/integration\\.rs$)|src/lib/(?:desktop|native|notes)/.*integration|tests/(?:desktop|renderer)/integration-)",
             chapters: ["spec/src/current/integration.md"],
           },

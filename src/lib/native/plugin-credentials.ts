@@ -9,7 +9,7 @@ import type { NativeCall, VaultDescriptor } from "./vault-client.ts";
 
 export type DesktopPluginHost = Pick<
   AppStateProperties,
-  "pluginAssetServer" | "pluginSecretsHost"
+  "pluginAssetServer" | "pluginSecretsHost" | "pluginOAuthHost"
 >;
 
 export async function preparePluginCredentials(

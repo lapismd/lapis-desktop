@@ -4,6 +4,7 @@ pub(crate) mod database;
 pub(crate) mod indexing;
 pub(crate) mod integration;
 pub(crate) mod lifecycle;
+pub(crate) mod oauth;
 pub(crate) mod repository;
 pub(crate) mod shell;
 pub(crate) mod state;
@@ -129,6 +130,7 @@ pub fn run() -> tauri::Result<()> {
             vault::services::vault_plugin_services,
             vault::credentials::vault_credential_grants,
             vault::credentials::vault_plugin_credentials,
+            oauth::desktop_oauth_authorize,
             sync::desktop_sync_open,
             sync::desktop_sync_snapshot,
             sync::desktop_sync_detach,
