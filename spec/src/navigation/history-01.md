@@ -40,6 +40,7 @@
   - [Native source organization](../history/E-STRUCTURE-002.md)
   - [Retained plugin writers and admitted creation](../history/E-WRITERS-001.md)
   - [Desktop plugin OAuth adapter](../history/E-OAUTH-001.md)
+  - [Governance ranges follow the OAuth api bump](../history/E-OAUTH-002.md)
   - [Startup recovery and session Safe Mode](../history/E-RECOVERY-001.md)
   - [Contained native mutation component](../history/E-FILES-001.md)
   - [Bounded native watch transport](../history/E-WATCH-001.md)
