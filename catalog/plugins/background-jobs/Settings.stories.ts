@@ -13,23 +13,14 @@ const meta = {
 } satisfies Meta;
 export default meta;
 type Story = StoryObj;
-async function settings(canvasElement: HTMLElement) {
+async function jobs(canvasElement: HTMLElement) {
   await notesReady(canvasElement);
   const canvas = within(canvasElement);
   await userEvent.click(
-    await canvas.findByRole("button", { name: "Open settings" }),
+    await canvas.findByRole("button", { name: "Background jobs" }),
   );
-  const dialog = within(
-    await canvas.findByRole("dialog", { name: "Settings" }),
-  );
-  await userEvent.click(
-    dialog.getByRole("button", { name: /^Background jobs$/ }),
-  );
-  await userEvent.click(
-    await dialog.findByRole("button", { name: "Overdue task digest" }),
-  );
-  await dialog.findByRole("heading", { name: "Overdue task digest" });
-  return dialog;
+  await canvas.findByRole("heading", { name: "Overdue task digest" });
+  return canvas;
 }
 export const LocalAlertsAndPause: Story = {
   render: () => ({
@@ -37,7 +28,7 @@ export const LocalAlertsAndPause: Story = {
     props: { nativeBackgroundJobs: backgroundJobsFixture() },
   }),
   play: async ({ canvasElement }) => {
-    const dialog = await settings(canvasElement);
+    const dialog = await jobs(canvasElement);
     await userEvent.click(
       dialog.getByLabelText("Also show local system alerts"),
     );
@@ -59,8 +50,8 @@ export const UnavailableRunner: Story = {
   }),
   play: async ({ canvasElement, step }) => {
     let dialog!: ReturnType<typeof within>;
-    await step("Open background-job settings", async () => {
-      dialog = await settings(canvasElement);
+    await step("Open the Background jobs view", async () => {
+      dialog = await jobs(canvasElement);
     });
     const settingsDialog = dialog;
     await step("Reject unavailable native approval", async () => {
@@ -69,12 +60,12 @@ export const UnavailableRunner: Story = {
       );
     });
     await step("Retain visible failure and recovery", async () => {
-      await expect(await settingsDialog.findByRole("alert")).toHaveTextContent(
+      await expect(await settingsDialog.findByRole("status")).toHaveTextContent(
         "native runner is unavailable",
       );
     });
     await expect(
-      dialog.getByRole("button", { name: "Refresh status" }),
-    ).toBeVisible();
+      dialog.getByRole("button", { name: "Approve and enable" }),
+    ).toBeEnabled();
   },
 };
