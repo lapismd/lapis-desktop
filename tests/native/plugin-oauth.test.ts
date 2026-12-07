@@ -54,6 +54,32 @@ describe("desktop plugin OAuth", () => {
     expect(offered.allows("other")).toBe(false);
   });
 
+  it("asks Google for the identity scopes the userinfo lookup needs", async () => {
+    const { host } = secretsHost(["contacts"]);
+    let consent = "";
+    const call = vi.fn(async (_command: string, args: unknown) => {
+      consent = (args as { authorizationUrl: string }).authorizationUrl;
+      throw new Error("consent declined");
+    });
+    const offered = prepareDesktopPluginOAuth(
+      { VITE_LAPIS_OAUTH_GOOGLE_CLIENT_ID: "c" },
+      host,
+      call as never,
+    )!;
+    const { oauth } = await offered.open("contacts");
+    await expect(
+      oauth.connect({
+        provider: "google",
+        scopes: ["https://www.googleapis.com/auth/contacts.readonly"],
+      }),
+    ).rejects.toThrow();
+    expect(new URL(consent).searchParams.get("scope")?.split(" ")).toEqual([
+      "https://www.googleapis.com/auth/contacts.readonly",
+      "openid",
+      "email",
+    ]);
+  });
+
   it("asks the native side to open consent on the fixed loopback port", async () => {
     const call = vi.fn(
       async () => "http://127.0.0.1:53682/oauth/callback?code=1",

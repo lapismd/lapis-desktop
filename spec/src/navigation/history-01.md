@@ -45,6 +45,7 @@
   - [Background jobs stories follow the Notes workspace](../history/E-OAUTH-004.md)
   - [Plugins chapter records the Background jobs story selection](../history/E-OAUTH-005.md)
   - [Desktop registers the Background jobs view](../history/E-OAUTH-006.md)
+  - [Google consent requests the identity scopes](../history/E-OAUTH-007.md)
   - [Startup recovery and session Safe Mode](../history/E-RECOVERY-001.md)
   - [Contained native mutation component](../history/E-FILES-001.md)
   - [Bounded native watch transport](../history/E-WATCH-001.md)
