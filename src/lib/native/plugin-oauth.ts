@@ -101,6 +101,7 @@ export function prepareDesktopPluginOAuth(
           "https://www.googleapis.com/auth/contacts.readonly",
           "https://www.googleapis.com/auth/contacts",
         ],
+        identityScopes: ["openid", "email"],
         origins: ["https://people.googleapis.com"],
         plugins: ["contacts"],
         authorizeParams: { access_type: "offline", prompt: "consent" },

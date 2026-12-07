@@ -21,7 +21,7 @@ Protocol pins.
 
 Desktop exposes scoped plugin credentials through the local main window and its
 admitted vault session. The [credential contract](repository-remotes.md) defines
-host approval and OS storage. The Notes App receives the host adapter through
+approval, OS storage and OAuth. The Notes App receives the host adapter through
 its workspace, and releasing the session revokes its leases.
 
 Detailed native admission, fixture and prior quarantine boundaries remain in
