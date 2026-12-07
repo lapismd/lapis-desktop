@@ -6,8 +6,8 @@ private-pipe custody, same-code parent authentication and foreground Keychain
 policy ([E-JOB-013](../history/E-JOB-013.md)).
 
 [E-JOB-012](../history/E-JOB-012.md) binds the fresh native bank family to one
-Core/Protocol/Content/CLI and fixture source. Accept it only after the same
-immutable Core commit is verified on merged Server main.
+Core/Protocol/Content/CLI and fixture source. Accept it only once that immutable
+Core commit is verified on merged Server main.
 
 [Sync](lapis-sync.md) scopes, calls and bounded observations MUST retain native
 admission. Sync is disabled. Leave MUST prepare Sync before writer teardown,
@@ -16,16 +16,16 @@ unfence on refusal and await detach.
 [Adapters](ai-adapter.md): E-CORE-025/027. LD-FILE-002/003: watch after
 metadata/views, drain on leave, resume on failure. [Navigation](navigation.md),
 [plugins](plugins.md), [history](repository.md), [mobile](mobile-layout.md),
-[app and loopback skills](skills.md). Loopback and Tasks share merged Core and
-Protocol pins.
+[app and loopback skills](skills.md). Loopback and Tasks share merged
+Core/Protocol pins.
 
 Desktop exposes scoped plugin credentials through the local main window and its
 admitted vault session. The [credential contract](repository-remotes.md) defines
 approval, OS storage and OAuth. The Notes App receives the host adapter through
 its workspace, and releasing the session revokes its leases.
 
-Detailed native admission, fixture and prior quarantine boundaries remain in
-[native acceptance](native-acceptance.md).
+Native admission, fixture, installed-plugin and prior quarantine boundaries
+remain in [native acceptance](native-acceptance.md).
 
 [E-JOB-011](../history/E-JOB-011.md) owns the actual bank-network window-close
 and cold-reopen case under [background jobs](background.md). It checks saved

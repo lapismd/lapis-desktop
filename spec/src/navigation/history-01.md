@@ -77,6 +77,7 @@
   - [Portable native plugin qualification](../history/E-PORTABLE-001.md)
   - [Final portable plugin qualification](../history/E-PORTABLE-002.md)
   - [Signed native plugin lifecycle](../history/E-INSTALL-001.md)
+  - [Registry Contacts native cold reopen](../history/E-INSTALL-002.md)
 - [Native ACP session foundation](../history/E-AI-001.md)
   - [Reusable ACP Tauri transport](../history/E-AI-002.md)
   - [Desktop AI contract foundation](../history/E-AI-003.md)

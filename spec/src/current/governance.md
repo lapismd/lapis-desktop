@@ -13,7 +13,7 @@ use scoped IPC and bounded Sync waits. Plugin credentials and OAuth need host
 approval. Tasks/default/Sync retain native leave guards. SSH retains literal
 arguments, authentication and endpoints.
 [Native acceptance](native-acceptance.md) owns artifact roles, archive
-relocation and ARM64 diagnostics.
+relocation, registry plugins and ARM64 diagnostics.
 
 [Local intake](local-dependencies.md) owns cohort audit and gates (E-CI-015/018;
 LD-GOV-006/008). JS intake is separate. Loopback and Tasks share Core. Builders
@@ -28,7 +28,7 @@ Planned [Review](../backlog/markdown-review-contract.md) and staged
 `scripts/spec-contracts.mjs` (E-PLAN-005; LD-GOV-001/002/004).
 
 Catalog source lives in `.storybook`, `catalog/plugins` and `catalog/support`.
-Audits resolve relative imports before classifying development catalog versus
+Audits resolve relative imports before classifying development catalog vs
 production AI features. Test/fixture imports, re-exports and dynamic imports
 remain prohibited. Vite/Vitest catalog config maps to `plugins.md`; production
 audits reject catalog imports. Generated static catalog/browser artifacts stay
@@ -78,7 +78,7 @@ aliases. E-REPO-039–041 retain LD-GOV-004/005 for owned Settings/forge UI; exa
 source revisions and Apache-2.0 / CC0-1.0 provenance remain local. Counted lines
 exclude blank lines and comments. Inline tests count toward their containing
 production file. Generated lockfiles, icons and build output are not authored
-source. No initial file-size exceptions exist. The preferred source layouts are
+source. No initial file-size exceptions exist. Preferred source layouts are
 documented in `AGENTS.md` and `desktop.md`: bootstrap at the source root,
 feature-grouped `components` and `lib`, and application-wide `styles`. New code
 follows its owning responsibility. Moves update live imports and acceptance
@@ -122,15 +122,15 @@ version, and source revision before pnpm runs. Its ignored pnpm hook redirects
 matching direct/transitive dependency ranges while retaining peer ranges, and
 restores tracked manifests/lockfiles even after an installation failure. The
 hook provides an install-only direct dependency for matching peer-only
-consumers. After installation, the installer enumerates active pnpm workspace
-projects and verifies their existing local import routes against the root
-archive identities before recording the qualification receipt. The scoped legacy
+consumers. Afterwards, the installer enumerates active pnpm workspace projects
+and verifies their existing local import routes against the root archive
+identities before recording the qualification receipt. The scoped legacy
 `local:pack` helper records its selected JJ snapshot; `--already-built` requires
 prior public builds. Source stability, archive integrity, identity and version
 checks remain required.
 
 Archives must be explicitly declared in the consumer so framework peers resolve
-to one owned package graph. Successful local installation invalidates the owned
+to one owned package graph. Successful local installation clears the owned
 Vite/Storybook dependency caches before the next cold launch. M2 extends the
 exact main-window allowlist with picker/profile/admitted-file commands. Generic
 dialog, filesystem, asset-protocol and process permissions remain denied. Rust
