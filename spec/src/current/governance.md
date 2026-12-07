@@ -396,4 +396,4 @@ snapshots its own source. Reviewed runtime intake refreshes the shape digest.
 <!-- dependency-intake:validator-development:end -->
 
 [Validator](../history/E-DEPENDENCIES-018.md) grants no activation. [OS](ci.md).
-[Audit](../history/E-SKILL-009.md).
+[Audit](../history/E-SKILL-009.md). [OAuth](plugin-oauth.md).

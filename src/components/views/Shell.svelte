@@ -4,6 +4,7 @@
   import VaultLauncher from "../vaults/VaultLauncher.svelte";
   import { createNativePluginAssetServer } from "../../lib/native/plugin-assets.ts";
   import { preparePluginCredentials } from "../../lib/native/plugin-credentials.ts";
+  import { prepareDesktopPluginOAuth } from "../../lib/native/plugin-oauth.ts";
   import NotesWorkspace from "./NotesWorkspace.svelte";
   import { DesktopWorkspaceStartup } from "@lapis-notes/workspace";
   import { createNativeTerminal } from "../../lib/native/native-terminal.ts";
@@ -67,6 +68,9 @@
   let safeMode = $state<AppSafeModeState>(normalRecovery());
   let session = $state<VaultSession | null>(null);
   let pluginSecretsHost = $state.raw<PluginSecretsHost | undefined>(undefined);
+  const pluginOAuthHost = $derived(
+    prepareDesktopPluginOAuth(import.meta.env, pluginSecretsHost),
+  );
   let selected = $state<VaultDescriptor | null>(null);
   let returnProfileId = $state<string | null>(null);
   let notes = $state<{
@@ -232,6 +236,7 @@
       {pluginDistributionOptions}
       pluginHost={{
         pluginSecretsHost,
+        pluginOAuthHost,
         pluginAssetServer: createNativePluginAssetServer(
           session.vaultAdapter,
           selected!.resourceToken,

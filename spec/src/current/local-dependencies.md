@@ -153,7 +153,7 @@ Earlier selective cohorts and their acceptance limits remain in immutable
 [E-ICONS-002](../history/E-ICONS-002.md), [E-CORE-045](../history/E-CORE-045.md)
 and [E-CORE-046](../history/E-CORE-046.md). The selected inputs below supersede
 those version inventories; provider, native and distribution gates remain. App
-Profile resolves History 0.5.2 and Design Core 0.13.9 for native Repository
+Profile resolves History 0.5.2 and Design Core 0.14.0 for native Repository
 status placement, settings search and search highlights.
 
 ## Earlier registry and private intakes

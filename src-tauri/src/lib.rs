@@ -6,6 +6,7 @@ pub mod credentials;
 pub mod database;
 pub mod integration;
 pub mod lifecycle;
+pub mod oauth;
 pub mod plugins;
 pub mod repository;
 pub mod sync;
