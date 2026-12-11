@@ -1,11 +1,12 @@
 # Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [Native calls](background.md) — [Core intake](../history/E-JOB-012.md) — [Catalog readiness](../history/E-JOB-016.md) — [macOS custody](../history/E-JOB-017.md)
 
-Routine dependency versions/lockfiles MAY omit canonical edits for all authors.
-Source content determines eligibility; other changes and functional gates
-remain.
+Routine dependency versions/lockfiles MAY omit canonical edits and fresh
+evidence for all authors. Source content qualifies against every parent;
+implementation, graph changes and existing evidence immutability MUST retain
+their gates.
 
-Version refresh admits only exact generated prior receipts; main history stays.
-Tap read and App write tokens MUST differ.
+Version PRs map Distribution intent on main; refresh admits exact generated
+receipts and retains main history. Tap read and App write tokens MUST differ.
 [Shared screens](shared-screen-integration.md) own integration;
 [backlog](../backlog.md) retains outstanding acceptance.
 [Local validation](../../../docs/validation.md) retains Docker/native gates
