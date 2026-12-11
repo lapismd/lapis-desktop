@@ -275,6 +275,7 @@
 
 - [Released native services SDK intake](../history/E-BANK-004.md)
 - [Version Desktop preview 202612.3.0-rc.1](../history/E-RELEASE-037.md)
+- [Separate tap release readers and writers](../history/E-RELEASE-038.md)
 - [Repair governance distribution version mapping](../history/E-CI-108.md)
 
 - [Dependency-only specification policy](../history/E-CI-110.md)

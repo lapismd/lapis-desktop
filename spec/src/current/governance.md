@@ -4,7 +4,7 @@ Routine dependency versions/lockfiles MAY omit canonical edits for all authors.
 Source content determines eligibility; other changes and functional gates
 remain.
 
-Version PRs map Distribution intent on main; bots skip specs only in PRs.
+Version PRs map Distribution on main; tap read and App write tokens MUST differ.
 [Shared screens](shared-screen-integration.md) own integration;
 [backlog](../backlog.md) retains outstanding acceptance.
 [Local validation](../../../docs/validation.md) retains Docker/native gates
