@@ -3,7 +3,8 @@
 Routine dependency versions/lockfiles MAY omit canonical edits and fresh
 evidence for all authors. Source content qualifies against every parent;
 implementation, graph changes and existing evidence immutability MUST retain
-their gates.
+their gates. Evidence fixtures MUST use owned revisions, not hosted selectors
+(E-CI-112).
 
 Version PRs map Distribution intent on main; refresh admits exact generated
 receipts and retains main history. Tap read and App write tokens MUST differ.

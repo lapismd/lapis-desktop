@@ -55,7 +55,14 @@ function fixture(context) {
   jj("commit", "-m", "Existing dependency graph");
   const findings = (options) => {
     jj("status");
-    return evidenceFindings(root, options).errors;
+    const previousHead = process.env.LAPIS_DESKTOP_HEAD;
+    delete process.env.LAPIS_DESKTOP_HEAD;
+    try {
+      return evidenceFindings(root, { base: "@-", ...options }).errors;
+    } finally {
+      if (previousHead === undefined) delete process.env.LAPIS_DESKTOP_HEAD;
+      else process.env.LAPIS_DESKTOP_HEAD = previousHead;
+    }
   };
   return { root, jj, write, manifest, findings };
 }
