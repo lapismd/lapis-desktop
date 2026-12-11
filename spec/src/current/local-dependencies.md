@@ -1,9 +1,9 @@
 # Local dependency intake
 
-The [background registry intake](background.md#registry-intake) owns the
-released API/Workspace tuple, shared Core pin, projection and consumer
-qualification. Native source-pin updates refresh the sealed projection from the
-actual tracked source inputs; the projection validator remains unchanged.
+Patched css-what8.1.0 MUST retain WebdriverIO selectors.
+[Background intake](background.md#registry-intake) owns the released tuple, Core
+pin and qualification. Native pins refresh the sealed projection from tracked
+inputs; validation is unchanged.
 
 The Desktop loopback and Tasks adapter pin the same merged Server Core and
 Protocol. [E-SKILL-010](../history/E-SKILL-010.md) records the intake.
