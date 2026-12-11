@@ -244,6 +244,18 @@ historical archive, an acceptance-only app bundle and a workspace-local profile.
 It must never open an installed application, user profile or live provider. This
 matrix changes no core API service/function or planned Language Service wiring.
 
+## Installed registry Contacts
+
+The workspace family's `contacts-installed` case downloads the signed Contacts
+archive that the official plugin registry lists, pins its size and SHA-256, and
+checks every payload file against the signed release record and the host import
+map. It installs that archive disabled and never links Contacts source. The host
+enables it through the public App plugin API and persists that choice. Contacts
+then saves one contact as Markdown, and a cold process reopens the same contact
+with unchanged bytes (LD-INSTALL-001/002,
+[E-INSTALL-002](../history/E-INSTALL-002.md)). Its first native run is pending.
+Google sign-in and installation-signature acceptance remain separate.
+
 ## Shared native fixture contracts
 
 LD-DESK-003 keeps AI/History admission native; renderer

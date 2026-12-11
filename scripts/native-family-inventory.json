@@ -129,6 +129,12 @@
       "coldProcess": true
     },
     {
+      "file": "tests/desktop/contacts-installed.test.mjs",
+      "family": "workspace",
+      "mode": "feature",
+      "coldProcess": true
+    },
+    {
       "file": "tests/desktop/editing-recovery.test.mjs",
       "family": "workspace",
       "mode": "feature",
