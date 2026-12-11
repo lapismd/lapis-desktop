@@ -110,6 +110,19 @@ test("missing or ambiguous canonical version mapping anchors fail closed", (t) =
   }
 });
 
+test("the current Distribution governance link retains the pending version mapping", (t) => {
+  const f = fixture(t);
+  f.write(
+    "spec/src/current/governance.md",
+    "Notes cohort. [Distribution](distribution.md)\nowns releases; qualification remains required.\n",
+  );
+  f.prepare("2026.31.6-rc.5", "202612.11.0-rc.1");
+  assert.equal(
+    f.read("spec/src/current/governance.md"),
+    "Notes cohort. [202612.11.0-rc.1](distribution.md)\nowns releases; qualification remains required.\n",
+  );
+});
+
 test("missing or ambiguous version-intent anchors fail before rewriting qualification", (t) => {
   for (const intent of [
     "No intent anchor",

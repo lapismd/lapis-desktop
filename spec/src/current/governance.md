@@ -1,6 +1,6 @@
 # Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [Native calls](background.md) — [Core intake](../history/E-JOB-012.md) — [Catalog readiness](../history/E-JOB-016.md) — [macOS custody](../history/E-JOB-017.md)
 
-Version PRs retain mapped chapters on main; trusted bots skip specs only.
+Version PRs map Distribution intent on main; bots skip specs only in PRs.
 [Shared screens](shared-screen-integration.md) own integration;
 [backlog](../backlog.md) retains outstanding acceptance.
 [Local validation](../../../docs/validation.md) retains Docker/native gates

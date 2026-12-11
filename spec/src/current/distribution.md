@@ -200,9 +200,11 @@ archives are not needed to run the independent source-owned release toolchain.
 Versioning MUST change only the dedicated release-intent statement, never the
 published-preview statement, and preserve earlier qualification versions and
 evidence links. Missing or multiple anchors fail closed. Intent remains pending
-until the new source independently passes every release gate.
-[E-RELEASE-031](../history/E-RELEASE-031.md) records the calendar adapter,
-intent repair and Preview-only tap handoff.
+until the new source independently passes every release gate. The governance
+mapping MUST recognize its single `Distribution` link as well as the existing
+Preview, Release, Intent or version label, retaining fail-closed handling of
+missing and ambiguous links. [E-RELEASE-031](../history/E-RELEASE-031.md)
+records the calendar adapter, intent repair and Preview-only tap handoff.
 
 Current preview intent: 202612.3.0-rc.1 (E-RELEASE-037; pending).
 

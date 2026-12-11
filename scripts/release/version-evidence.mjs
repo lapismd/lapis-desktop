@@ -60,7 +60,7 @@ export function versionEvidence(
   edit("spec/src/current/governance.md", (s) =>
     replaceRequired(
       s,
-      /\[(?:Preview|Release|Intent|20\d{2}[^\]]+)\]\(distribution\.md\)/g,
+      /\[(?:Distribution|Preview|Release|Intent|20\d{2}[^\]]+)\]\(distribution\.md\)/g,
       `[${version}](distribution.md)`,
       "governance version intent",
     ),
