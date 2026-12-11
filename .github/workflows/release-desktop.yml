@@ -33,7 +33,7 @@ concurrency:
   group: desktop-preview-release
   cancel-in-progress: false
 env:
-  HOMEBREW_TAP_REF: 4939879eef82a33e6feda6a0255c162898cdf3a8
+  HOMEBREW_TAP_REF: 3a9aa3f6345d4031a76f6c02fa11fbc120a6cad6
 jobs:
   ci-tools:
     name: Prepare verified CI tools
@@ -419,6 +419,7 @@ jobs:
         run: node scripts/open-update-pr.mjs --channel preview
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
+          UPSTREAM_READ_TOKEN: ${{ github.token }}
   recover-tap:
     name: Recover published preview tap update
     if: github.ref == 'refs/heads/main' && inputs.operation == 'recover-tap'
@@ -451,3 +452,4 @@ jobs:
         run: node scripts/open-update-pr.mjs --channel preview
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
+          UPSTREAM_READ_TOKEN: ${{ github.token }}

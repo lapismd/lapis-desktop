@@ -1,6 +1,6 @@
 # Verification
 
-[CI verification](verification/ci.md) retains the CI requirements and evidence.
+[CI verification](verification/ci.md) owns CI evidence.
 [Background-job verification](verification/background-jobs.md) retains native
 qualification.
 
@@ -117,7 +117,7 @@ qualification.
 | LD-REL-002 | Partial | [E-RELEASE-005](history/E-RELEASE-005.md): three-platform release tooling. [E-RELEASE-003](history/E-RELEASE-003.md): watcher shutdown; [E-RELEASE-004](history/E-RELEASE-004.md): ACP reload quarantine. [E-RELEASE-002](history/E-RELEASE-002.md): Homebrew. [E-RELEASE-001](history/E-RELEASE-001.md): tooling. [E-CI-049](history/E-CI-049.md): Node pin. Final hosted candidate/publication pending. [E-RELEASE-006](history/E-RELEASE-006.md): initial cold progress quarantined; enabled proof pending. [E-RELEASE-008](history/E-RELEASE-008.md): background admission/cold-reset quarantined; enabled proof pending. [E-RELEASE-010](history/E-RELEASE-010.md): queue admission/deleted-preview recovery quarantined; enabled proof pending. [E-RELEASE-012](history/E-RELEASE-012.md): Explorer input quarantined. [E-RELEASE-013](history/E-RELEASE-013.md): vault-return input quarantined. [E-RELEASE-014](history/E-RELEASE-014.md): Rust quarantine. [E-CI-076](history/E-CI-076.md): 22 UI quarantines. |
 | LD-REL-003 | Implemented | E-RELEASE-001/002/005 and E-CI-091: tooling, archives and receipts. [E-RELEASE-020](history/E-RELEASE-020.md): sealed candidate checksums independently verified. |
 | LD-REL-004 | Partial | [020](history/E-RELEASE-020.md)/[021](history/E-RELEASE-021.md); [026](history/E-RELEASE-026.md); [035](history/E-RELEASE-035.md). Publication pending. |
-| LD-REL-005 | Partial | [026](history/E-RELEASE-026.md); [031](history/E-RELEASE-031.md); [032](history/E-RELEASE-032.md). |
+| LD-REL-005 | Partial | [026](history/E-RELEASE-026.md), [031](history/E-RELEASE-031.md), [032](history/E-RELEASE-032.md), [038](history/E-RELEASE-038.md). |
 | LD-REL-006 | Partial | [E-RELEASE-028](history/E-RELEASE-028.md): rc.3 omits startup skills; repair needs fresh native receipts. |
 | LD-TASK-001 | Planned | [E-CORE-036](history/E-CORE-036.md): explicit native selection, profile storage and admitted transport intake; composed native proof pending. |
 | LD-TASK-002 | Planned | [E-CORE-036](history/E-CORE-036.md): generated DTOs and existing App observation/journal; full source and installed-plugin acceptance pending. |

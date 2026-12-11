@@ -107,6 +107,12 @@ asset coverage. Empty duplicate drafts remain untouched; equal candidates,
 unexpected names, changed bytes, source/channel changes and inconsistent public
 lookup fail closed. Preview is never marked as the latest stable GitHub release.
 
+All CLI, Preview and recovery tap-update callers MUST give upstream release
+reverification a separate read-only workflow token. The tap-only App token MUST
+remain confined to tap PR writes. Both callers pin the same verified tap tooling
+revision, retain public download verification and preserve native installation
+gates. [E-RELEASE-038](../history/E-RELEASE-038.md) records the 403 regression.
+
 The tap App is restricted to Contents/Pull requests write on homebrew-tap. Its
 private key stays in GitHub Actions secrets. No release or metadata file may
 contain credentials, user profiles or checkout-specific download URLs. Private
