@@ -282,3 +282,4 @@
 - [Version receipt refresh](../history/E-RELEASE-039.md)
 - [Dependency-only evidence eligibility](../history/E-CI-111.md)
 - [Evidence fixture revision isolation](../history/E-CI-112.md)
+- [Application-locked docs validator](../history/E-CI-113.md)

@@ -67,9 +67,13 @@ regression.
 
 A small published, locked docs toolchain supplies spec-validator, TypeScript,
 Svelte parsing and formatting. It installs no private app package and starts no
-application. Documentation validation retains full ancestry and immutable
-receipt checks. Default developer `check`/`test` commands keep their full
-behavior.
+application. Its reviewed frozen bootstrap tools MUST project the validator from
+the application's exact locked SDK and integrity, retaining the unchanged
+published jiti/TypeScript closure and every unrelated tool. Unsupported closure
+changes MUST fail closed. Source manifests and descriptor hashes MUST remain
+unchanged; only the disposable runner graph changes (E-CI-113). Documentation
+validation retains full ancestry and immutable receipt checks. Default developer
+`check`/`test` commands keep their full behavior.
 
 Selected hosted Rust tests and Clippy MUST prepare the public plugin skill
 resource before compiling the Desktop crate, including workspace-wide
