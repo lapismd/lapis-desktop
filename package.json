@@ -124,7 +124,7 @@
     "i18next": "^26.3.4"
   },
   "devDependencies": {
-    "@lapismd/spec-validator": "0.2.1",
+    "@lapismd/spec-validator": "0.2.2",
     "@playwright/test": "1.61.1",
     "@storybook/addon-a11y": "10.6.5",
     "@storybook/addon-docs": "10.6.5",
