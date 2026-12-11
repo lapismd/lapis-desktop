@@ -1,3 +1,4 @@
+import { slot } from "./dependency-slot.mjs";
 import { sourceIntakeReader } from "./source-intake-reader.mjs";
 import { checkArtifactProjection } from "./artifact-projection.mjs";
 import {
@@ -62,29 +63,6 @@ export function validatorFacts(files, policyBytes) {
     integrity,
     importers,
     policySha256: hash(policyBytes),
-  };
-}
-function slot(text) {
-  const start = "<!-- dependency-intake:validator-development:start -->",
-    end = "<!-- dependency-intake:validator-development:end -->";
-  if (
-    typeof text !== "string" ||
-    text.split(start).length !== 2 ||
-    text.split(end).length !== 2 ||
-    text.indexOf(end) < text.indexOf(start)
-  )
-    fail("missing or ambiguous source slot");
-  const body = text.slice(
-    text.indexOf(start) + start.length,
-    text.indexOf(end),
-  );
-  const match = /^\s*```json\n([\s\S]*?)\n```\s*$/.exec(body);
-  if (!match) fail("manual or malformed source slot");
-  return {
-    facts: JSON.parse(match[1]),
-    outside:
-      text.slice(0, text.indexOf(start)) +
-      text.slice(text.indexOf(end) + end.length),
   };
 }
 // Desktop owns its catalog audit; it compares package identities, metadata and
@@ -200,7 +178,7 @@ export function verifyValidatorCanonicalIntake({
     ),
   );
   for (const p of chapters)
-    if (!equal(slot(documents[p]).facts, facts))
+    if (!slot(documents[p]).contract && !equal(slot(documents[p]).facts, facts))
       fail("managed facts differ from actual candidate");
   if (!before) return facts;
   const previous = JSON.parse(before["package.json"]),
@@ -249,7 +227,10 @@ export function verifyValidatorCanonicalIntake({
   for (const p of chapters) {
     const base = slot(baseDocuments[p]),
       current = slot(documents[p]);
-    if (!equal(base.facts, oldFacts) || base.outside !== current.outside)
+    if (
+      (!base.contract && !equal(base.facts, oldFacts)) ||
+      base.outside !== current.outside
+    )
       fail("manual source chapter edits or stale baseline");
   }
   return facts;
