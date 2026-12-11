@@ -59,6 +59,7 @@ export default defineConfig(
         requireEvidence: true,
       },
       specFirst: {
+        dependencyUpdates: true,
         mode: "mapped",
         canonicalPattern: canonicalContractPattern("spec/src/"),
         protected: [

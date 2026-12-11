@@ -348,23 +348,8 @@ separate native/distribution gates.
 
 <!-- dependency-intake:validator-development:start -->
 
-```json
-{
-  "schemaVersion": 1,
-  "kind": "development-dependency-intake",
-  "dependency": "@lapismd/spec-validator",
-  "version": "0.2.1",
-  "peer": null,
-  "integrity": "sha512-aHLByppZkay1axSm8KvCwOJz0si8aDyZBXDGWW+d2VQw+66f1KLimw2rEMjYIpLdoSG9+yN5Kd1MKlAJw7xUVw==",
-  "importers": {
-    ".": {
-      "specifier": "0.2.1",
-      "version": "0.2.1"
-    }
-  },
-  "policySha256": "01dd47ddc905cf78914c00647792e48515e8b08fe4baebd9fe6cb55f67998579"
-}
-```
+Dependency versions and integrity are verified from manifests and lockfiles.
+Routine version updates do not require changes to this specification contract.
 
 <!-- dependency-intake:validator-development:end -->
 
