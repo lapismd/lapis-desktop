@@ -279,3 +279,4 @@
 - [Repair governance distribution version mapping](../history/E-CI-108.md)
 
 - [Dependency-only specification policy](../history/E-CI-110.md)
+- [Version receipt refresh](../history/E-RELEASE-039.md)
