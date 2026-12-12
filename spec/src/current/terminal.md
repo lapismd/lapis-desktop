@@ -11,11 +11,11 @@ The bundled `terminal` plugin is the npm `@lapis-notes/lapis-plugin-terminal`
 package's `TerminalPlugin`. It supplies the Terminal view, panel, Ghostty
 renderer, commands, settings and Rex windows. `src/components/terminal` holds
 only `DesktopTerminalPlugin`. That subclass injects Desktop's session client,
-releases the window's host on trust revocation and unload, and adopts old data
-once. If no current data exists, it adopts `.lapis/plugins/terminal/data.json`.
-It folds in the retired `rex` plugin's three window settings from
-`.lapis/rex.json`. It never overwrites a saved value and never deletes either
-file. No standalone `rex` plugin is registered.
+creates a fresh host on every plugin load, releases it on trust revocation and
+unload, and adopts old data once. If no current data exists, it adopts
+`.lapis/plugins/terminal/data.json`. It folds in the retired `rex` plugin's
+three window settings from `.lapis/rex.json`. It never overwrites a saved value
+and never deletes either file. No standalone `rex` plugin is registered.
 
 `src/lib/terminal/terminal-host.ts` builds one host per App from the shared
 command clients. The plain-session client uses `launch: "explicit"`, so a fresh

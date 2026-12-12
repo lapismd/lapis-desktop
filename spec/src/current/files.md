@@ -398,3 +398,5 @@ accepted-command retry rules remain unchanged.
 CLI settings use admitted Core clients. Vault close revokes grants and retains
 writer guards and remote fences (E-REPO-059). Shared skill sources and native
 receipts protect edits, unmanaged files and interrupted installs (LD-SKILL-001).
+Starting a Terminal shell waits for the current App's admitted file operations
+to settle before the native host resolves the vault start folder (LD-TERM-001).
