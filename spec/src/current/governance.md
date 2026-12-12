@@ -295,7 +295,7 @@ audits reject the fixture trust, origin and distribution-hook markers.
 Production startup retains embedded SDK trust and the existing native permission
 set.
 
-Private AI and Terminal public-build links remain migration prerequisites.
+Private AI public-build links remain migration prerequisites (E-TERMINAL-011).
 Native ACP policy, controls, compiled provider and channel driver are
 feature-gated acceptance inputs. Ordinary bundle audits reject their markers and
 resources. Audit changes keep full consumer lanes; remove stale approvals. The
@@ -337,7 +337,7 @@ service or legacy bridge is added.
 Retained AI components and policy modules map to the plugins chapter. The
 isolated policy runner compiles normal Svelte runes with the Svelte Vite plugin;
 it supplies no rune shim. Desktop pins Svelte 5.57.2 to match the linked
-Terminal's public component types, preventing duplicate snippet identities.
+Terminal's public component types, avoiding duplicate snippet identities.
 Registry icons stay portable. Refresh denies Deno validators (E-RETIRE-008),
 retains payload checks and records source repairs before consumer qualification.
 

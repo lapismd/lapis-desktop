@@ -52,5 +52,6 @@ client of a suspended admission with the same vault identity. Explicit release,
 vault closure, revocation, window destruction and exit detach the client, which
 stops only that window's shells.
 
-The `lapis-terminal` Tauri plugin stays registered until its native acceptance
-moves to this path; the renderer no longer uses it.
+Desktop registers no `lapis-terminal` Tauri plugin and links no
+`lapismd/lapis-terminal` crate or package. A revoked vault root retires the
+window's client on the next terminal command.

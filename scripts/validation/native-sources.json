@@ -20,10 +20,6 @@
     "revision": "9f2713ac6a4f40ff48325620d969de08fb31f5aa"
   },
   {
-    "name": "lapis-terminal",
-    "revision": "d7e0a7cd710fef626e1350c116ca6e4b18986972"
-  },
-  {
     "name": "lapis-plugin-tasks",
     "revision": "da17eba0c7d9a6c90056cb957ef88fb60b975a43"
   },

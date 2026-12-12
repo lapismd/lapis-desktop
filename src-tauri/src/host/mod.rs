@@ -59,11 +59,10 @@ pub fn run() -> tauri::Result<()> {
         .manage(editing_owner)
         .manage(tasks_owner)
         .manage(ai.clone())
-        .manage(terminal.clone())
+        .manage(terminal)
         .manage(crate::host::rex::DesktopRexState::new(
             lapis_desktop::rex::DesktopRex::from_process(),
         ))
-        .plugin(tauri_plugin_lapis_terminal::Builder::new(terminal).build())
         .plugin(tauri_plugin_single_instance::init(|app, args, _| {
             crate::host::integration::arguments(app, args);
             crate::host::integration::raise(app);

@@ -113,16 +113,16 @@ test(
     assert.ok(agent.sessionId);
     await call("plugin:lapis-ai|close", { sessionId: agent.sessionId });
     await call("desktop_terminal_admit", { sessionId: descriptor.sessionId });
-    assert.equal((await call("plugin:lapis-terminal|list")).length, 0);
-    const shell = await call("plugin:lapis-terminal|open", {
-      requestId: randomUUID(),
-      targetId: "vault-shell",
-      columns: 80,
-      rows: 24,
+    const created = await call("desktop_terminal_command", {
+      command: { kind: "create", cwd: null, cols: 80, rows: 24 },
     });
-    await call("plugin:lapis-terminal|input", {
-      sessionId: shell.id,
-      data: "printf ready > terminal-ready.txt\r",
+    assert.equal(created.kind, "created");
+    await call("desktop_terminal_command", {
+      command: {
+        kind: "write",
+        session_id: created.session_id,
+        data: "printf ready > terminal-ready.txt\r",
+      },
     });
     await session.browser.waitUntil(
       () => {
@@ -136,7 +136,9 @@ test(
       },
       { timeout: 10000 },
     );
-    await call("plugin:lapis-terminal|close", { sessionId: shell.id });
+    await call("desktop_terminal_command", {
+      command: { kind: "stop", session_id: created.session_id },
+    });
     await call("desktop_ai_release", { request: { reload: false } });
     await call("desktop_terminal_release", { reload: false });
     await call("vault_close", { sessionId: descriptor.sessionId });

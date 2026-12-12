@@ -212,7 +212,8 @@ stay outside M8–M10. Dynamic package signature verification remains required.
 ## Terminal host integration
 
 Terminal host integration, native launch policy and session teardown are in
-[Desktop terminal host](terminal.md).
+[Desktop terminal host](terminal.md). Desktop registers no `lapis-terminal`
+Tauri plugin (E-TERMINAL-011).
 
 ## Web retirement
 

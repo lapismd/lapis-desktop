@@ -156,7 +156,7 @@ retiring an old registration.
 
 Terminal application stories arrive in M8.1, portable plugin qualification in
 M8.3 and retained AI scenarios in M10.2. Library-specific viewport/runtime
-catalogs remain with `lapis-terminal` and `lapis-ai`.
+catalogs remain with `lapis-plugin-terminal` and `lapis-ai`.
 
 ## Terminal handover
 

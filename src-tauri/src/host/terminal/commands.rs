@@ -1,12 +1,11 @@
 //! Plain-terminal IPC over the window's app-core client. The renderer sends no
 //! launch specification: the shell comes from app-core's launch policy and the
 //! start folder from the admitted vault's `.lapis/terminal.json`.
-use super::{Admission, DesktopTerminalPolicy, context};
+use super::{Admission, DesktopTerminalPolicy, HostContext, context};
 use lapis_app_protocol::terminal::{TerminalCommand, TerminalOutput, TerminalValue};
 use lapis_desktop::terminal::policy;
 use std::time::Duration;
 use tauri::WebviewWindow;
-use tauri_plugin_lapis_terminal::{HostContext, HostPolicy};
 use uuid::Uuid;
 
 /// The longest one output read may wait for news.

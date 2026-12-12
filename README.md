@@ -19,17 +19,9 @@ behavior and its [backlog](spec/src/backlog.md) for next work. See
 ## Development
 
 Use Node 24.10 or a supported newer major, pnpm 10.34.5, the pinned Rust
-toolchain and Xcode command-line tools on macOS. Build the local unpublished
-Terminal library through its public package first:
-
-```sh
-pnpm --dir ../lapis-terminal build:js
-```
-
-The private preview consumes Terminal through its built public package; Rust
-consumes its Tauri plugin from a pinned git commit. This temporary JavaScript
-prerequisite is recorded in the migration evidence and is resolved at the
-distribution gate.
+toolchain and Xcode command-line tools on macOS. Terminal comes from the
+published `@lapis-notes/lapis-plugin-terminal` package; native shells run
+through the pinned `lapis-app-core` revision.
 
 ```sh
 pnpm local:refresh
