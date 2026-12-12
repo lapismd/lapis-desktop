@@ -7,6 +7,12 @@ quarantine-cleared, and unnotarized. Linux requires system WebKitGTK 4.1, GTK 3
 and Ayatana AppIndicator. Stable cutover remains in the
 [distribution backlog](../backlog/distribution.md).
 
+For LD-REL-001, refreshing a version PR MAY replace one stale generated
+version-intent receipt after main independently consumes its number. Only an
+added receipt matching the exact generated schema, fixed contract, outcomes and
+current generated file set qualifies. Manual edits and unknown files MUST fail
+closed. The new commit MUST retain all main history through its base tree.
+
 ## Requirements
 
 The isolated background-job notification harness carries patch release intent

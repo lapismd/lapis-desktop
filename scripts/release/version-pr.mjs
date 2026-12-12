@@ -1,3 +1,4 @@
+import { isPriorVersionReceipt } from "./version-branch-receipt.mjs";
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync, appendFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -26,7 +27,14 @@ export async function openVersionPR(
     const comparison = await request(
       `${prefix}/compare/${source}...${current.object.sha}`,
     );
-    if (comparison.files.some((file) => !files.includes(file.filename)))
+    const extra = comparison.files.filter(
+      (file) => !files.includes(file.filename),
+    );
+    if (
+      extra.length > 1 ||
+      (extra.length === 1 &&
+        !(await isPriorVersionReceipt(extra[0], files, request)))
+    )
       throw Error("Version branch contains unrelated edits");
   }
   const parent = await request(`${prefix}/git/commits/${source}`);
