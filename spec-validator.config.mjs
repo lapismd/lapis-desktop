@@ -128,12 +128,12 @@ export default defineConfig(
           },
           {
             pattern:
-              "^(?:src-tauri/src/(?:terminal/|host/terminal/)|src-tauri/tests/terminal_.*\\.rs$)",
+              "^(?:src-tauri/src/(?:terminal/|host/terminal/)|src-tauri/tests/terminal_.*\\.rs$|src/components/terminal/|src/lib/terminal/(?:terminal-|NOTICE)|src/lib/native/native-terminal\\.ts$|tests/renderer/terminal-)",
             chapters: ["spec/src/current/terminal.md"],
           },
           {
             pattern:
-              "^(?:src-tauri/src/(?:rex/|host/rex\\.rs$)|src/lib/(?:native/native-rex|terminal/rex-)|src/components/terminal/rex-plugin\\.ts$|tests/renderer/rex-)",
+              "^(?:src-tauri/src/(?:rex/|host/rex\\.rs$)|src/lib/terminal/rex-|tests/renderer/rex-)",
             chapters: ["spec/src/current/rex.md"],
           },
           {

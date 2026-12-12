@@ -160,31 +160,30 @@ catalogs remain with `lapis-terminal` and `lapis-ai`.
 
 ## Terminal handover
 
-Reusable source: `lapis-terminal` at `d7e0a7cd`,
-`catalog/Terminal.stories.svelte` and `catalog/shells/Shells.stories.svelte`.
-Production commands/settings/view identity also retain `lapis-plugin-terminal`
-at `61f4ef24a6f2`, with its licence. The destination uses the actual desktop
-plugin and NotesWorkspace, rather than the library example shell. Library
-catalogs stay maintained by their owner.
+Desktop's `terminal` plugin is now the shared npm
+`@lapis-notes/lapis-plugin-terminal` plugin over Desktop's host adapter. Its own
+panel, renderer and Rex stories stay in that repository. The Desktop stories
+drive the production `createNativeTerminal` adapter, shared command clients and
+`DesktopTerminalPlugin` inside NotesWorkspace, over an in-memory stand-in for
+the native app-core terminal commands. The plain renderer keeps terminal text
+readable in plays.
 
-| Source scenario                   | Desktop destination in `plugins/terminal/Terminal.stories.ts` | Retained assertion                                                                                  |
-| --------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Bottom dock; Workspace; App Shell | DockRetention                                                 | One shell through hide/show and pane move; explicit close releases it                               |
-| Workspace panes; Narrow container | DockRetention, MultipleTerminals + both viewport runs         | Real workspace placement, responsive viewport and independent shells; closing one retains the other |
-| Input and Unicode                 | InputResizeAndScroll                                          | Native-frame viewport receives keyboard input, dimensions and scroll                                |
-| IME paste and copy                | ImePasteCopy                                                  | Composition sends once, paste reaches client, selected text copies                                  |
-| Colored output                    | ColoredOutput                                                 | Painted green/yellow/red/cyan glyph pixels and diagnostic labels in both themes                     |
-| Exited session                    | Exited                                                        | Exited shell disables input and keeps visible status                                                |
-| High output                       | HighOutput                                                    | Packaged viewport displays bounded rendered-frame output                                            |
-| Recoverable error                 | RecoverableError + Unavailable                                | Existing notification service, retained viewport, retryable Start                                   |
-| New desktop scenarios             | RestoredStart, Disabled, SafeMode                             | No automatic shell on cold restore, optional activation respects preferences                        |
-| Existing installations            | InstalledCopyPrecedence, InstalledDisabled                    | Bundled identity wins, commands do not duplicate, data and explicit disabling survive               |
+| Desktop scenario                       | Story in `plugins/terminal/Terminal.stories.ts` | Retained assertion                                                                 |
+| -------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Cold start                             | ColdStartLaunchesNothing                        | A fresh vault gets no Terminal tab and sends no terminal command                   |
+| Bottom dock; Workspace panes           | DockRetention                                   | One shell through hide/show and pane move; explicit close stops it                 |
+| Independent tabs                       | MultipleTerminals                               | A second tab gets its own shell; closing one keeps the other                       |
+| Restored tab                           | RestoredStart                                   | A stale session shows Start and launches only when asked                           |
+| Exited session                         | Exited                                          | A shell that exits closes its tab                                                  |
+| High output                            | HighOutput                                      | Bounded reads deliver every line                                                   |
+| Unavailable host                       | Unavailable                                     | A failed admission is shown and starts no shell                                    |
+| Disabled, Safe Mode, installed disable | Disabled, SafeMode, InstalledDisabled           | Optional activation respects preferences and Safe Mode                             |
+| Existing installations                 | InstalledCopyPrecedence                         | Bundled identity wins once; old Terminal data and retired Rex settings are adopted |
+| Settings                               | SettingsSource                                  | The shell preference persists through plugin data                                  |
 
-The SettingsSource case also verifies controlled shell preferences persist only
-through plugin data, without a second flat application-configuration writer.
-
-Cold native acceptance remains separate from fake-client catalog evidence.
-Visual baselines remain pending approval.
+Input, IME, paste, copy, resize, colour rendering and Rex windows are qualified
+by the shared plugin's own stories. Cold native acceptance remains separate from
+fake-host catalog evidence. Visual baselines remain pending approval.
 
 ## Retained AI chat
 

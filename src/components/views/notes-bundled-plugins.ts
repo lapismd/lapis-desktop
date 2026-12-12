@@ -4,13 +4,7 @@ import {
   type NativeChatHost,
 } from "@lapis-notes/app-profile/native-chat";
 import type { App } from "@lapis-notes/api";
-import { TerminalPlugin } from "../terminal/terminal-plugin.ts";
-import { DesktopRexPlugin } from "../terminal/rex-plugin.ts";
-import {
-  bindRex,
-  releaseOwnedRex,
-  type RexFactory,
-} from "../../lib/terminal/rex-binding.ts";
+import { DesktopTerminalPlugin } from "../terminal/terminal-plugin.ts";
 import { AiPlugin } from "../ai/plugin/ai-plugin.ts";
 import { RepositoryPlugin } from "@lapis-notes/history/repository";
 import {
@@ -38,10 +32,8 @@ export function notesBundledPlugins(
   ai?: AiFactory,
   repository?: RepositoryFactory,
   nativeChat?: (app: App) => NativeChatHost,
-  rex?: RexFactory,
 ) {
   if (terminal) bindTerminal(app, terminal);
-  if (rex) bindRex(app, rex);
   if (ai && nativeChat) throw new Error("Only one AI owner may be selected");
   const unbind = ai ? bindAi(app, ai) : () => {};
   const unbindHistory = repository ? bindRepository(app, repository) : () => {};
@@ -54,14 +46,10 @@ export function notesBundledPlugins(
       if (terminal)
         app.plugins.registerStaticPlugins([
           {
-            plugin: TerminalPlugin,
+            plugin: DesktopTerminalPlugin,
             required: false,
             enabledByDefault: await terminalEnabledByDefault(app),
           },
-        ]);
-      if (rex)
-        app.plugins.registerStaticPlugins([
-          { plugin: DesktopRexPlugin, required: false, enabledByDefault: true },
         ]);
       if (nativeChat)
         app.plugins.registerStaticPlugins([
@@ -85,7 +73,6 @@ export function notesBundledPlugins(
       if (history instanceof RepositoryPlugin)
         await history.backup?.prepareLeave();
       prepareTerminalLeave(app, mode);
-      releaseOwnedRex(app, mode);
       prepareAiLeave(app, mode);
       prepareNativeChatLeave(app, mode === "reload" ? "detach" : "close");
       prepareRepositoryLeave(app, mode);

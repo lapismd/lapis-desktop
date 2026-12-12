@@ -2,19 +2,18 @@ import type { terminalFixture } from "./fixture";
 
 export type TerminalReview = {
   fixture: ReturnType<typeof terminalFixture>;
+  /** Swap in the plain renderer so plays can read terminal text. */
+  readable(): void;
   restore(): Promise<void>;
   move(): Promise<void>;
   close(): Promise<void>;
   disable(): Promise<void>;
-  exit(): Promise<void>;
-  resize(): Promise<void>;
   inspect(): Promise<{
     sessions: number;
     inputs: string;
     dimensions: string;
-    scrolls: string;
     preferences: string;
-    configuration: string;
+    data: string;
   }>;
 };
 

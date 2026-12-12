@@ -8,7 +8,6 @@
   import NotesWorkspace from "./NotesWorkspace.svelte";
   import { DesktopWorkspaceStartup } from "@lapis-notes/workspace";
   import { createNativeTerminal } from "../../lib/native/native-terminal.ts";
-  import { createNativeRex } from "../../lib/native/native-rex.ts";
   import { createNativeChatHost } from "../../lib/native/ai/native-chat.ts";
   import { createNativeAi } from "../../lib/native/ai/services.ts";
   import { createNativeRepository } from "../../lib/native/repository/services.ts";
@@ -244,7 +243,6 @@
         ),
       }}
       createTerminal={(app) => createNativeTerminal(app, selected!)}
-      createRex={(app) => createNativeRex(app, selected!)}
       createAi={coreChat
         ? undefined
         : (app, tools) => createAi(app, selected!, tools)}

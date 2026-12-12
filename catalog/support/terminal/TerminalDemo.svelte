@@ -4,7 +4,8 @@
   import { terminalFixture, type TerminalScenario } from "./fixture";
   import { normalRecovery } from "../../../src/lib/notes/startup-recovery";
   import { getWorkspaceHostBinding } from "@lapis-notes/api/workspace-host";
-  import { TerminalPlugin } from "../../../src/components/terminal/terminal-plugin";
+  import { DesktopTerminalPlugin } from "../../../src/components/terminal/terminal-plugin";
+  import { createPlainRenderer } from "@lapis-notes/lapis-plugin-terminal";
   import { reviewLayout } from "../desktop/layout";
   import { registerTerminalReview } from "./review";
   let { scenario = "normal" }: { scenario?: TerminalScenario } = $props();
@@ -43,6 +44,8 @@
         cwd: "notes",
         retainedExtra: true,
       });
+      // The retired standalone Rex plugin's settings fold into Terminal's.
+      value[".lapis/rex.json"] = JSON.stringify({ rexPlacement: "bottom" });
     }
     return value;
   });
@@ -53,10 +56,9 @@
   );
   let fixtureRoot = $state<HTMLDivElement>();
 
-  function plugin(): TerminalPlugin | undefined {
-    return fixture.app?.plugins.corePlugins.find(
-      (value) => value instanceof TerminalPlugin,
-    ) as TerminalPlugin | undefined;
+  function plugin(): DesktopTerminalPlugin | undefined {
+    const value = fixture.app?.plugins.plugins.get("terminal");
+    return value instanceof DesktopTerminalPlugin ? value : undefined;
   }
   async function startRestored(): Promise<void> {
     const app = fixture.app;
@@ -64,21 +66,26 @@
     const leaf = app.workspace.getBottomLeaf();
     await leaf.setViewState({
       type: "terminal",
-      state: { sessionId: "an-older-process" },
+      state: { sessionId: "an-older-process", terminalNumber: 1 },
     });
     await app.workspace.revealLeaf(leaf);
     app.workspace.setBottomPanelOpen(true);
   }
+  const terminalLeaf = () =>
+    fixture.app?.workspace.getLeavesOfType("terminal")[0];
 
   $effect(() => {
     const root = fixtureRoot;
     if (!root) return;
     return registerTerminalReview(root, {
       fixture,
+      readable() {
+        plugin()?.useTestRenderer(async () => createPlainRenderer());
+      },
       restore: startRestored,
       async move() {
         const app = fixture.app;
-        const leaf = app?.workspace.getLeavesOfType("terminal")[0];
+        const leaf = terminalLeaf();
         if (app && leaf)
           await app.workspace.dropWorkspaceItemOnTabs(app.workspace.rootSplit, {
             item: leaf,
@@ -87,7 +94,7 @@
       },
       async close() {
         const app = fixture.app;
-        const leaf = app?.workspace.getLeavesOfType("terminal")[0];
+        const leaf = terminalLeaf();
         if (app && leaf)
           getWorkspaceHostBinding(app.workspace).controller.workspace.closeLeaf(
             leaf.id,
@@ -96,36 +103,13 @@
       async disable() {
         await plugin()?.disable();
       },
-      async exit() {
-        const [info] = await fixture.transport.list();
-        if (info) fixture.transport.exit(info.id);
-      },
-      async resize() {
-        const panel = root.querySelector<HTMLElement>(".notes-demo");
-        if (!panel) return;
-        const previous = panel.style.height;
-        try {
-          panel.style.height = "520px";
-          await new Promise<void>((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-          );
-        } finally {
-          panel.style.height = previous;
-        }
-      },
       async inspect() {
         return {
-          sessions: (await fixture.transport.list()).length,
-          inputs: JSON.stringify(fixture.transport.inputs),
+          sessions: fixture.sessions(),
+          inputs: JSON.stringify(fixture.inputs),
           dimensions: JSON.stringify(fixture.dimensions),
-          scrolls: JSON.stringify(fixture.scrolls),
           preferences: JSON.stringify(plugin()?.getSettings() ?? {}),
-          configuration: JSON.stringify(
-            JSON.parse(
-              (await fixture.app?.vault.adapter.read(".lapis/app.json")) ??
-                "{}",
-            ),
-          ),
+          data: JSON.stringify((await plugin()?.loadData()) ?? null),
         };
       },
     });

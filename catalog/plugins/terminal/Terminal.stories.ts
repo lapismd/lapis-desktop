@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/svelte-vite";
 import { expect, within, userEvent, waitFor } from "storybook/test";
 import TerminalDemo from "../../support/terminal/TerminalDemo.svelte";
-import { colorChecks } from "../../support/terminal/color-checks";
 import { cleanupCatalog } from "../../support/lifecycle";
 import { terminalReview } from "../../support/terminal/review";
 
+/**
+ * The bundled shared Terminal plugin over Desktop's host adapter
+ * (LD-TERM-001..003). An in-memory native host stands in for the app-core
+ * commands; the plain renderer keeps terminal text readable.
+ */
 const meta = {
   title: "Desktop/Terminal",
   component: TerminalDemo,
@@ -13,39 +17,51 @@ const meta = {
 } satisfies Meta<typeof TerminalDemo>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
 async function ready(element: HTMLElement) {
   await waitFor(
     () =>
       expect(element.querySelector('[data-notes-ready="true"]')).not.toBeNull(),
     { timeout: 30_000 },
   );
+  await waitFor(() => terminalReview(element).readable());
   return within(element);
+}
+const surface = (canvas: ReturnType<typeof within>) =>
+  canvas.getAllByTestId("terminal-surface").at(-1)!;
+async function shows(canvas: ReturnType<typeof within>, text: string) {
+  await waitFor(() => expect(surface(canvas)).toHaveTextContent(text), {
+    timeout: 15_000,
+  });
 }
 async function open(element: HTMLElement) {
   const canvas = await ready(element);
   await userEvent.click(canvas.getByRole("button", { name: "Open Terminal" }));
-  await waitFor(async () =>
-    expect(
-      canvas.getByRole("textbox", { name: "Terminal output" }),
-    ).toHaveTextContent("Lapis Terminal"),
-  );
+  await shows(canvas, "Lapis Terminal");
   return canvas;
 }
-async function inspect(element: HTMLElement) {
-  return terminalReview(element).inspect();
-}
+const inspect = (element: HTMLElement) => terminalReview(element).inspect();
+
+export const ColdStartLaunchesNothing: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = await ready(canvasElement);
+    const review = terminalReview(canvasElement);
+    expect(review.fixture.app?.workspace.getLeavesOfType("terminal")).toEqual(
+      [],
+    );
+    expect(review.fixture.calls).not.toContain("desktop_terminal_command");
+    expect(canvas.getByRole("button", { name: "Open Terminal" })).toBeEnabled();
+  },
+};
 
 export const DockRetention: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await open(canvasElement);
-    const id = canvasElement
-      .querySelector("[data-session-id]")!
-      .getAttribute("data-session-id");
     const panel = canvas.getByRole("complementary", { name: "Bottom panel" });
     await userEvent.click(
       within(panel).getByRole("button", { name: "Close bottom panel" }),
     );
-    await waitFor(async () =>
+    await waitFor(() =>
       expect(
         canvas.queryByRole("complementary", { name: "Bottom panel" }),
       ).toBeNull(),
@@ -54,229 +70,46 @@ export const DockRetention: Story = {
     await userEvent.click(
       canvas.getByRole("button", { name: "Open bottom panel" }),
     );
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toHaveTextContent("Lapis Terminal"),
-    );
-    expect(canvasElement.querySelector("[data-session-id]")).toHaveAttribute(
-      "data-session-id",
-      id,
-    );
+    await shows(canvas, "Lapis Terminal");
     await terminalReview(canvasElement).move();
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toBeInTheDocument(),
-    );
+    await shows(canvas, "Lapis Terminal");
     expect((await inspect(canvasElement)).sessions).toBe(1);
     await terminalReview(canvasElement).close();
-    await waitFor(async () => {
-      expect((await inspect(canvasElement)).sessions).toBe(0);
-    });
-  },
-};
-export const RestoredStart: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = await ready(canvasElement);
-    await terminalReview(canvasElement).restore();
-    const start = await canvas.findByRole("button", {
-      name: "Start",
-    });
-    expect((await inspect(canvasElement)).sessions).toBe(0);
-    await userEvent.click(start);
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toHaveTextContent("Lapis Terminal"),
-    );
-  },
-};
-export const InputResizeAndScroll: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = await open(canvasElement);
-    const input = canvas.getByRole("textbox", { name: "Terminal input" });
-    await userEvent.click(input);
-    await userEvent.keyboard("echo{Enter}");
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toHaveTextContent("echo"),
-    );
-    const surface = canvasElement.querySelector(".lt-viewport")!;
-    surface.dispatchEvent(
-      new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 160 }),
-    );
-    await terminalReview(canvasElement).resize();
-    await waitFor(async () => {
-      expect((await inspect(canvasElement)).scrolls).not.toContain("[]");
-    });
-    expect((await inspect(canvasElement)).dimensions).not.toContain("[]");
-    await waitFor(() => {
-      const shell = canvasElement.querySelector<HTMLElement>(".notes-session")!;
-      expect(
-        Math.abs(
-          shell.getBoundingClientRect().height -
-            canvasElement.ownerDocument.defaultView!.innerHeight,
-        ),
-      ).toBeLessThan(2);
-    });
-    await terminalReview(canvasElement).disable();
     await waitFor(async () =>
       expect((await inspect(canvasElement)).sessions).toBe(0),
     );
   },
 };
-export const ImePasteCopy: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = await open(canvasElement);
-    const input = canvas.getByRole("textbox", {
-      name: "Terminal input",
-    }) as HTMLTextAreaElement;
-    input.focus();
-    input.dispatchEvent(
-      new CompositionEvent("compositionstart", { bubbles: true }),
-    );
-    input.value = "日本語";
-    input.dispatchEvent(
-      new InputEvent("input", { bubbles: true, isComposing: true }),
-    );
-    expect((await inspect(canvasElement)).inputs).toContain("[]");
-    input.dispatchEvent(
-      new CompositionEvent("compositionend", { bubbles: true, data: "日本語" }),
-    );
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toHaveTextContent("日本語"),
-    );
-    const clipboard = new DataTransfer();
-    clipboard.setData("text/plain", "paste payload");
-    input.dispatchEvent(
-      new ClipboardEvent("paste", {
-        bubbles: true,
-        cancelable: true,
-        clipboardData: clipboard,
-      }),
-    );
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toHaveTextContent("paste payload"),
-    );
-    const row = canvasElement.querySelector('[data-terminal-row="0"]')!;
-    const range = document.createRange();
-    range.setStart(row.firstChild!, 0);
-    range.setEnd(row.firstChild!, 5);
-    const selection = window.getSelection()!;
-    selection.removeAllRanges();
-    selection.addRange(range);
-    const copied = new DataTransfer();
-    document.dispatchEvent(
-      new ClipboardEvent("copy", {
-        bubbles: true,
-        cancelable: true,
-        clipboardData: copied,
-      }),
-    );
-    expect(copied.getData("text/plain")).toBe("Lapis");
-    selection.removeAllRanges();
-  },
-};
-export const Unavailable: Story = {
-  args: { scenario: "unavailable" },
+
+export const RestoredStart: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await ready(canvasElement);
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Open Terminal" }),
+    await terminalReview(canvasElement).restore();
+    const start = await canvas.findByTestId(
+      "terminal-start",
+      {},
+      { timeout: 15_000 },
     );
-    await within(
-      canvasElement.querySelector<HTMLElement>(".terminal-panel")!,
-    ).findByText("Terminal service unavailable");
-    expect(canvas.getByRole("button", { name: "Start" })).toBeEnabled();
+    expect((await inspect(canvasElement)).sessions).toBe(0);
+    await userEvent.click(within(start).getByRole("button", { name: "Start" }));
+    await shows(canvas, "Lapis Terminal");
+    expect((await inspect(canvasElement)).sessions).toBe(1);
   },
 };
-export const RecoverableError: Story = {
-  args: { scenario: "error" },
-  play: async ({ canvasElement }) => {
-    const canvas = await open(canvasElement);
-    await userEvent.click(
-      canvas.getByRole("textbox", { name: "Terminal input" }),
-    );
-    await userEvent.keyboard("x");
-    await canvas.findByText("Terminal temporarily unavailable");
-    await userEvent.keyboard("y");
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toHaveTextContent("y"),
-    );
-  },
-};
+
 export const Exited: Story = {
   play: async ({ canvasElement }) => {
-    const canvas = await open(canvasElement);
-    await terminalReview(canvasElement).exit();
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal input" }),
-      ).toBeDisabled(),
-    );
-    await canvas.findByText(/Shell exited/);
-  },
-};
-export const HighOutput: Story = {
-  args: { scenario: "high-output" },
-  play: async ({ canvasElement }) => {
-    const canvas = await ready(canvasElement);
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Open Terminal" }),
-    );
-    await waitFor(async () =>
-      expect(
-        canvas.getByRole("textbox", { name: "Terminal output" }),
-      ).toHaveTextContent("build step"),
-    );
-  },
-};
-export const Disabled: Story = {
-  args: { scenario: "disabled" },
-  play: async ({ canvasElement }) => {
-    const canvas = await ready(canvasElement);
-    expect(canvas.queryByRole("button", { name: "Open Terminal" })).toBeNull();
-  },
-};
-export const SafeMode: Story = {
-  ...Disabled,
-  args: { scenario: "safe-mode" },
-};
-
-export const InstalledCopyPrecedence: Story = {
-  args: { scenario: "installed-copy" },
-  play: async ({ canvasElement }) => {
-    const canvas = await open(canvasElement);
-    expect(
-      canvas.getAllByRole("button", { name: "Open Terminal" }),
-    ).toHaveLength(1);
-    expect((await inspect(canvasElement)).sessions).toBe(1);
-    expect((await inspect(canvasElement)).preferences).toContain(
-      '"shell":"/bin/sh"',
-    );
-    expect((await inspect(canvasElement)).preferences).toContain(
-      '"cwd":"notes"',
-    );
-  },
-};
-export const InstalledDisabled: Story = {
-  ...Disabled,
-  args: { scenario: "installed-disabled" },
-};
-
-export const ColoredOutput: Story = {
-  args: { scenario: "colored" },
-  play: async ({ canvasElement }) => {
     await open(canvasElement);
-    await colorChecks(canvasElement);
+    const review = terminalReview(canvasElement);
+    review.fixture.exit(0);
+    // The shared plugin closes a tab whose shell exited.
+    await waitFor(
+      () =>
+        expect(
+          review.fixture.app?.workspace.getLeavesOfType("terminal"),
+        ).toEqual([]),
+      { timeout: 15_000 },
+    );
   },
 };
 
@@ -299,40 +132,85 @@ export const SettingsSource: Story = {
     await userEvent.tab();
     await userEvent.keyboard("{Escape}");
     await waitFor(async () => {
-      expect((await inspect(canvasElement)).preferences).toContain(
-        '"shell":"/bin/zsh"',
-      );
-      expect((await inspect(canvasElement)).configuration).toContain(
-        '"pluginData"',
-      );
+      const { preferences, data } = await inspect(canvasElement);
+      expect(preferences).toContain('"shell":"/bin/zsh"');
+      expect(data).toContain('"shell":"/bin/zsh"');
     });
-    expect((await inspect(canvasElement)).configuration).toContain(
-      '"retainedExtra":true',
+  },
+};
+
+export const Unavailable: Story = {
+  args: { scenario: "unavailable" },
+  play: async ({ canvasElement }) => {
+    const canvas = await ready(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Open Terminal" }),
     );
-    expect((await inspect(canvasElement)).configuration).not.toContain(
-      '"terminal.shell":',
+    await canvas.findByText(/Terminal service unavailable/, undefined, {
+      timeout: 15_000,
+    });
+    expect((await inspect(canvasElement)).sessions).toBe(0);
+  },
+};
+
+export const HighOutput: Story = {
+  args: { scenario: "high-output" },
+  play: async ({ canvasElement }) => {
+    const canvas = await ready(canvasElement);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Open Terminal" }),
     );
-    expect((await inspect(canvasElement)).configuration).not.toContain(
-      '"terminal.cwd":',
+    await shows(canvas, "build step 180");
+  },
+};
+
+export const Disabled: Story = {
+  args: { scenario: "disabled" },
+  play: async ({ canvasElement }) => {
+    const canvas = await ready(canvasElement).catch(() =>
+      within(canvasElement),
     );
+    expect(canvas.queryByRole("button", { name: "Open Terminal" })).toBeNull();
+  },
+};
+export const SafeMode: Story = {
+  ...Disabled,
+  args: { scenario: "safe-mode" },
+};
+export const InstalledDisabled: Story = {
+  ...Disabled,
+  args: { scenario: "installed-disabled" },
+};
+
+export const InstalledCopyPrecedence: Story = {
+  args: { scenario: "installed-copy" },
+  play: async ({ canvasElement }) => {
+    const canvas = await open(canvasElement);
+    expect(
+      canvas.getAllByRole("button", { name: "Open Terminal" }),
+    ).toHaveLength(1);
+    const { sessions, preferences, data } = await inspect(canvasElement);
+    expect(sessions).toBe(1);
+    expect(preferences).toContain('"shell":"/bin/sh"');
+    expect(preferences).toContain('"cwd":"notes"');
+    // The retired Rex plugin's settings now belong to Terminal.
+    expect(preferences).toContain('"rexPlacement":"bottom"');
+    expect(data).toContain('"retainedExtra":true');
   },
 };
 
 export const MultipleTerminals: Story = {
   play: async ({ canvasElement }) => {
-    const canvas = await open(canvasElement);
+    await open(canvasElement);
     await terminalReview(canvasElement).fixture.app?.commands.executeCommand(
       "terminal:new",
     );
-    await waitFor(async () => {
-      expect((await inspect(canvasElement)).sessions).toBe(2);
-    });
+    await waitFor(async () =>
+      expect((await inspect(canvasElement)).sessions).toBe(2),
+    );
     await terminalReview(canvasElement).close();
-    await waitFor(async () => {
-      expect((await inspect(canvasElement)).sessions).toBe(1);
-    });
-    expect(
-      canvas.getByRole("textbox", { name: "Terminal input" }),
-    ).toBeEnabled();
+    await waitFor(async () =>
+      expect((await inspect(canvasElement)).sessions).toBe(1),
+    );
   },
 };

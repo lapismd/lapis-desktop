@@ -53,7 +53,6 @@
     pluginHost,
     pluginDistributionOptions,
     createTerminal,
-    createRex,
     createAi,
     nativeChat,
     createRepository,
@@ -70,7 +69,6 @@
     pluginHost?: DesktopPluginHost;
     pluginDistributionOptions?: AppPluginDistributionOptions;
     createTerminal?: TerminalFactory;
-    createRex?: import("../../lib/terminal/rex-binding.ts").RexFactory;
     createAi?: AiFactory;
     nativeChat?: (app: App) => NativeChatHost;
     createRepository?: RepositoryFactory;
@@ -103,7 +101,6 @@
       createAi,
       createRepository,
       nativeChat,
-      createRex,
     ),
   );
   provideApplicationState(app);
