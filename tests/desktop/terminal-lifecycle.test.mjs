@@ -39,7 +39,7 @@ async function native(session, command, args) {
           value: await globalThis.__TAURI__.core.invoke(command, args),
         };
       } catch (error) {
-        return { error: String(error) };
+        return { rejection: String(error) };
       }
     },
     command,
@@ -135,24 +135,18 @@ async function ptySize(session, vault) {
   return fileContent(session, path);
 }
 async function closeTab(session, title = "Terminal 1") {
-  await session.browser.execute((title) => {
-    const tab = Array.from(
-      document.querySelectorAll('button[role="tab"]'),
-    ).find((node) => node.textContent.trim() === title);
-    const rect = tab.getBoundingClientRect();
-    tab.dispatchEvent(
-      new MouseEvent("contextmenu", {
-        bubbles: true,
-        cancelable: true,
-        button: 2,
-        clientX: rect.left + 15,
-        clientY: rect.top + 10,
-      }),
-    );
-  }, title);
-  const close = session.browser.$('[role="menuitem"]=Close');
-  await close.waitForDisplayed();
-  await close.click();
+  const tabs = session.browser.$(
+    '[role="tablist"][aria-label="Terminal windows"]',
+  );
+  const tab = tabs.$("button=" + title);
+  await tab.click();
+  const selected = '[role="tab"][aria-selected="true"] ~ button';
+  await tabs.$(selected + '[aria-label="Close tab"]').click();
+  const confirm = tabs.$(
+    selected + '[aria-label="Click again to close this tab"]',
+  );
+  await confirm.waitForDisplayed();
+  await confirm.click();
 }
 async function toggle(session) {
   await session.browser.$('button[aria-label="Open settings"]').click();
@@ -163,7 +157,7 @@ async function toggle(session) {
   await control.waitForDisplayed();
   return control;
 }
-const refused = (result) => typeof result.error === "string";
+const refused = (result) => typeof result.rejection === "string";
 const notAdmitted = /Terminal is disabled or no vault is admitted/u;
 
 test(
@@ -250,7 +244,10 @@ test("explicit terminal disable and vault return release only admitted shells; u
   const folder = await native(session, "desktop_terminal_command", {
     command: { kind: "create", cwd: "/tmp", cols: 80, rows: 24 },
   });
-  assert.match(folder.error ?? "", /start folders come from vault settings/u);
+  assert.match(
+    folder.rejection ?? "",
+    /start folders come from vault settings/u,
+  );
   const control = await toggle(session);
   await control.click();
   await session.browser.waitUntil(
@@ -260,7 +257,7 @@ test("explicit terminal disable and vault return release only admitted shells; u
   const disabled = await native(session, "desktop_terminal_command", {
     command: { kind: "close_all" },
   });
-  assert.match(disabled.error ?? "", notAdmitted);
+  assert.match(disabled.rejection ?? "", notAdmitted);
   await control.click();
   await session.browser.keys("Escape");
   await session.browser.$('[aria-label="Open Terminal"]').click();

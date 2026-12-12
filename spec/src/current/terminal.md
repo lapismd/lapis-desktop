@@ -34,7 +34,9 @@ is retried without detaching Rex twice.
 The shared workspace keeps its shell tabs inside the current Lapis view by
 default. Selecting a shell updates the Lapis tab title. Its palette previews a
 recorded shortcut and waits for confirmation before saving. Font preferences
-apply to the terminal renderer.
+apply to the terminal renderer. Closing a shell tab stops its own process. With
+close confirmation enabled, a second click on the same tab control confirms the
+close. Other shells in the view stay active.
 
 ## App-core terminal path
 
