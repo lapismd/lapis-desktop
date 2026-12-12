@@ -47,6 +47,7 @@
   - [Released Terminal workspace](../history/E-TERMINAL-007.md)
   - [Desktop native Rex transfer provider](../history/E-TERMINAL-008.md)
   - [Native Terminal tab closure](../history/E-TERMINAL-009.md)
+  - [Terminal 0.10.1 registry adoption](../history/E-TERMINAL-010.md)
   - [Shared Terminal release intent](../history/E-TERMINAL-004.md)
   - [Desktop Terminal on the shared plugin](../history/E-TERMINAL-003.md)
   - [Governance ranges follow the OAuth api bump](../history/E-OAUTH-002.md)
