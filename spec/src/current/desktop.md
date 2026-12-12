@@ -343,4 +343,4 @@ Shared remotes keep main-window/vault admission and OS custody (LD-DESK-003).
 E-REPO-059 separates transport, catalog and distribution gates.
 
 [Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md);
-[OAuth](plugin-oauth.md); [shared Terminal](terminal.md) and [Rex](rex.md).
+[OAuth](plugin-oauth.md); [Terminal](terminal.md) and [Rex](rex.md).
