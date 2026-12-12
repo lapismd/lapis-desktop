@@ -38,8 +38,8 @@ export function rexAdmission(
     /** Reload keeps this window's held sessions; close detaches them. */
     async release(mode: "close" | "reload"): Promise<void> {
       if (admitted === null) return;
-      admitted = null;
       await call("desktop_rex_release", { reload: mode === "reload" });
+      admitted = null;
     },
   };
 }

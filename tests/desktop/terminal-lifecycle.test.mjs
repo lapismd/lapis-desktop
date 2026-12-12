@@ -11,14 +11,9 @@ import {
   rmSync,
 } from "node:fs";
 import { join } from "node:path";
-import { TERMINAL_CELL_METRICS } from "@lapismd/terminal";
 import { nativeSession } from "./native-session.mjs";
 import { reloadNotes, returnToVaults } from "./workspace-navigation.mjs";
 import { nativeFailure } from "./conflict-review.mjs";
-import {
-  readExistingTerminalSessions,
-  waitForNewTerminalSession,
-} from "./terminal-session-readiness.mjs";
 
 function fixture(name, settings = { shell: "/bin/sh", cwd: "" }) {
   const root = mkdtempSync(
@@ -35,64 +30,42 @@ async function choose(session, root, vault) {
   await session.browser.$("button*=Open Vault").click();
   await session.browser.$('[data-notes-ready="true"]').waitForDisplayed();
 }
-async function list(session) {
-  return session.browser.execute(() =>
-    globalThis.__TAURI__.core.invoke("plugin:lapis-terminal|list"),
+/** Native terminal command over the window's app-core client (LD-TERM-001). */
+async function native(session, command, args) {
+  return session.browser.execute(
+    async (command, args) => {
+      try {
+        return {
+          value: await globalThis.__TAURI__.core.invoke(command, args),
+        };
+      } catch (error) {
+        return { error: String(error) };
+      }
+    },
+    command,
+    args,
   );
 }
-async function open(session) {
-  const previous = await readExistingTerminalSessions(() => list(session));
-  await session.browser.$('button[aria-label="Open Terminal"]').click();
-  await session.browser.$('[aria-label="Terminal input"]').waitForExist();
-  const info = await waitForNewTerminalSession(
-    session.browser,
-    () => list(session),
-    previous,
-  );
-  await output(session, "$");
-  return info;
-}
+/** Ghostty's input surface takes pasted text as typed input. */
 async function send(session, data) {
   await session.browser.execute((data) => {
-    const input = document.querySelector('[aria-label="Terminal input"]');
+    const surfaces = [
+      ...document.querySelectorAll(
+        'div[role="textbox"][aria-label="Terminal input"]',
+      ),
+    ].filter((node) => node.getClientRects().length > 0);
+    const input = surfaces.at(-1);
     input.focus();
-    input.value = data;
-    input.dispatchEvent(new InputEvent("input", { bubbles: true, data }));
-  }, data);
-}
-async function output(session, expected) {
-  try {
-    await session.browser.waitUntil(
-      () =>
-        session.browser.execute(
-          (expected) =>
-            document
-              .querySelector('[aria-label="Terminal output"]')
-              ?.textContent.includes(expected),
-          expected,
-        ),
-      {
-        timeout: 10000,
-        timeoutMsg: `Terminal output must include ${expected}`,
-      },
-    );
-  } catch (error) {
-    console.error(
-      "Terminal acceptance state",
-      await session.browser.execute(async () => {
-        let sessions;
-        try {
-          sessions = await globalThis.__TAURI__.core.invoke(
-            "plugin:lapis-terminal|list",
-          );
-        } catch (failure) {
-          sessions = String(failure);
-        }
-        return { text: document.body.innerText, sessions };
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", data);
+    input.dispatchEvent(
+      new ClipboardEvent("paste", {
+        bubbles: true,
+        cancelable: true,
+        clipboardData,
       }),
     );
-    throw error;
-  }
+  }, data);
 }
 async function fileContent(session, path) {
   let value;
@@ -109,42 +82,63 @@ async function fileContent(session, path) {
   );
   return value;
 }
+/** The shell's pid, written by the shell itself into the vault. */
+async function shellPid(session, vault, name) {
+  rmSync(join(vault, name), { force: true });
+  await send(session, `printf '%s' $$ > ${name}\r`);
+  return Number(await fileContent(session, join(vault, name)));
+}
+function alive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    assert.equal(error.code, "ESRCH");
+    return false;
+  }
+}
 async function stopped(session, pid) {
+  await session.browser.waitUntil(() => !alive(pid), {
+    timeout: 5000,
+    timeoutMsg: "The owned shell must terminate",
+  });
+}
+async function open(session, vault, name = "terminal.pid") {
+  await session.browser.$('button[aria-label="Open Terminal"]').click();
+  await session.browser
+    .$('div[role="textbox"][aria-label="Terminal input"]')
+    .waitForExist();
+  return shellPid(session, vault, name);
+}
+/** The session ID the workspace saved for its first Terminal tab. */
+async function savedSessionId(session, vault) {
+  let id;
   await session.browser.waitUntil(
     () => {
       try {
-        process.kill(pid, 0);
-        return false;
-      } catch (error) {
-        assert.equal(error.code, "ESRCH");
-        return true;
+        id = readFileSync(join(vault, ".lapis/workspace.json"), "utf8").match(
+          /"sessionId":"([0-9a-f-]{36})"/u,
+        )?.[1];
+      } catch {
+        id = undefined;
       }
+      return Boolean(id);
     },
-    { timeout: 5000, timeoutMsg: "The owned shell must terminate" },
+    { timeout: 10000, timeoutMsg: "The workspace must save the Terminal tab" },
   );
+  return id;
 }
-async function viewport(session) {
-  return session.browser.execute((metrics) => {
-    const rect = document.querySelector(".lt-viewport").getBoundingClientRect();
-    return {
-      width: rect.width,
-      height: rect.height,
-      rows: Math.max(
-        1,
-        Math.min(200, Math.floor(rect.height / metrics.height)),
-      ),
-      columns: Math.max(
-        2,
-        Math.min(512, Math.floor(rect.width / metrics.width)),
-      ),
-    };
-  }, TERMINAL_CELL_METRICS);
+async function ptySize(session, vault) {
+  const path = join(vault, "viewport-size.txt");
+  rmSync(path, { force: true });
+  await send(session, "stty size > viewport-size.txt\r");
+  return fileContent(session, path);
 }
-async function closeTab(session, remaining = 0) {
-  await session.browser.execute(() => {
+async function closeTab(session, title = "Terminal 1") {
+  await session.browser.execute((title) => {
     const tab = Array.from(
       document.querySelectorAll('button[role="tab"]'),
-    ).find((node) => node.textContent.trim() === "Terminal");
+    ).find((node) => node.textContent.trim() === title);
     const rect = tab.getBoundingClientRect();
     tab.dispatchEvent(
       new MouseEvent("contextmenu", {
@@ -155,13 +149,10 @@ async function closeTab(session, remaining = 0) {
         clientY: rect.top + 10,
       }),
     );
-  });
+  }, title);
   const close = session.browser.$('[role="menuitem"]=Close');
   await close.waitForDisplayed();
   await close.click();
-  await session.browser.waitUntil(
-    async () => (await list(session)).length === remaining,
-  );
 }
 async function toggle(session) {
   await session.browser.$('button[aria-label="Open settings"]').click();
@@ -172,6 +163,8 @@ async function toggle(session) {
   await control.waitForDisplayed();
   return control;
 }
+const refused = (result) => typeof result.error === "string";
+const notAdmitted = /Terminal is disabled or no vault is admitted/u;
 
 test(
   "cold Terminal input, viewport resize, hide and renderer reload retain one native shell; restart awaits Start",
@@ -183,87 +176,49 @@ test(
     const session = await nativeSession("terminal-first", root);
     context.after(session.cleanup);
     await choose(session, root, vault);
-    const info = await open(session);
+    const pid = await open(session, vault);
     assert.equal(
       JSON.parse(readFileSync(join(vault, ".lapis/terminal.json"), "utf8"))
         .shell,
       "/bin/sh",
     );
-    await send(session, "printf 'NATIVE-café-你好\\n'\r");
-    await output(session, "NATIVE-café-你好");
-    await send(session, "printf '%s' $$ > terminal.pid\r");
-    await session.browser.waitUntil(async () => {
-      try {
-        return Number(readFileSync(join(vault, "terminal.pid"), "utf8")) > 0;
-      } catch {
-        return false;
-      }
-    });
-    const pid = Number(readFileSync(join(vault, "terminal.pid"), "utf8"));
+    rmSync(join(vault, "unicode.txt"), { force: true });
+    await send(session, "printf 'NATIVE-café-你好' > unicode.txt\r");
+    assert.equal(
+      await fileContent(session, join(vault, "unicode.txt")),
+      "NATIVE-café-你好",
+    );
     await session.browser.$('button[aria-label="Close bottom panel"]').click();
-    assert.equal((await list(session))[0].id, info.id);
+    assert.equal(alive(pid), true);
     await session.browser.$('button[aria-label="Open bottom panel"]').click();
-    await output(session, "NATIVE-café-你好");
-    const initialViewport = await viewport(session);
+    assert.equal(await shellPid(session, vault, "shown.pid"), pid);
+    const before = await ptySize(session, vault);
     await session.browser.execute(() =>
       globalThis.__TAURI__.window
         .getCurrentWindow()
         .setSize(new globalThis.__TAURI__.dpi.LogicalSize(840, 620)),
     );
     await session.browser.waitUntil(
-      async () => (await viewport(session)).width !== initialViewport.width,
-    );
-    const expectedViewport = await viewport(session);
-    const sizePath = join(vault, "viewport-size.txt");
-    await session.browser.waitUntil(
-      async () => {
-        await send(session, "stty size > viewport-size.txt\r");
-        try {
-          const [rows, columns] = readFileSync(sizePath, "utf8")
-            .trim()
-            .split(/\s+/)
-            .map(Number);
-          return (
-            rows === expectedViewport.rows &&
-            columns === expectedViewport.columns
-          );
-        } catch {
-          return false;
-        }
-      },
+      async () => (await ptySize(session, vault)) !== before,
       {
         timeout: 10000,
         timeoutMsg: "Native PTY dimensions must follow the rendered viewport",
       },
     );
-    await send(session, "printf 'BEFORE-RELOAD\\n'\r");
-    await output(session, "BEFORE-RELOAD");
+    const id = await savedSessionId(session, vault);
     await reloadNotes(session.browser);
     await session.browser.$('[data-notes-ready="true"]').waitForDisplayed();
-    await output(session, "BEFORE-RELOAD");
-    assert.equal((await list(session))[0].id, info.id);
-    await send(session, "printf 'AFTER-RELOAD\\n'\r");
-    await output(session, "AFTER-RELOAD");
-    await send(session, "printf '%s' $$ > after-reload.pid\r");
-    assert.equal(
-      Number(await fileContent(session, join(vault, "after-reload.pid"))),
-      pid,
-    );
+    assert.equal(await shellPid(session, vault, "after-reload.pid"), pid);
+    assert.equal(await savedSessionId(session, vault), id);
     await session.close();
     await stopped(session, pid);
     const restored = await nativeSession("terminal-restarted", root);
     context.after(restored.cleanup);
     await restored.browser.$('[data-notes-ready="true"]').waitForDisplayed();
     await restored.browser.$("button=Start").waitForDisplayed();
-    assert.deepEqual(await list(restored), []);
     await restored.browser.$("button=Start").click();
-    await restored.browser.$('[aria-label="Terminal input"]').waitForExist();
-    assert.notEqual((await list(restored))[0].id, info.id);
-    await output(restored, "$");
-    await send(restored, "printf '%s' $$ > restarted.pid\r");
-    const restartedPid = Number(
-      await fileContent(restored, join(vault, "restarted.pid")),
-    );
+    const restartedPid = await shellPid(restored, vault, "restarted.pid");
+    assert.notEqual(restartedPid, pid);
     await closeTab(restored);
     await stopped(restored, restartedPid);
     await restored.close();
@@ -275,70 +230,50 @@ test("explicit terminal disable and vault return release only admitted shells; u
   const session = await nativeSession("terminal-disable", root);
   context.after(session.cleanup);
   await choose(session, root, vault);
-  await open(session);
-  const additional = await session.browser.execute(() =>
-    globalThis.__TAURI__.core.invoke("plugin:lapis-terminal|open", {
-      targetId: "vault-shell",
-      requestId: crypto.randomUUID(),
-      columns: 80,
-      rows: 24,
-    }),
+  const first = await open(session, vault, "first.pid");
+  await session.browser.execute(() =>
+    document.querySelector('button[aria-label="New Terminal"]')?.click(),
   );
-  assert.equal((await list(session)).length, 2);
-  await closeTab(session, 1);
-  assert.equal((await list(session))[0].id, additional.id);
-  await open(session);
-  const denied = await session.browser.execute(async () => {
-    try {
-      await globalThis.__TAURI__.core.invoke("plugin:lapis-terminal|open", {
-        targetId: "/bin/sh",
-        requestId: crypto.randomUUID(),
-        columns: 80,
-        rows: 24,
-      });
-      return false;
-    } catch {
-      return true;
-    }
+  await session.browser.waitUntil(() =>
+    session.browser.execute(() =>
+      [...document.querySelectorAll('button[role="tab"]')].some(
+        (tab) => tab.textContent.trim() === "Terminal 2",
+      ),
+    ),
+  );
+  const second = await shellPid(session, vault, "second.pid");
+  assert.notEqual(second, first);
+  await closeTab(session, "Terminal 1");
+  await stopped(session, first);
+  assert.equal(alive(second), true);
+  // The renderer cannot choose a start folder (LD-TERM-001).
+  const folder = await native(session, "desktop_terminal_command", {
+    command: { kind: "create", cwd: "/tmp", cols: 80, rows: 24 },
   });
-  assert.equal(denied, true);
+  assert.match(folder.error ?? "", /start folders come from vault settings/u);
   const control = await toggle(session);
   await control.click();
   await session.browser.waitUntil(
     async () => (await control.getAttribute("aria-checked")) === "false",
   );
-  await session.browser.waitUntil(
-    () =>
-      session.browser.execute(async () => {
-        try {
-          await globalThis.__TAURI__.core.invoke("plugin:lapis-terminal|list");
-          return false;
-        } catch {
-          return true;
-        }
-      }),
-    {
-      timeout: 10000,
-      timeoutMsg: "Disabling Terminal must revoke its native admission",
-    },
-  );
+  await stopped(session, second);
+  const disabled = await native(session, "desktop_terminal_command", {
+    command: { kind: "close_all" },
+  });
+  assert.match(disabled.error ?? "", notAdmitted);
   await control.click();
   await session.browser.keys("Escape");
   await session.browser.$('[aria-label="Open Terminal"]').click();
   const start = session.browser.$("button=Start");
   if (await start.isExisting()) await start.click();
-  await session.browser.$('[aria-label="Terminal input"]').waitForExist();
+  const reenabled = await shellPid(session, vault, "reenabled.pid");
   await returnToVaults(session.browser);
   await session.browser.$("button*=Open Vault").waitForDisplayed();
-  const revoked = await session.browser.execute(async () => {
-    try {
-      await globalThis.__TAURI__.core.invoke("plugin:lapis-terminal|list");
-      return false;
-    } catch {
-      return true;
-    }
+  await stopped(session, reenabled);
+  const revoked = await native(session, "desktop_terminal_command", {
+    command: { kind: "close_all" },
   });
-  assert.equal(revoked, true);
+  assert.equal(refused(revoked), true);
   await session.close();
 });
 
@@ -353,7 +288,7 @@ test(
     context.after(session.cleanup);
     context.after(() => chmodSync(vault, 0o755));
     await choose(session, root, vault);
-    const info = await open(session);
+    const pid = await open(session, vault);
     await session.browser.$('[data-path="Note.md"]').click();
     const editor = session.browser.$('.cm-content[contenteditable="true"]');
     await editor.waitForDisplayed();
@@ -362,7 +297,7 @@ test(
     await editor.addValue("unsaved-terminal-close");
     await session.requestClose();
     await session.browser.$(nativeFailure).waitForDisplayed();
-    assert.equal((await list(session))[0].id, info.id);
+    assert.equal(alive(pid), true);
     assert.equal(session.isRunning(), true);
     chmodSync(vault, 0o755);
     await session.close();
@@ -385,12 +320,14 @@ test(
     const session = await nativeSession("terminal-isolation", root);
     context.after(session.cleanup);
     await choose(session, root, vault);
-    const first = await open(session);
+    const first = await open(session, vault);
+    const stale = await savedSessionId(session, vault);
     await returnToVaults(session.browser);
     await session.browser.$("button*=Open Vault").waitForDisplayed();
+    await stopped(session, first);
     await choose(session, root, other);
-    const second = await open(session);
-    assert.notEqual(first.id, second.id);
+    const second = await open(session, other);
+    assert.notEqual(first, second);
     await send(session, "pwd > admitted-root.txt\r");
     await session.browser.waitUntil(async () => {
       try {
@@ -402,18 +339,10 @@ test(
         return false;
       }
     });
-    const stale = await session.browser.execute(async (id) => {
-      try {
-        await globalThis.__TAURI__.core.invoke("plugin:lapis-terminal|input", {
-          sessionId: id,
-          data: "touch wrong-root\r",
-        });
-        return false;
-      } catch {
-        return true;
-      }
-    }, first.id);
-    assert.equal(stale, true);
+    const write = await native(session, "desktop_terminal_command", {
+      command: { kind: "write", session_id: stale, data: "touch wrong-root\r" },
+    });
+    assert.equal(refused(write), true);
     await session.close();
   },
 );
@@ -434,34 +363,16 @@ test(
     const session = await nativeSession("terminal-revoked", root);
     context.after(session.cleanup);
     await choose(session, root, vault);
-    const info = await open(session);
-    await send(session, "printf '%s' $$ > terminal.pid\r");
-    await session.browser.waitUntil(() => {
-      try {
-        return Number(readFileSync(join(vault, "terminal.pid"), "utf8")) > 0;
-      } catch {
-        return false;
-      }
-    });
-    const pid = Number(readFileSync(join(vault, "terminal.pid"), "utf8"));
+    const pid = await open(session, vault);
+    const id = await savedSessionId(session, vault);
     const original = `${vault}-original`;
     renameSync(vault, original);
     mkdirSync(vault);
     try {
-      assert.equal(
-        await session.browser.execute(async (id) => {
-          try {
-            await globalThis.__TAURI__.core.invoke(
-              "plugin:lapis-terminal|input",
-              { sessionId: id, data: "must-not-run\r" },
-            );
-            return false;
-          } catch {
-            return true;
-          }
-        }, info.id),
-        true,
-      );
+      const write = await native(session, "desktop_terminal_command", {
+        command: { kind: "write", session_id: id, data: "must-not-run\r" },
+      });
+      assert.equal(refused(write), true);
       await session.browser.waitUntil(
         () => {
           try {

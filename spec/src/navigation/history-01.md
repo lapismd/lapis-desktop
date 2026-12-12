@@ -42,6 +42,7 @@
   - [Desktop plugin OAuth adapter](../history/E-OAUTH-001.md)
   - [Desktop Rex sessions](../history/E-REX-001.md)
   - [Desktop terminal over app-core](../history/E-TERMINAL-002.md)
+  - [Desktop Terminal on the shared plugin](../history/E-TERMINAL-003.md)
   - [Governance ranges follow the OAuth api bump](../history/E-OAUTH-002.md)
   - [Design Core follows the Notes cohort](../history/E-OAUTH-003.md)
   - [Background jobs stories follow the Notes workspace](../history/E-OAUTH-004.md)

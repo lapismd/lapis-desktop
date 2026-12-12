@@ -1,112 +1,64 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-// Command and settings integration adapted from lapis-plugin-terminal.
-import { Plugin, type App, type WorkspaceLeaf } from "@lapis-notes/api";
-import { TerminalView } from "./terminal-view.ts";
-import { registerTerminalSettings } from "./register-terminal-settings.ts";
-import {
-  createTerminalSettingsStore,
-  type TerminalPluginSettings,
-} from "../../lib/terminal/terminal-settings.ts";
+import type { App, PluginManifest } from "@lapis-notes/api";
+import { TerminalPlugin } from "@lapis-notes/lapis-plugin-terminal";
 import {
   createOwnedTerminal,
+  releaseOwnedTerminal,
   reportTerminalError,
 } from "../../lib/terminal/terminal-binding.ts";
-import type { TerminalSessions } from "../../lib/terminal/terminal-sessions.ts";
+import { migrateTerminalData } from "../../lib/terminal/terminal-data.ts";
+import type { TerminalHost } from "../../lib/terminal/terminal-host.ts";
+import type { TerminalSessionClient } from "@lapis-notes/lapis-plugin-terminal";
 
-export class TerminalPlugin extends Plugin {
-  sessions!: TerminalSessions;
-  #settings = createTerminalSettingsStore();
-  #data: Record<string, unknown> = {};
-  constructor(app: App) {
-    super(app, {
-      id: "terminal",
-      name: "Terminal",
-      version: "0.1.0",
-      minAppVersion: "0.0.1",
-      author: "Lapis Notes",
-      description: "Interactive shell sessions in the workspace bottom panel.",
-    });
-  }
-  getSettings(): TerminalPluginSettings {
-    return { ...this.#settings.settings };
-  }
-  hydrateSettings(value: unknown): void {
-    this.#data =
-      value && typeof value === "object" && !Array.isArray(value)
-        ? { ...value }
-        : {};
-    this.#settings.hydrate(value);
-  }
-  async updateSettings(patch: Partial<TerminalPluginSettings>): Promise<void> {
-    this.#settings.replace(patch);
-    await this.saveData({ ...this.#data, ...this.#settings.settings });
-  }
-  report(error: unknown): void {
-    reportTerminalError(this.app, error);
-  }
-  async onload(): Promise<void> {
-    this.sessions = createOwnedTerminal(this.app);
-    let data = await this.loadData();
-    // Adopt the former external plugin's data only when no current data exists.
-    if (
-      data == null &&
-      (await this.app.vault.adapter.exists(".lapis/plugins/terminal/data.json"))
-    ) {
-      data = JSON.parse(
-        await this.app.vault.adapter.read(".lapis/plugins/terminal/data.json"),
-      );
-      await this.saveData(data);
-    }
-    this.hydrateSettings(data);
-    registerTerminalSettings(this);
-    this.registerView("terminal", (leaf) => new TerminalView(leaf, this), {
-      kind: "command",
-      command: {
-        id: "open-terminal",
-        name: "Open Terminal",
-        callback: () => {
-          void this.openTerminal().catch((error) => this.report(error));
-        },
+/** Every new shell first drains admitted data operations (LD-TERM-001). */
+function settledCreates(
+  app: App,
+  sessions: TerminalSessionClient,
+): TerminalSessionClient {
+  return Object.create(sessions, {
+    create: {
+      value: async (...args: Parameters<TerminalSessionClient["create"]>) => {
+        await app.fileEditingSessions.settleOperations();
+        return sessions.create(...args);
       },
-    });
-    this.addCommand({
-      id: "new",
-      name: "New Terminal",
-      callback: () => {
-        void this.createTerminal().catch((error) => this.report(error));
-      },
-    });
-    this.addRibbonIcon("square-terminal", "Open Terminal", () => {
-      void this.openTerminal().catch((error) => this.report(error));
-    });
+    },
+  });
+}
+
+/**
+ * The bundled `terminal` plugin (LD-PLUG-001, LD-TERM-001): the shared
+ * package over Desktop's native host, with Rex as its multiplexer.
+ */
+export class DesktopTerminalPlugin extends TerminalPlugin {
+  readonly #host: TerminalHost;
+
+  constructor(app: App, manifest?: PluginManifest) {
+    const host = createOwnedTerminal(app);
+    super(app, manifest, settledCreates(app, host.sessions));
+    this.#host = host;
+  }
+
+  override async onload(): Promise<void> {
+    const migrated = await migrateTerminalData(
+      this.app.vault.adapter,
+      await this.loadData(),
+    );
+    if (migrated) await this.saveData(migrated);
+    await super.onload();
     this.registerEvent(
       this.app.workspaceTrust.on("changed", ({ trusted }) => {
-        if (!trusted)
-          void this.sessions
-            .dispose("close")
-            .catch((error) => this.report(error));
+        if (!trusted) this.#release();
       }),
     );
   }
-  async openTerminal(): Promise<WorkspaceLeaf> {
-    const existing = this.app.workspace.getLeavesOfType("terminal")[0];
-    if (existing) {
-      await this.app.workspace.revealLeaf(existing);
-      this.app.workspace.setBottomPanelOpen(true);
-      return existing;
-    }
-    return this.createTerminal();
+
+  override async onunload(): Promise<void> {
+    await super.onunload();
+    await releaseOwnedTerminal(this.app, this.#host);
   }
-  async createTerminal(): Promise<WorkspaceLeaf> {
-    await this.app.fileEditingSessions.settleOperations();
-    const leaf = this.app.workspace.getBottomLeaf();
-    await leaf.setViewState({ type: "terminal", state: {} });
-    await this.app.workspace.revealLeaf(leaf);
-    this.app.workspace.setBottomPanelOpen(true);
-    if (leaf.view instanceof TerminalView) await leaf.view.start();
-    return leaf;
-  }
-  async onunload(): Promise<void> {
-    await this.sessions.dispose();
+
+  #release(): void {
+    void releaseOwnedTerminal(this.app, this.#host).catch((error) =>
+      reportTerminalError(this.app, error),
+    );
   }
 }
