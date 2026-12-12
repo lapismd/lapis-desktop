@@ -15,6 +15,11 @@ use std::{
 };
 use uuid::Uuid;
 
+/// Every new shell resolves Desktop's on-disk launch policy (LD-TERM-001).
+fn terminal_runtime(runtime: Runtime) -> Runtime {
+    runtime.with_terminal_launch(|root, _| crate::terminal::policy::launch(root))
+}
+
 pub struct VaultServices {
     pub content: Arc<lapis_app_core::services::content::ContentGrants>,
     runtime: Runtime,
@@ -25,7 +30,7 @@ pub struct VaultServices {
 impl Default for VaultServices {
     fn default() -> Self {
         Self {
-            runtime: Runtime::default(),
+            runtime: terminal_runtime(Runtime::default()),
             profile: None,
             clients: HashMap::new(),
             detached: HashSet::new(),
@@ -105,7 +110,7 @@ impl VaultServices {
             .map_err(io::Error::other)?;
         profile.verify_physical_root()?;
         Ok(Self {
-            runtime: Runtime::with_database(storage),
+            runtime: terminal_runtime(Runtime::with_database(storage)),
             content: Arc::new(lapis_app_core::services::content::ContentGrants::disabled()),
             profile: Some(profile),
             clients: HashMap::new(),

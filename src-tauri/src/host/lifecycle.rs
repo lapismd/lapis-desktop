@@ -54,6 +54,7 @@ pub fn on_event(app: &AppHandle, event: RunEvent) {
             crate::host::ai::imports::window_destroyed(app, &label);
             crate::host::ai::admission::window_destroyed(app, &label);
             crate::host::repository::commands::window_destroyed(app, &label);
+            crate::host::terminal::window_destroyed(app, &label);
             #[cfg(target_os = "macos")]
             crate::host::windows::macos_chrome::release(&label);
         }
@@ -104,6 +105,9 @@ pub fn on_event(app: &AppHandle, event: RunEvent) {
         RunEvent::Exit => {
             // Rex keeps every session; exit only closes this process's mirror.
             app.state::<crate::host::rex::DesktopRexState>().shutdown();
+            // Actual exit stops every window's app-core shells (LD-TERM-002).
+            app.state::<crate::host::terminal::DesktopTerminalPolicy>()
+                .shutdown();
             #[cfg(target_os = "macos")]
             crate::host::windows::macos_chrome::shutdown();
         }

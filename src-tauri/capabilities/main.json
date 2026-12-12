@@ -54,6 +54,8 @@
     "lapis-terminal:session",
     "allow-desktop-terminal-admit",
     "allow-desktop-terminal-release",
+    "allow-desktop-terminal-command",
+    "allow-desktop-terminal-output",
     "allow-desktop-rex-admit",
     "allow-desktop-rex-release",
     "allow-desktop-rex-command",

@@ -268,10 +268,10 @@ lane.
 
 M7 adds exactly seven named main-window service permissions: text clipboard
 read/write, bounded external open, notification delivery and queued URL
-next/acknowledge/enqueue. The fail-closed capability audit lists those grants
-explicitly and still rejects extra generic plugin permissions. Opener automatic
-JavaScript link injection stays disabled; only the bounded host route may open
-an external address. Native menu snapshots and passive receipts are e2e-only.
+next/acknowledge/enqueue. The fail-closed audit lists every main-window grant in
+`scripts/main-capabilities.json` and rejects extra generic plugin permissions.
+Opener link injection stays disabled; only the bounded host route opens external
+addresses. Native menu snapshots and passive receipts are e2e-only.
 
 Portable plugin resources use Tauri’s bundled-origin response hook and the
 existing opaque vault-resource admission. The Rust SHA-256 dependency pins the

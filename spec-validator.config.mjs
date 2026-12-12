@@ -128,6 +128,11 @@ export default defineConfig(
           },
           {
             pattern:
+              "^(?:src-tauri/src/(?:terminal/|host/terminal/)|src-tauri/tests/terminal_.*\\.rs$)",
+            chapters: ["spec/src/current/terminal.md"],
+          },
+          {
+            pattern:
               "^(?:src-tauri/src/(?:rex/|host/rex\\.rs$)|src/lib/(?:native/native-rex|terminal/rex-)|src/components/terminal/rex-plugin\\.ts$|tests/renderer/rex-)",
             chapters: ["spec/src/current/rex.md"],
           },
