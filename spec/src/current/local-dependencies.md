@@ -393,4 +393,5 @@ algorithm or held authority.
 Background services and credentials consume released API `^0.6.22`, Workspace
 `^0.4.12` and Profile `^0.3.3` in one API peer context; only private AI retains
 an explicit archive. Refresh the SDK shape from the reviewed manifest, lock and
-CI inventory without changing its algorithm or held automation authority.
+CI inventory, including the docs bootstrap manifest, without changing its
+algorithm or held automation authority.

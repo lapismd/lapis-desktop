@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@lapismd/spec-validator':
-        specifier: 0.2.1
-        version: 0.2.1
+        specifier: 0.2.2
+        version: 0.2.2
       prettier:
         specifier: 3.3.3
         version: 3.3.3
@@ -45,8 +45,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lapismd/spec-validator@0.2.1':
-    resolution: {integrity: sha512-aHLByppZkay1axSm8KvCwOJz0si8aDyZBXDGWW+d2VQw+66f1KLimw2rEMjYIpLdoSG9+yN5Kd1MKlAJw7xUVw==}
+  '@lapismd/spec-validator@0.2.2':
+    resolution: {integrity: sha512-j0GAMNwIFsVbcgL3rIqQC/dfr1Lhn90gFmJKbVlWreDKeBoT8UyllPk9eq7ELRWDfDBOiGxytY7XlvAPR5PTVg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -154,7 +154,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lapismd/spec-validator@0.2.1':
+  '@lapismd/spec-validator@0.2.2':
     dependencies:
       jiti: 2.7.0
       typescript: 5.9.3

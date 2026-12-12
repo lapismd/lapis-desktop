@@ -79,6 +79,11 @@ unchanged; only the disposable runner graph changes (E-CI-113). Documentation
 validation retains full ancestry and immutable receipt checks. Default developer
 `check`/`test` commands keep their full behavior.
 
+The frozen docs bootstrap MUST match the application’s reviewed validator
+version. Cold-install regression coverage MUST construct an explicit older
+bootstrap fixture so advancing the maintained pin preserves upgrade and
+immutable-input coverage ([E-CI-116](../history/E-CI-116.md)).
+
 Selected hosted Rust tests and Clippy MUST prepare the public plugin skill
 resource before compiling the Desktop crate, including workspace-wide
 selections. Independent Rust package selections retain their existing
