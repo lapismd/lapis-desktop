@@ -18,6 +18,8 @@ fn main() {
         "desktop_sync_observe",
         "desktop_terminal_admit",
         "desktop_terminal_release",
+        "desktop_terminal_command",
+        "desktop_terminal_output",
         "desktop_rex_admit",
         "desktop_rex_release",
         "desktop_rex_command",

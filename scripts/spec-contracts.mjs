@@ -12,6 +12,7 @@ const chapters = [
   "plugins",
   "plugin-oauth",
   "rex",
+  "terminal",
   "skills",
   "ai",
   "ai-queue",

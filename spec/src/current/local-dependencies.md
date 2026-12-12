@@ -16,6 +16,10 @@ override; Terminal owns the peer refresh. Native crates and the Tasks adapter
 move together to Server `8b11f9d80000c021ee4eea5c27b610385aff428e` for the
 shared app-core Rex service.
 
+[E-TERMINAL-002](../history/E-TERMINAL-002.md) then moves both to Server
+`2329b0bf6e50372817e58b6953fbcc2b42e31b1c` for per-create terminal launch policy
+over terminal-host `37c95a1383e8ac3103824a615241b5006679e2cb`.
+
 The Desktop loopback and Tasks adapter pin the same merged Server Core and
 Protocol. [E-SKILL-010](../history/E-SKILL-010.md) records the intake.
 

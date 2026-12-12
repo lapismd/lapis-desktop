@@ -1,4 +1,10 @@
+//! Terminal admission and teardown adapter (LD-TERM-001/002). Each main
+//! window admission owns one app-core `Client`, so scoped teardown releases
+//! only that window's shells.
+pub(crate) mod commands;
+
 use crate::host::state::NativeHost;
+use lapis_app_core::services::Client;
 use lapis_desktop::terminal::policy;
 use std::{
     collections::HashMap,
@@ -19,6 +25,7 @@ struct Admission {
     host: NativeHost,
     suspended: bool,
     identity: (u64, u64),
+    client: Arc<Client>,
 }
 #[derive(Clone, Default)]
 pub struct DesktopTerminalPolicy(Arc<PolicyState>);
@@ -69,11 +76,36 @@ impl DesktopTerminalPolicy {
             }
         } else {
             app.terminal().close_window(window).map_err(|e| e.message)?;
-            entries.remove(window);
+            retire(entries.remove(window));
         }
         Ok(())
     }
+    /// Drop a window's admission and detach its client, stopping its shells.
+    fn retire(&self, window: &str) -> Result<(), String> {
+        let entry = self
+            .0
+            .entries
+            .lock()
+            .map_err(|_| "Terminal admission unavailable")?
+            .remove(window);
+        retire(entry);
+        Ok(())
+    }
+    /// Every admission, on actual exit.
+    pub fn shutdown(&self) {
+        let entries = match self.0.entries.lock() {
+            Ok(mut entries) => std::mem::take(&mut *entries),
+            Err(_) => return,
+        };
+        entries.into_values().for_each(|entry| retire(Some(entry)));
+    }
 }
+fn retire(entry: Option<Admission>) {
+    if let Some(entry) = entry {
+        let _ = entry.client.detach();
+    }
+}
+impl DesktopTerminalPolicy {}
 impl HostPolicy for DesktopTerminalPolicy {
     fn authorize(&self, context: &HostContext) -> Result<(), String> {
         let admission = self.admission(context)?;
@@ -94,11 +126,7 @@ impl HostPolicy for DesktopTerminalPolicy {
             if let Some(host) = self.0.terminal.get().and_then(Weak::upgrade) {
                 host.close_window(&context.window).map_err(|e| e.message)?;
             }
-            self.0
-                .entries
-                .lock()
-                .map_err(|_| "Terminal admission unavailable")?
-                .remove(&context.window);
+            self.retire(&context.window)?;
         }
         admitted
     }
@@ -136,8 +164,8 @@ pub async fn desktop_terminal_admit(
     let app = window.app_handle().clone();
     let _ = policy.0.terminal.set(Arc::downgrade(&app.terminal()));
     tauri::async_runtime::spawn_blocking(move || {
-        let (profile, path, identity) = {
-            let services = host.0.lock().map_err(|_| "Vault owner unavailable")?;
+        let (profile, path, identity, vault_service) = {
+            let mut services = host.0.lock().map_err(|_| "Vault owner unavailable")?;
             let root = services
                 .vaults
                 .get(&session_id)
@@ -147,24 +175,35 @@ pub async fn desktop_terminal_admit(
                 .vaults
                 .descriptor(&session_id)
                 .map_err(|e| e.to_string())?;
-            (
-                descriptor.profile_id.clone(),
-                root.path().to_path_buf(),
-                root.physical_identity().map_err(|e| e.to_string())?,
-            )
+            let (profile, path) = (descriptor.profile_id.clone(), root.path().to_path_buf());
+            let identity = root.physical_identity().map_err(|e| e.to_string())?;
+            let services = &mut *services;
+            let vault = services
+                .core_vaults
+                .service(&services.vaults, &session_id)
+                .map_err(|e| e.to_string())?;
+            (profile, path, identity, vault)
         };
         let mut entries = policy
             .0
             .entries
             .lock()
             .map_err(|_| "Terminal admission unavailable")?;
-        if entries.get(&context.window).is_some_and(|old| {
-            old.profile != profile || old.path != path || old.identity != identity
-        }) {
-            app.terminal()
-                .close_window(&context.window)
-                .map_err(|e| e.message)?;
-        }
+        let retained = entries
+            .get(&context.window)
+            .filter(|old| old.profile == profile && old.path == path && old.identity == identity)
+            .map(|old| old.client.clone());
+        let client = match retained {
+            // Reload re-admits the same vault and keeps the window's shells.
+            Some(client) => client,
+            None => {
+                app.terminal()
+                    .close_window(&context.window)
+                    .map_err(|e| e.message)?;
+                retire(entries.remove(&context.window));
+                Arc::new(vault_service.attach().map_err(|e| e.to_string())?)
+            }
+        };
         entries.insert(
             context.window,
             Admission {
@@ -174,6 +213,7 @@ pub async fn desktop_terminal_admit(
                 host,
                 suspended: false,
                 identity,
+                client,
             },
         );
         Ok(())
@@ -207,4 +247,11 @@ pub fn close_vault(app: &tauri::AppHandle, session: &str) -> Result<(), String> 
         policy.release(app, &window, false)?;
     }
     Ok(())
+}
+
+/// A destroyed window releases its own shells and no other window's.
+pub fn window_destroyed(app: &tauri::AppHandle, window: &str) {
+    if let Err(error) = app.state::<DesktopTerminalPolicy>().retire(window) {
+        eprintln!("Could not release Terminal shells for {window}: {error}");
+    }
 }

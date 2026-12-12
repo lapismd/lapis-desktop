@@ -148,6 +148,8 @@ pub fn run() -> tauri::Result<()> {
             crate::acceptance::notifications::notification_acceptance,
             crate::host::terminal::desktop_terminal_admit,
             crate::host::terminal::desktop_terminal_release,
+            crate::host::terminal::commands::desktop_terminal_command,
+            crate::host::terminal::commands::desktop_terminal_output,
             crate::host::rex::desktop_rex_admit,
             crate::host::rex::desktop_rex_release,
             crate::host::rex::desktop_rex_command,

@@ -128,7 +128,7 @@ confer no vault or process authority.
 Native acceptance launches its separately identified macOS application bundle
 and brings the real WebView forward before interactions. Hidden WebKit cannot
 qualify menu completion. Focus permission belongs only to the e2e capability;
-ordinary bundles retain their existing grants.
+ordinary bundles keep their grants.
 
 Startup reads public API `path`/`runtime` entrypoints without loading optional
 database or model services.
@@ -322,8 +322,7 @@ untouched; only explicit reset uses Workspace reset/flush before restarting. The
 banner remains below the tabs. Message-plus-stack diagnostics retain their
 message when WebKit supplies a stack without it.
 
-M5 watch ownership maps to `files.md`, M7 native integration to
-`integration.md`.
+M5 watch ownership: `files.md`; M7 integration: `integration.md`.
 
 [File integration](files.md) keeps native mutation and writer protection.
 
@@ -344,4 +343,4 @@ Shared remotes keep main-window/vault admission and OS custody (LD-DESK-003).
 E-REPO-059 separates transport, catalog and distribution gates.
 
 [Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md);
-[OAuth](plugin-oauth.md); [Rex](rex.md).
+[OAuth](plugin-oauth.md); [Rex](rex.md); [Terminal](terminal.md).

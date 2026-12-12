@@ -211,23 +211,8 @@ stay outside M8–M10. Dynamic package signature verification remains required.
 
 ## Terminal host integration
 
-Terminal uses public `@lapismd/terminal` exports and its Rust plugin.
-E-CI-011/013 pin ordered frames and remount delivery; npm intake remains
-pending. Native policy verifies admitted shell/cwd settings, executables and
-physical-vault cwd; the renderer sends opaque target/request IDs.
-
-App-owned sessions separate detach and close. Guarded reload suspends admission
-and reconnects the same process; cold restart never launches shells. Plugin
-disable, vault return and trust revocation release only their window admission;
-the public plugin owns exit cleanup.
-
-After successful scoped host release, close treats typed stale-handle `denied`
-as resolved. Reload, other errors and failed release still block (E-CI-013).
-
-Terminal settings use the public controlled plugin-settings definition: plugin
-data owns shell/cwd values, subscription cleanup follows plugin disable and the
-workspace does not create a second application-configuration writer. New-shell
-commands drain admitted data operations before reading native launch policy.
+Terminal host integration, native launch policy and session teardown are in
+[Desktop terminal host](terminal.md).
 
 ## Web retirement
 
