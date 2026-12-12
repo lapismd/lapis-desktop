@@ -31,6 +31,11 @@ trust revocation detach held Rex sessions, then release the terminal admission,
 which stops only that window's shells. A failed native release stays visible and
 is retried without detaching Rex twice.
 
+The shared workspace keeps its shell tabs inside the current Lapis view by
+default. Selecting a shell updates the Lapis tab title. Its palette previews a
+recorded shortcut and waits for confirmation before saving. Font preferences
+apply to the terminal renderer.
+
 ## App-core terminal path
 
 Each main-window terminal admission owns one `lapis-app-core` client, and
