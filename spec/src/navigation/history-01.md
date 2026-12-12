@@ -288,3 +288,5 @@
 - [Locked SDK rejection fixtures](../history/E-CI-114.md)
 
 - [E-CI-115: Independent SDK fixture preparation](../history/E-CI-115.md)
+
+- [E-CI-116: macOS Keychain strict Clippy](../history/E-CI-116.md)
