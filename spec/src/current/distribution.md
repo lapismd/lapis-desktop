@@ -237,3 +237,7 @@ The CLI tooling pin selects Server 2.9.2 source `4c22844f` after its version PR
 passes all 11 checks. It advances only CLI custody; qualified Core/HTTP/MCP and
 native plugin engine pins remain unchanged. Public CLI archives and the first
 real formula still require their own publication and native install receipts.
+
+Release version fixtures MUST supply the same explicit SDK manifest/lock inputs
+as hosted docs setup; version metadata synchronization remains unchanged
+(E-CI-113).

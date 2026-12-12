@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import * as specification from "@lapismd/spec-validator";
 import { repositoryFiles } from "./repository-files.mjs";
 import { canonicalContractPath } from "./spec-contracts.mjs";
 import { legacyEvidencePaths } from "./legacy-evidence.mjs";
@@ -146,17 +147,10 @@ export function evidenceFindings(
   );
   if (checkRevision) {
     for (const [revision, tree] of trees) {
-      const changed = vcs(root, [
-        "diff",
-        "--name-only",
-        "--from",
-        revision,
-        "--to",
-        head,
-      ])
-        .trim()
-        .split("\n")
-        .filter(Boolean);
+      const changed = specification
+        .changesFromVcs({ base: revision, head, dependencyUpdates: true }, root)
+        .filter((change) => !specification.isDependencyUpdate?.(change))
+        .map((change) => change.path);
       const previous = new Map();
       const current = new Map();
       for (const file of tree) {

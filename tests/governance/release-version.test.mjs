@@ -1,3 +1,4 @@
+import { parse, stringify } from "yaml";
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -66,7 +67,10 @@ test("real Changesets consumes notes and synchronizes all native preview identit
       private: true,
       version: "2026.31.6-rc.2",
       packageManager: "pnpm@10.34.5",
-      devDependencies: { prettier: "3.3.3" },
+      devDependencies: {
+        prettier: "3.3.3",
+        "@lapismd/spec-validator": "0.2.1",
+      },
     }),
   );
   writeFileSync(
@@ -105,6 +109,16 @@ test("real Changesets consumes notes and synchronizes all native preview identit
       join(root, ".github/ci-docs", file),
       readFileSync(join(".github/ci-docs", file)),
     );
+  const docsLock = parse(
+    readFileSync(".github/ci-docs/pnpm-lock.yaml", "utf8"),
+  );
+  docsLock.importers["."] = {
+    devDependencies: {
+      "@lapismd/spec-validator": { specifier: "0.2.1", version: "0.2.1" },
+      prettier: { specifier: "3.3.3", version: "3.3.3" },
+    },
+  };
+  writeFileSync(join(root, "pnpm-lock.yaml"), stringify(docsLock));
   const tools = mkdtempSync(join(tmpdir(), "desktop-version-public-tools-"));
   t.after(() => rmSync(tools, { recursive: true, force: true }));
   execFileSync(process.execPath, [resolve("scripts/ci/docs-setup.mjs")], {
