@@ -1,8 +1,8 @@
 # Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [Native calls](background.md) — [Core intake](../history/E-JOB-012.md) — [Catalog readiness](../history/E-JOB-016.md) — [macOS custody](../history/E-JOB-017.md)
 
-Dependency-only updates MAY omit spec/evidence for all authors if every parent
-qualifies. Code, graph and history retain gates. Fixtures use owned revisions
-(E-CI-112); CI docs use the app's locked SDK (E-CI-113).
+Dependency-only updates MAY omit spec/evidence for any author if all parents
+qualify. Code, graph and history gates remain. Fixtures use owned revisions
+(E-CI-112) and SDK nodes (E-CI-114); docs use the app SDK (E-CI-113).
 
 Version PRs map Distribution intent on main; refresh admits exact generated
 receipts and retains main history. Tap read and App write tokens MUST differ.

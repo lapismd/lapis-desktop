@@ -1,5 +1,9 @@
 # Local dependency intake
 
+Under LD-GOV-008, projection rejection fixtures MUST derive the SDK identity
+from the source lock and prove the target metadata/closure node exists before
+mutating it. SDK patches MUST retain both rejection assertions and immutability.
+
 Patched css-what8.1.0 MUST retain WebdriverIO selectors.
 [Background intake](background.md#registry-intake) owns the released tuple, Core
 pin and qualification. Native pins refresh the sealed projection from tracked
