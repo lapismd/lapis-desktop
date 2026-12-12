@@ -27,7 +27,9 @@ grant; plugins gain no shell or socket access.
 
 Application exit closes the mirror without touching Rex sessions. A missing Rex
 Server leaves the mirror disabled, so `status` reports Rex unavailable without
-dialing. The next call retries once the socket exists.
+dialing. The next call retries once the socket exists. When a session attaches,
+its view reports whether the negotiated Rex revision supports transferring tabs
+between sessions. The requesting Desktop window must hold both sessions.
 
 ## Renderer boundary
 

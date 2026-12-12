@@ -30,11 +30,15 @@ fn mirrors_local_rex_sessions_without_destroying_them() {
         .and_then(|id| id.as_str())
         .expect("at least one Rex session")
         .to_string();
-    let MuxValue::View { view } = run(MuxCommand::Attach {
+    let MuxValue::View { view, window_moves } = run(MuxCommand::Attach {
         session_id: id.clone(),
     }) else {
         panic!("attach returned another value");
     };
+    assert!(
+        window_moves.is_some(),
+        "attach reports the connected capability"
+    );
     assert_eq!(view.get("sessionId").and_then(|v| v.as_str()), Some(&*id));
     let events = mirror
         .events(&window, 0, Duration::from_millis(100))
