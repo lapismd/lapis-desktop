@@ -31,6 +31,14 @@ const patch = JSON.parse(
     ),
   ),
 );
+const sdkKey = (lock) => {
+  const version =
+    lock.importers["."].devDependencies[
+      "@lapismd/spec-validator"
+    ].version.split("(")[0];
+  assert.match(version, /^\d+\.\d+\.\d+$/u);
+  return `@lapismd/spec-validator@${version}`;
+};
 const input = () => ({ files: structuredClone(files), descriptorBytes });
 const edit = (d, path, change, yaml = false) => {
   const value = yaml ? parse(d.files[path]) : JSON.parse(d.files[path]);
@@ -149,8 +157,11 @@ for (const [name, change] of [
       edit(
         d,
         "pnpm-lock.yaml",
-        (x) =>
-          (x.packages["@lapismd/spec-validator@0.2.1"].engines.node = ">=23"),
+        (x) => {
+          const sdk = x.packages[sdkKey(x)];
+          assert.equal(typeof sdk?.engines?.node, "string");
+          sdk.engines.node = ">=23";
+        },
         true,
       ),
   ],
@@ -160,9 +171,11 @@ for (const [name, change] of [
       edit(
         d,
         "pnpm-lock.yaml",
-        (x) =>
-          (x.snapshots["@lapismd/spec-validator@0.2.1"].dependencies.jiti =
-            "2.8.0"),
+        (x) => {
+          const sdk = x.snapshots[sdkKey(x)];
+          assert.equal(typeof sdk?.dependencies?.jiti, "string");
+          sdk.dependencies.jiti = "2.8.0";
+        },
         true,
       ),
   ],

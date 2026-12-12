@@ -1,3 +1,7 @@
+LD-CI-001 source fixture repairs MUST land independently before a Validator
+version intake. The intake retains its dependency-only source allowlist; test or
+manual contract edits cannot travel with a catalog version change.
+
 # Affected CI and release qualification
 
 Native bank fixtures MUST use the exact full Server revision selected by all

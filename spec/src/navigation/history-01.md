@@ -283,3 +283,7 @@
 - [Dependency-only evidence eligibility](../history/E-CI-111.md)
 - [Evidence fixture revision isolation](../history/E-CI-112.md)
 - [Application-locked docs validator](../history/E-CI-113.md)
+
+- [Locked SDK rejection fixtures](../history/E-CI-114.md)
+
+- [E-CI-115: Independent SDK fixture preparation](../history/E-CI-115.md)
