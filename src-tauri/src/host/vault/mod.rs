@@ -206,6 +206,7 @@ pub async fn vault_close(
         manager.close_vault_mode(&closing, reload.unwrap_or(false), prepared)
     })
     .await?;
+    crate::host::rex::close_vault(&app, &session_id);
     crate::host::terminal::close_vault(&app, &session_id)
         .map_err(|error| io::Error::other(error).into())
 }

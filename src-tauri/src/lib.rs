@@ -9,6 +9,7 @@ pub mod lifecycle;
 pub mod oauth;
 pub mod plugins;
 pub mod repository;
+pub mod rex;
 pub mod sync;
 pub mod terminal;
 pub mod vault;

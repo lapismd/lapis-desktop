@@ -121,7 +121,8 @@
     "@lapismd/agent-ui": "^0.2.6",
     "@lapismd/repository-ui": "^0.1.1",
     "@lapis-notes/app-profile": "^0.4.0",
-    "i18next": "^26.3.4"
+    "i18next": "^26.3.4",
+    "@lapis-notes/lapis-plugin-terminal": "^0.8.0"
   },
   "devDependencies": {
     "@lapismd/spec-validator": "0.2.2",

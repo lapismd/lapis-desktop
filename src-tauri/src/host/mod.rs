@@ -6,6 +6,7 @@ pub(crate) mod integration;
 pub(crate) mod lifecycle;
 pub(crate) mod oauth;
 pub(crate) mod repository;
+pub(crate) mod rex;
 pub(crate) mod shell;
 pub(crate) mod state;
 pub(crate) mod sync;
@@ -59,6 +60,9 @@ pub fn run() -> tauri::Result<()> {
         .manage(tasks_owner)
         .manage(ai.clone())
         .manage(terminal.clone())
+        .manage(crate::host::rex::DesktopRexState::new(
+            lapis_desktop::rex::DesktopRex::from_process(),
+        ))
         .plugin(tauri_plugin_lapis_terminal::Builder::new(terminal).build())
         .plugin(tauri_plugin_single_instance::init(|app, args, _| {
             crate::host::integration::arguments(app, args);
@@ -144,6 +148,11 @@ pub fn run() -> tauri::Result<()> {
             crate::acceptance::notifications::notification_acceptance,
             crate::host::terminal::desktop_terminal_admit,
             crate::host::terminal::desktop_terminal_release,
+            crate::host::rex::desktop_rex_admit,
+            crate::host::rex::desktop_rex_release,
+            crate::host::rex::desktop_rex_command,
+            crate::host::rex::desktop_rex_outputs,
+            crate::host::rex::desktop_rex_events,
             crate::host::ai::user_commands::desktop_ai_user_commands,
             crate::host::ai::admission::desktop_ai_admit,
             crate::host::ai::turns::desktop_ai_turn,

@@ -322,12 +322,12 @@ untouched; only explicit reset uses Workspace reset/flush before restarting. The
 banner remains below the tabs. Message-plus-stack diagnostics retain their
 message when WebKit supplies a stack without it.
 
-M5 watch ownership maps to `files.md`; M7 native integration maps to
+M5 watch ownership maps to `files.md`, M7 native integration to
 `integration.md`.
 
-[File integration](files.md) retains native mutation and writer protection.
+[File integration](files.md) keeps native mutation and writer protection.
 
-[Native gates](native-acceptance.md) now include App Profile retirement.
+[Native gates](native-acceptance.md) include App Profile retirement.
 
 CLI custody and vault-scoped discovery follow
 [LD-CLI-001/002/003](integration.md).
@@ -337,11 +337,11 @@ Published preview: [2026.31.6-rc.5](../history/E-JOB-005.md).
 
 Preview intent: [202612.3.0-rc.1](../history/E-RELEASE-037.md) (pending).
 
-Release `2026.31.6-rc.2` retains non-publishing three-platform qualification in
+Release `2026.31.6-rc.2` keeps non-publishing three-platform qualification in
 [E-CLI-007](../history/E-CLI-007.md).
 
-Shared remotes retain main-window/vault admission and OS custody (LD-DESK-003).
+Shared remotes keep main-window/vault admission and OS custody (LD-DESK-003).
 E-REPO-059 separates transport, catalog and distribution gates.
 
 [Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md);
-[OAuth](plugin-oauth.md).
+[OAuth](plugin-oauth.md); [Rex](rex.md).

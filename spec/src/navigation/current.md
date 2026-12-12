@@ -39,10 +39,12 @@
   - [Shared-screen integration](../current/shared-screen-integration.md)
   - [Source provenance and acceptance](../current/migration.md)
   - [Desktop plugin OAuth](../current/plugin-oauth.md)
+  - [Desktop Rex sessions](../current/rex.md)
   - [Verification](../verification.md)
     - [CI verification](../verification/ci.md)
     - [Background jobs](../verification/background-jobs.md)
     - [Plugin OAuth](../verification/plugin-oauth.md)
+    - [Rex](../verification/rex.md)
 - [Backlog](../backlog.md)
 
   - [AI and shared-screen qualification](../backlog/ai-qualification.md)
