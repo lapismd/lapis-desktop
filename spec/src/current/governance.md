@@ -377,7 +377,7 @@ none. Private CalVer/native/archive/distribution gates stay separate. E019
 preserves ed03 native collection with held adoption. Pinned sibling JJ reads
 MUST NOT snapshot/import dirty working copies; files, operation IDs and source
 bytes remain unchanged. UI workers skip native exports; Desktop snapshots its
-own source. Reviewed runtime intake refreshes the shape digest.
+own source. Reviewed intake renews the shape, including docs.
 
 <!-- dependency-intake:validator-development:start -->
 

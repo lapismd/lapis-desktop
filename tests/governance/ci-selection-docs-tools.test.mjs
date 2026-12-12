@@ -23,7 +23,37 @@ test("cold docs setup uses the selected application SDK instead of the frozen bo
   });
   mkdirSync(join(root, ".github"));
   cpSync(".github/ci-docs", join(root, ".github/ci-docs"), { recursive: true });
-  const lock = parse(readFileSync(".github/ci-docs/pnpm-lock.yaml", "utf8"));
+  // Retain a real older-bootstrap transition independently of the current pin.
+  const bootstrapPath = join(root, ".github/ci-docs");
+  const bootstrapManifest = JSON.parse(
+    readFileSync(join(bootstrapPath, "package.json"), "utf8"),
+  );
+  const bootstrapLock = parse(
+    readFileSync(join(bootstrapPath, "pnpm-lock.yaml"), "utf8"),
+  );
+  const current = `${sdk}@${bootstrapManifest.dependencies[sdk]}`;
+  bootstrapManifest.dependencies[sdk] = "0.2.1";
+  bootstrapLock.importers["."].dependencies[sdk] = {
+    specifier: "0.2.1",
+    version: "0.2.1",
+  };
+  const definition = structuredClone(bootstrapLock.packages[current]);
+  const snapshot = structuredClone(bootstrapLock.snapshots[current]);
+  delete bootstrapLock.packages[current];
+  delete bootstrapLock.snapshots[current];
+  definition.resolution.integrity =
+    "sha512-aHLByppZkay1axSm8KvCwOJz0si8aDyZBXDGWW+d2VQw+66f1KLimw2rEMjYIpLdoSG9+yN5Kd1MKlAJw7xUVw==";
+  bootstrapLock.packages[`${sdk}@0.2.1`] = definition;
+  bootstrapLock.snapshots[`${sdk}@0.2.1`] = snapshot;
+  writeFileSync(
+    join(bootstrapPath, "package.json"),
+    JSON.stringify(bootstrapManifest),
+  );
+  writeFileSync(
+    join(bootstrapPath, "pnpm-lock.yaml"),
+    stringify(bootstrapLock),
+  );
+  const lock = structuredClone(bootstrapLock);
   lock.importers["."] = {
     devDependencies: { [sdk]: { specifier: "0.2.2", version: "0.2.2" } },
   };
