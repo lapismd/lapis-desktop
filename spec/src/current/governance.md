@@ -386,7 +386,6 @@ Routine version updates do not require changes to this specification contract.
 
 <!-- dependency-intake:validator-development:end -->
 
-[Validator](../history/E-DEPENDENCIES-018.md) grants no activation. [OS](ci.md).
-[Audit](../history/E-SKILL-009.md). [OAuth](plugin-oauth.md). [Rex](rex.md). The
-shared Terminal integration requires a Desktop Changeset. The release-intent
-check and the terminal lifecycle checks are recorded separately.
+[Validator](../history/E-DEPENDENCIES-018.md): no activation. [OS](ci.md).
+[Audit](../history/E-SKILL-009.md). [OAuth](plugin-oauth.md).
+[Rex terminal](rex.md).

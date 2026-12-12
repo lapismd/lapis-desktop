@@ -343,6 +343,4 @@ Shared remotes keep main-window/vault admission and OS custody (LD-DESK-003).
 E-REPO-059 separates transport, catalog and distribution gates.
 
 [Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md);
-[OAuth](plugin-oauth.md); [Rex](rex.md); [Terminal](terminal.md). The bundled
-Terminal view and Rex share the plugin's workspace UI. Desktop owns the native
-host for each load of the plugin and retires its admission on unload.
+[OAuth](plugin-oauth.md); [shared Terminal](terminal.md) and [Rex](rex.md).

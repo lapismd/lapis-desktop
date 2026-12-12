@@ -351,9 +351,9 @@ guard. URL dispatch and its native acknowledgement enter admitted operations
 before teardown; retiring the owning App stops new URL admission. File access
 remains confined to the selected admitted root. See `integration.md`.
 
-Terminal and [Rex](rex.md) use the same admitted physical vault. Vault closure
-releases scoped shells and detaches held Rex sessions, except a reload
-suspension; failed guarded persistence never reaches this teardown.
+Shell creation settles file edits. Terminal and [Rex](rex.md) share vault
+admission. Closure releases scoped shells and detaches held Rex sessions, except
+a reload suspension; failed guarded persistence never reaches this teardown.
 
 Native portable plugin teardown joins the existing guarded Notes leave boundary:
 all loaded plugin instances release their resources before the database and
@@ -398,5 +398,3 @@ accepted-command retry rules remain unchanged.
 CLI settings use admitted Core clients. Vault close revokes grants and retains
 writer guards and remote fences (E-REPO-059). Shared skill sources and native
 receipts protect edits, unmanaged files and interrupted installs (LD-SKILL-001).
-Starting a Terminal shell waits for the current App's admitted file operations
-to settle before the native host resolves the vault start folder (LD-TERM-001).
