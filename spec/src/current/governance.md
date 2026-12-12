@@ -10,15 +10,15 @@ receipts and retains main history. Tap read and App write tokens MUST differ.
 [backlog](../backlog.md) retains outstanding acceptance.
 [Local validation](../../../docs/validation.md) retains Docker/native gates
 (E-VALIDATION-001), archive receipts and owned cleanup. E-SYNC-006 requires one
-Notes cohort for API/Profile builds and imports. [Distribution](distribution.md)
-owns releases; E-RELEASE-028 requires Linux startup skills. E-CORE-025/026/045
-pin Core/Tasks and DTOs; E-CORE-028/M16.6 share History ownership/controls.
-E-CORE-029/030 qualify metadata/Search; 033/034 qualify editing. Core readers
-use scoped IPC and bounded Sync waits. Plugin credentials and OAuth need host
-approval. Tasks/default/Sync retain native leave guards. SSH retains literal
-arguments, authentication and endpoints.
-[Native acceptance](native-acceptance.md) owns artifact roles, archive
-relocation, registry plugins and ARM64 diagnostics.
+Notes cohort for API/Profile builds and imports.
+[202612.12.0-rc.1](distribution.md) owns releases; E-RELEASE-028 requires Linux
+startup skills. E-CORE-025/026/045 pin Core/Tasks and DTOs; E-CORE-028/M16.6
+share History ownership/controls. E-CORE-029/030 qualify metadata/Search;
+033/034 qualify editing. Core readers use scoped IPC and bounded Sync waits.
+Plugin credentials and OAuth need host approval. Tasks/default/Sync retain
+native leave guards. SSH retains literal arguments, authentication and
+endpoints. [Native acceptance](native-acceptance.md) owns artifact roles,
+archive relocation, registry plugins and ARM64 diagnostics.
 
 [Local intake](local-dependencies.md) owns cohort audit and gates (E-CI-015/018;
 LD-GOV-006/008). JS intake is separate. Loopback and Tasks share Core. Builders

@@ -289,3 +289,4 @@
 - [Locked SDK rejection fixtures](../history/E-CI-114.md)
 
 - [E-CI-115: Independent SDK fixture preparation](../history/E-CI-115.md)
+- [Version Desktop preview 202612.12.0-rc.1](../history/E-RELEASE-040.md)

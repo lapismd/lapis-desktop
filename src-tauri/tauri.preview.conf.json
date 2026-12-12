@@ -11,7 +11,7 @@
     "macOS": {
       "minimumSystemVersion": "15.0",
       "signingIdentity": "-",
-      "bundleVersion": "2026.31.9"
+      "bundleVersion": "2026.31.10"
     }
   }
 }

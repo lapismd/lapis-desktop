@@ -1,5 +1,26 @@
 # @lapismd/lapis-desktop
 
+## 202612.12.0-rc.1
+
+### Minor Changes
+
+- 34b5ff1: Open Rex sessions in Desktop beside the Terminal: attach to the local
+  Rex Server's sessions and work in their windows, splits and panes.
+
+### Patch Changes
+
+- 509f7be: Expose packaged plugin skills to authorized CLI and MCP clients
+  through the Desktop loopback listener.
+- b8f985e: Ask Google for `openid email` during Contacts sign-in so Desktop can
+  identify the connected account.
+- 3e1bd45: Add Google sign-in for the Contacts plugin through the system
+  browser, with OAuth state kept in the plugin's Keychain scope.
+- 31ff821: Expose approved plugin operations through Desktop's loopback CLI and
+  MCP connection when the selected vault has a verified, enabled installation.
+- c225c92: Add a native terminal path over the vault's app-core client: each
+  window's shells start in the vault's start folder with only a fenced set of
+  host variables, and stop when that window releases its Terminal.
+
 ## 202612.3.0-rc.1
 
 ### Patch Changes
