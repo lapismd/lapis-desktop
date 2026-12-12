@@ -43,6 +43,7 @@
   - [Desktop Rex sessions](../history/E-REX-001.md)
   - [Desktop terminal over app-core](../history/E-TERMINAL-002.md)
   - [Terminal host ownership on re-enable](../history/E-TERMINAL-005.md)
+  - [Shared Terminal chapter limits](../history/E-TERMINAL-006.md)
   - [Shared Terminal release intent](../history/E-TERMINAL-004.md)
   - [Desktop Terminal on the shared plugin](../history/E-TERMINAL-003.md)
   - [Governance ranges follow the OAuth api bump](../history/E-OAUTH-002.md)
