@@ -218,7 +218,7 @@ Preview, Release, Intent or version label, retaining fail-closed handling of
 missing and ambiguous links. [E-RELEASE-031](../history/E-RELEASE-031.md)
 records the calendar adapter, intent repair and Preview-only tap handoff.
 
-Current preview intent: 202612.3.0-rc.1 (E-RELEASE-037; pending).
+Current preview intent: 202612.12.0-rc.1 (E-RELEASE-040; pending).
 
 After authoritative successful main CI, the release controller checks current
 main and the immutable release tag. An unpublished candidate requests full CI

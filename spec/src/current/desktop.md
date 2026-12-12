@@ -334,7 +334,7 @@ CLI custody and vault-scoped discovery follow
 
 Published preview: [2026.31.6-rc.5](../history/E-JOB-005.md).
 
-Preview intent: [202612.3.0-rc.1](../history/E-RELEASE-037.md) (pending).
+Preview intent: [202612.12.0-rc.1](../history/E-RELEASE-040.md) (pending).
 
 Release `2026.31.6-rc.2` keeps non-publishing three-platform qualification in
 [E-CLI-007](../history/E-CLI-007.md).
