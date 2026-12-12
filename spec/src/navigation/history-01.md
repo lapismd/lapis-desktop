@@ -42,6 +42,7 @@
   - [Desktop plugin OAuth adapter](../history/E-OAUTH-001.md)
   - [Desktop Rex sessions](../history/E-REX-001.md)
   - [Desktop terminal over app-core](../history/E-TERMINAL-002.md)
+  - [Shared Terminal release intent](../history/E-TERMINAL-004.md)
   - [Desktop Terminal on the shared plugin](../history/E-TERMINAL-003.md)
   - [Governance ranges follow the OAuth api bump](../history/E-OAUTH-002.md)
   - [Design Core follows the Notes cohort](../history/E-OAUTH-003.md)
@@ -290,3 +291,7 @@
 - [Locked SDK rejection fixtures](../history/E-CI-114.md)
 
 - [E-CI-115: Independent SDK fixture preparation](../history/E-CI-115.md)
+
+- [E-CI-116: macOS Keychain strict Clippy](../history/E-CI-116.md)
+
+- [E-CI-117: Keychain fix release intent](../history/E-CI-117.md)

@@ -19,10 +19,10 @@ metadata/views, drain on leave, resume on failure. [Navigation](navigation.md),
 [app and loopback skills](skills.md). Loopback and Tasks share merged
 Core/Protocol pins.
 
-Desktop exposes scoped plugin credentials through the local main window and its
+Desktop exposes scoped plugin credentials through the main window and its
 admitted vault session. The [credential contract](repository-remotes.md) defines
-approval, OS storage and OAuth. The Notes App receives the host adapter through
-its workspace, and releasing the session revokes its leases.
+approval, OS storage and OAuth; macOS Clippy checks its Keychain adapter. Notes
+gets the adapter from its workspace; release revokes its leases.
 
 Native admission, fixture, installed-plugin and prior quarantine boundaries
 remain in [native acceptance](native-acceptance.md).

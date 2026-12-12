@@ -6,11 +6,11 @@ const ITEM_NOT_FOUND: i32 = -25300;
 pub(super) fn get(service: &str, name: &str) -> Result<Option<Vec<u8>>, CredentialError> {
     #[cfg(target_os = "macos")]
     {
-        return match security_framework::passwords::get_generic_password(service, name) {
+        match security_framework::passwords::get_generic_password(service, name) {
             Ok(secret) => Ok(Some(secret)),
             Err(error) if error.code() == ITEM_NOT_FOUND => Ok(None),
             Err(_) => Err(CredentialError::Locked),
-        };
+        }
     }
     #[cfg(not(target_os = "macos"))]
     {
@@ -22,8 +22,8 @@ pub(super) fn get(service: &str, name: &str) -> Result<Option<Vec<u8>>, Credenti
 pub(super) fn set(service: &str, name: &str, secret: &[u8]) -> Result<(), CredentialError> {
     #[cfg(target_os = "macos")]
     {
-        return security_framework::passwords::set_generic_password(service, name, secret)
-            .map_err(|_| CredentialError::Locked);
+        security_framework::passwords::set_generic_password(service, name, secret)
+            .map_err(|_| CredentialError::Locked)
     }
     #[cfg(not(target_os = "macos"))]
     {
