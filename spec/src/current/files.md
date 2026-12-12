@@ -351,9 +351,9 @@ guard. URL dispatch and its native acknowledgement enter admitted operations
 before teardown; retiring the owning App stops new URL admission. File access
 remains confined to the selected admitted root. See `integration.md`.
 
-Terminal launch uses the same admitted physical vault. Successful vault closure
-releases its scoped shells, except a confirmed reload suspension; failed guarded
-persistence never reaches this teardown. File/watch contracts remain unchanged.
+Terminal and [Rex](rex.md) use the same admitted physical vault. Vault closure
+releases scoped shells and detaches held Rex sessions, except a reload
+suspension; failed guarded persistence never reaches this teardown.
 
 Native portable plugin teardown joins the existing guarded Notes leave boundary:
 all loaded plugin instances release their resources before the database and

@@ -102,6 +102,8 @@ pub fn on_event(app: &AppHandle, event: RunEvent) {
             }
         }
         RunEvent::Exit => {
+            // Rex keeps every session; exit only closes this process's mirror.
+            app.state::<crate::host::rex::DesktopRexState>().shutdown();
             #[cfg(target_os = "macos")]
             crate::host::windows::macos_chrome::shutdown();
         }

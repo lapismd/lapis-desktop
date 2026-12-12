@@ -11,6 +11,7 @@ const chapters = [
   "windows",
   "plugins",
   "plugin-oauth",
+  "rex",
   "skills",
   "ai",
   "ai-queue",

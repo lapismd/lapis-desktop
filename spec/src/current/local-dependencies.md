@@ -9,6 +9,13 @@ Patched css-what8.1.0 MUST retain WebdriverIO selectors.
 pin and qualification. Native pins refresh the sealed projection from tracked
 inputs; validation is unchanged.
 
+[E-REX-001](../history/E-REX-001.md) adds the released Terminal ^0.8.0 for its
+standalone `rex` plugin. Its API ^0.6 and Design Core ^0.13 peers leave visible
+unmet-peer warnings against Desktop's API 0.10 and the single Design Core 0.14
+override; Terminal owns the peer refresh. Native crates and the Tasks adapter
+move together to Server `8b11f9d80000c021ee4eea5c27b610385aff428e` for the
+shared app-core Rex service.
+
 The Desktop loopback and Tasks adapter pin the same merged Server Core and
 Protocol. [E-SKILL-010](../history/E-SKILL-010.md) records the intake.
 

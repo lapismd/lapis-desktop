@@ -372,12 +372,12 @@ LD-GOV-002/006 admit only compatible published Node-only Validator0.2
 development patches. Independent policy/catalog/slot and immutable SDK-only
 shape guards MUST run in normal quality/spec lanes outside bot exemptions. Prior
 bytes and changed paths MUST share one immutable Git/JJ range. Completion hints
-grant no activation. Existing audit authority is unchanged; the disabled new
-proposal grants none. Private CalVer/native/archive/distribution gates remain
-separate. E019 preserves ed03 native collection with held adoption. Pinned
-sibling JJ reads MUST NOT snapshot/import dirty working copies; files, operation
-IDs and source bytes remain unchanged. UI workers skip native exports; Desktop
-snapshots its own source. Reviewed runtime intake refreshes the shape digest.
+grant no activation. Audit authority is unchanged; the disabled proposal grants
+none. Private CalVer/native/archive/distribution gates stay separate. E019
+preserves ed03 native collection with held adoption. Pinned sibling JJ reads
+MUST NOT snapshot/import dirty working copies; files, operation IDs and source
+bytes remain unchanged. UI workers skip native exports; Desktop snapshots its
+own source. Reviewed runtime intake refreshes the shape digest.
 
 <!-- dependency-intake:validator-development:start -->
 
@@ -387,4 +387,4 @@ Routine version updates do not require changes to this specification contract.
 <!-- dependency-intake:validator-development:end -->
 
 [Validator](../history/E-DEPENDENCIES-018.md) grants no activation. [OS](ci.md).
-[Audit](../history/E-SKILL-009.md). [OAuth](plugin-oauth.md).
+[Audit](../history/E-SKILL-009.md). [OAuth](plugin-oauth.md). [Rex](rex.md).
