@@ -57,6 +57,9 @@ import {
 import { versionDesktop } from "../../scripts/release/version.mjs";
 test("real Changesets consumes notes and synchronizes all native preview identities", (t) => {
   const root = mkdtempSync(join(tmpdir(), "desktop-version-"));
+  const validatorVersion = JSON.parse(
+    readFileSync(".github/ci-docs/package.json", "utf8"),
+  ).dependencies["@lapismd/spec-validator"];
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, ".changeset"));
   mkdirSync(join(root, "src-tauri"));
@@ -69,7 +72,7 @@ test("real Changesets consumes notes and synchronizes all native preview identit
       packageManager: "pnpm@10.34.5",
       devDependencies: {
         prettier: "3.3.3",
-        "@lapismd/spec-validator": "0.2.1",
+        "@lapismd/spec-validator": validatorVersion,
       },
     }),
   );
@@ -114,7 +117,10 @@ test("real Changesets consumes notes and synchronizes all native preview identit
   );
   docsLock.importers["."] = {
     devDependencies: {
-      "@lapismd/spec-validator": { specifier: "0.2.1", version: "0.2.1" },
+      "@lapismd/spec-validator": {
+        specifier: validatorVersion,
+        version: validatorVersion,
+      },
       prettier: { specifier: "3.3.3", version: "3.3.3" },
     },
   };

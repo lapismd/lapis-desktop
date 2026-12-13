@@ -241,3 +241,11 @@ real formula still require their own publication and native install receipts.
 Release version fixtures MUST supply the same explicit SDK manifest/lock inputs
 as hosted docs setup; version metadata synchronization remains unchanged
 (E-CI-113).
+
+The release-version fixture MUST derive its specification-validator selection
+from the frozen docs bootstrap manifest and lock. Validator version bumps MUST
+retain real Changesets consumption, native identity synchronization and every
+existing rejection assertion ([E-CI-119](../history/E-CI-119.md)).
+
+Release fixture temporary roots MUST use physical canonical paths while
+production source readers retain strict symlink and immutable-shape rejection.
