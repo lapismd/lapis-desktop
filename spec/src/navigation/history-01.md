@@ -305,3 +305,4 @@
 - [E-CI-118: Current specification validator bootstrap](../history/E-CI-118.md)
 - [E-CI-119: Version-independent release fixture SDK](../history/E-CI-119.md)
 - [E-CI-121: Integrate concurrent Desktop main](../history/E-CI-121.md)
+- [Version Desktop preview 202612.13.0-rc.1](../history/E-RELEASE-040.md)
