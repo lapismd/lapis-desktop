@@ -99,7 +99,6 @@
     "svelte": "5.56.10",
     "@dnd-kit/dom": "~0.4.0",
     "@dnd-kit/svelte": "~0.4.0",
-    "@lapismd/terminal": "^0.1.2",
     "@codemirror/autocomplete": "^6.20.3",
     "@codemirror/commands": "^6.11.1",
     "@codemirror/language": "^6.13.1",

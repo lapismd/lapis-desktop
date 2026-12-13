@@ -226,13 +226,13 @@ test("only authorized private native-client public-build links are admitted duri
   const configuration = JSON.parse(
     readFileSync("src-tauri/tauri.conf.json", "utf8"),
   );
+  // The retired lapis-terminal link is no longer an authorized exception.
   const terminal = {
     private: true,
     dependencies: {
       "@lapismd/terminal": "link:../lapis-terminal/packages/terminal",
     },
   };
-  assert.deepEqual(auditManifest(terminal, capabilities, configuration), []);
   const ai = {
     private: true,
     devDependencies: { "@lapismd/ai": "link:../lapis-ai/packages/ai" },
@@ -254,6 +254,7 @@ test("only authorized private native-client public-build links are admitted duri
     [],
   );
   for (const manifest of [
+    terminal,
     { ...terminal, private: false },
     { private: true, dependencies: { "@lapismd/terminal": "link:../other" } },
     { private: true, dependencies: { other: "link:../other" } },

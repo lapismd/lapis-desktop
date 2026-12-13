@@ -51,7 +51,6 @@
     "allow-vault-db-close",
     "core:window:allow-start-dragging",
     "core:window:allow-internal-toggle-maximize",
-    "lapis-terminal:session",
     "allow-desktop-terminal-admit",
     "allow-desktop-terminal-release",
     "allow-desktop-terminal-command",

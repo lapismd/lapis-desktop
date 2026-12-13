@@ -45,11 +45,6 @@ export const localSourceGroups = [
   },
   { repo: "spec-validator", dirs: ["."], build: ["build:node"] },
   {
-    repo: "lapis-terminal",
-    dirs: ["packages/terminal"],
-    inputs: ["crates", "Cargo.toml", "Cargo.lock"],
-  },
-  {
     repo: "lapis-ai",
     dirs: ["packages/ai"],
     inputs: ["crates", "Cargo.toml", "Cargo.lock"],

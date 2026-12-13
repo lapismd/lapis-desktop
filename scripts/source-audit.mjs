@@ -154,10 +154,8 @@ export function auditManifest(manifest, capabilities, normalConfig) {
         /^(?:file:|link:|workspace:|git|https?:|\/|\.\.)/u.test(version) &&
         !(
           manifest.private === true &&
-          ((name === "@lapismd/terminal" &&
-            version === "link:../lapis-terminal/packages/terminal") ||
-            (name === "@lapismd/ai" &&
-              version === "link:../lapis-ai/packages/ai") ||
+          ((name === "@lapismd/ai" &&
+            version === "link:../lapis-ai/packages/ai") ||
             (name === "@lapismd/jj-conversations" &&
               version === "link:../jj-store/packages/jj-conversations"))
         )

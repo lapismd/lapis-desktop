@@ -27,10 +27,10 @@ gets the adapter from its workspace; release revokes its leases.
 Native admission, fixture, installed-plugin and prior quarantine boundaries
 remain in [native acceptance](native-acceptance.md).
 
-[E-JOB-011](../history/E-JOB-011.md) owns the actual bank-network window-close
-and cold-reopen case under [background jobs](background.md). It checks saved
-cursor use and import state before a resumed request; Keychain proof remains a
-separately identified macOS adapter gate.
+[E-JOB-011](../history/E-JOB-011.md) owns the bank-network window-close and
+cold-reopen case under [background jobs](background.md). It checks saved cursor
+use and import state before resuming; Keychain proof remains a separately
+identified macOS adapter gate.
 
 ## Requirements
 
@@ -343,4 +343,5 @@ Shared remotes keep main-window/vault admission and OS custody (LD-DESK-003).
 E-REPO-059 separates transport, catalog and distribution gates.
 
 [Skills](skills.md); [AI](ai-adapter.md); [job alerts](background.md);
-[OAuth](plugin-oauth.md); [Terminal](terminal.md) and [Rex](rex.md).
+[OAuth](plugin-oauth.md); [Terminal](terminal.md) (E-TERMINAL-011) and
+[Rex](rex.md).

@@ -5,16 +5,6 @@ use lapis_app_core::{
 };
 use serde_json::Value;
 use std::path::{Path, PathBuf};
-use tauri_plugin_lapis_terminal::runtime::{LaunchSpec, Target};
-
-pub const TARGET: &str = "vault-shell";
-
-pub fn target() -> Target {
-    Target {
-        id: TARGET.into(),
-        label: "Vault shell".into(),
-    }
-}
 
 fn settings(root: &VaultRoot) -> Result<Value, String> {
     match root.read_text(".lapis/terminal.json") {
@@ -78,25 +68,6 @@ fn start(root: &VaultRoot, settings: &Value) -> Result<Option<(PathBuf, String)>
         return Err("Terminal start directory must be a folder".into());
     }
     Ok(Some((resolved, relative)))
-}
-
-/// Launch configuration comes from admitted on-disk preferences, never IPC.
-pub fn resolve(root: &VaultRoot, id: &str) -> Result<LaunchSpec, String> {
-    if id != TARGET {
-        return Err("Unknown terminal target".into());
-    }
-    let settings = settings(root)?;
-    let mut spec = LaunchSpec::new(target(), root.path());
-    if let Some(shell) = preferred_shell(&settings)? {
-        spec.shell = shell.to_string_lossy().into_owned();
-    }
-    if let Some((resolved, _)) = start(root, &settings)? {
-        spec.cwd = resolved;
-    }
-    // A replaced or symlinked physical root must not inherit the old admission.
-    root.verify_physical_root()
-        .map_err(|error| error.to_string())?;
-    Ok(spec)
 }
 
 /// The vault-relative start folder for a new app-core shell; `None` is the root.
