@@ -47,10 +47,17 @@ reach only that client. A create that names a folder is refused. The start
 folder comes from the admitted `.lapis/terminal.json`, and app-core resolves the
 shell for every create: the preferred absolute executable shell, else `$SHELL`,
 the passwd shell or `/bin/sh`, launched with `-l`. The shell inherits only HOME,
-USER, LOGNAME, LANG, LC_ALL, LC_CTYPE, TZ, TMPDIR and PATH. Reload keeps the
-client of a suspended admission with the same vault identity. Explicit release,
-vault closure, revocation, window destruction and exit detach the client, which
-stops only that window's shells.
+USER, LOGNAME, LANG, LC_ALL, LC_CTYPE, TZ, TMPDIR and PATH. When the app has
+none of LC_ALL, LC_CTYPE or LANG, as when Finder or launchd starts it, the shell
+gets `LC_CTYPE=UTF-8` (`C.UTF-8` off macOS) so its line editor accepts non-ASCII
+input. An inherited locale choice is kept. Reload keeps the client of a
+suspended admission with the same vault identity. Explicit release, vault
+closure, revocation, window destruction and exit detach the client, which stops
+only that window's shells.
+
+Closing the last Terminal tab stops its shell (Terminal 0.10.3, LPT-049). The
+four native lifecycle cases quarantined by E-CI-036 and E-CI-042 run again
+(E-TERMINAL-012).
 
 Desktop registers no `lapis-terminal` Tauri plugin and links no
 `lapismd/lapis-terminal` crate or package. A revoked vault root retires the

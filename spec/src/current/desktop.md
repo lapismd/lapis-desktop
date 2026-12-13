@@ -24,13 +24,13 @@ admitted vault session. The [credential contract](repository-remotes.md) defines
 approval, OS storage and OAuth; macOS Clippy checks its Keychain adapter. Notes
 gets the adapter from its workspace; release revokes its leases.
 
-Native admission, fixture, installed-plugin and prior quarantine boundaries
-remain in [native acceptance](native-acceptance.md).
+Native admission, fixture, installed-plugin and quarantine boundaries stay in
+[native acceptance](native-acceptance.md); E-TERMINAL-012 lifts four.
 
 [E-JOB-011](../history/E-JOB-011.md) owns the bank-network window-close and
 cold-reopen case under [background jobs](background.md). It checks saved cursor
-use and import state before resuming; Keychain proof remains a separately
-identified macOS adapter gate.
+use and import state before resuming; Keychain proof is a separate macOS adapter
+gate.
 
 ## Requirements
 

@@ -49,6 +49,7 @@
   - [Native Terminal tab closure](../history/E-TERMINAL-009.md)
   - [Terminal 0.10.1 registry adoption](../history/E-TERMINAL-010.md)
   - [lapis-terminal native plugin retirement](../history/E-TERMINAL-011.md)
+  - [Quarantined Terminal lifecycle cases restored](../history/E-TERMINAL-012.md)
   - [Shared Terminal release intent](../history/E-TERMINAL-004.md)
   - [Desktop Terminal on the shared plugin](../history/E-TERMINAL-003.md)
   - [Governance ranges follow the OAuth api bump](../history/E-OAUTH-002.md)

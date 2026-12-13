@@ -335,19 +335,19 @@ string code generation disabled; no unsafe-eval CSP grant, JavaScript runtime
 service or legacy bridge is added.
 
 Retained AI components and policy modules map to the plugins chapter. The
-isolated policy runner compiles normal Svelte runes with the Svelte Vite plugin;
-it supplies no rune shim. Desktop pins Svelte 5.57.2 to match the linked
-Terminal's public component types, avoiding duplicate snippet identities.
-Registry icons stay portable. Refresh denies Deno validators (E-RETIRE-008),
-retains payload checks and records source repairs before consumer qualification.
+isolated policy runner compiles normal Svelte runes with its Vite plugin; it
+supplies no rune shim. Desktop pins Svelte 5.57.2 to match the linked Terminal's
+public component types, avoiding duplicate snippet identities. Registry icons
+stay portable. Refresh denies Deno validators (E-RETIRE-008), retains payload
+checks and records source repairs before consumer qualification.
 
 Dependency refresh records clean owning sources. E-CI-085 pins the command-lease
 repair without changing admission, retries, deadlines, assertions or the ARM64
-quarantine. E-CI-086 advances only exact revisions; E-CI-087/088 preserve the
-same gates across subsequent Core rebases. Locked checks and packaged ACP
-acceptance retain existing gates. E-CORE-047, E-DEPENDENCIES-004 and E-AI-030
-retain their prior source, privacy, lock/profile and real-policy qualification;
-no registry patch or substitute is introduced.
+quarantine. E-CI-086 advances only exact revisions; E-CI-087/088 keep them
+across later Core rebases. Locked checks and packaged ACP acceptance keep gates.
+E-TERMINAL-012 adopts Terminal 0.10.3. E-CORE-047, E-DEPENDENCIES-004 and
+E-AI-030 keep their prior source, privacy, lock/profile and real-policy
+qualification; no registry patch or substitute is added.
 
 AI user-command IO is main-only with Rust-owned paths and isolated acceptance.
 Seeding stays exclusive; ordinary AI execution remains unavailable.

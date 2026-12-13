@@ -39,11 +39,28 @@ fn passwd_shell() -> Option<PathBuf> {
         .map(|user| user.shell)
 }
 
+/// The character encoding a shell gets when the app has no locale of its own.
+#[cfg(target_os = "macos")]
+pub const UTF8_CTYPE: &str = "UTF-8";
+#[cfg(not(target_os = "macos"))]
+pub const UTF8_CTYPE: &str = "C.UTF-8";
+
+/// A Finder- or launchd-started app has no locale variables, and a C-locale
+/// line editor drops non-ASCII input. Like Terminal.app, supply a UTF-8
+/// `LC_CTYPE` unless the app already carries a locale choice.
+pub fn utf8_ctype(lookup: impl Fn(&str) -> Option<OsString>) -> Option<(OsString, OsString)> {
+    let chosen = ["LC_ALL", "LC_CTYPE", "LANG"]
+        .iter()
+        .any(|name| lookup(name).is_some_and(|value| !value.is_empty()));
+    (!chosen).then(|| ("LC_CTYPE".into(), UTF8_CTYPE.into()))
+}
+
 /// A login shell with only the fenced host environment.
 pub fn command(program: &Path) -> ShellCommand {
     let mut shell = ShellCommand::login_interactive(program);
     shell.args = vec!["-l".into()];
     shell.env = vec![("SHELL".into(), program.as_os_str().to_owned())];
+    shell.env.extend(utf8_ctype(|name| std::env::var_os(name)));
     shell.inherit = EnvInherit::Only(INHERITED.iter().map(OsString::from).collect());
     shell
 }
@@ -51,6 +68,25 @@ pub fn command(program: &Path) -> ShellCommand {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_shell_without_a_locale_gets_utf8_input_and_a_chosen_locale_is_kept() {
+        assert_eq!(
+            utf8_ctype(|_| None),
+            Some(("LC_CTYPE".into(), UTF8_CTYPE.into()))
+        );
+        assert_eq!(
+            utf8_ctype(|name| (name == "LANG").then(|| "".into())).map(|(k, _)| k),
+            Some("LC_CTYPE".into())
+        );
+        for chosen in ["LC_ALL", "LC_CTYPE", "LANG"] {
+            assert_eq!(
+                utf8_ctype(|name| (name == chosen).then(|| "C".into())),
+                None,
+                "{chosen}"
+            );
+        }
+    }
 
     #[test]
     fn a_directory_or_relative_shell_falls_through_to_a_valid_one() {
@@ -69,7 +105,13 @@ mod tests {
     fn the_shell_inherits_only_the_fenced_variables() {
         let shell = command(Path::new("/bin/sh"));
         assert_eq!(shell.args, vec![OsString::from("-l")]);
-        assert_eq!(shell.env, vec![("SHELL".into(), "/bin/sh".into())]);
+        assert_eq!(shell.env[0], ("SHELL".into(), "/bin/sh".into()));
+        assert_eq!(
+            shell.env[1..].to_vec(),
+            utf8_ctype(|name| std::env::var_os(name))
+                .into_iter()
+                .collect::<Vec<_>>()
+        );
         let EnvInherit::Only(names) = shell.inherit else {
             panic!("the host environment must be fenced");
         };
