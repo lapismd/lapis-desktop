@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  realpathSync,
   writeFileSync,
   rmSync,
 } from "node:fs";
@@ -16,7 +17,9 @@ import {
   checkArtifactProjection,
 } from "../../scripts/dependency-automation/artifact-projection.mjs";
 test("reviewed application versioning renews exact context without relaxing SDK mutation checks", (t) => {
-  const root = mkdtempSync(join(tmpdir(), "desktop-release-context-"));
+  const root = realpathSync(
+    mkdtempSync(join(tmpdir(), "desktop-release-context-")),
+  );
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const p of [
     ...projectionSourceInputs,

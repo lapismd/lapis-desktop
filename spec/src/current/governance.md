@@ -1,8 +1,8 @@
 # Governance — [native](native-acceptance.md), [CI](ci.md), [turns](ai-adapter.md), [mobile](mobile-layout.md), [Sync](lapis-sync.md) — [Native calls](background.md) — [Core intake](../history/E-JOB-012.md) — [Catalog readiness](../history/E-JOB-016.md) — [macOS custody](../history/E-JOB-017.md)
 
 Dependency-only updates MAY omit spec/evidence for any author if all parents
-qualify. Code, graph and history gates remain. Fixtures use owned revisions
-(E-CI-112) and SDK nodes (E-CI-114); docs use the app SDK (E-CI-113).
+qualify. Code, graph and history gates remain. Fixtures use owned source/SDK
+nodes (E-CI-112/114); release fixtures derive docs SDKs (E-CI-113/119).
 
 Version PRs map Distribution intent on main; refresh admits exact generated
 receipts and retains main history. Tap read and App write tokens MUST differ.
@@ -377,7 +377,7 @@ none. Private CalVer/native/archive/distribution gates stay separate. E019
 preserves ed03 native collection with held adoption. Pinned sibling JJ reads
 MUST NOT snapshot/import dirty working copies; files, operation IDs and source
 bytes remain unchanged. UI workers skip native exports; Desktop snapshots its
-own source. Reviewed runtime intake refreshes the shape digest.
+own source. Reviewed intake renews the shape, including docs.
 
 <!-- dependency-intake:validator-development:start -->
 

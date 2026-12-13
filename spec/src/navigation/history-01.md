@@ -301,3 +301,7 @@
 - [E-CI-116: macOS Keychain strict Clippy](../history/E-CI-116.md)
 
 - [E-CI-117: Keychain fix release intent](../history/E-CI-117.md)
+
+- [E-CI-118: Current specification validator bootstrap](../history/E-CI-118.md)
+- [E-CI-119: Version-independent release fixture SDK](../history/E-CI-119.md)
+- [E-CI-121: Integrate concurrent Desktop main](../history/E-CI-121.md)
